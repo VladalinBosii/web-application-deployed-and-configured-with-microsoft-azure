@@ -29,6 +29,9 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-security")  // Security
+    testImplementation("org.springframework.security:spring-security-test")  // Security testing
+    implementation ("org.projectlombok:lombok:1.18.24") // Use the latest version
 }
 
 tasks.withType<Test> {
