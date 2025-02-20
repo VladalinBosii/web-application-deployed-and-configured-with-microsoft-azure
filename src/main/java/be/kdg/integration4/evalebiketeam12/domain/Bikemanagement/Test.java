@@ -16,23 +16,23 @@ public class Test {
     private Long id;
 
     private LocalDateTime dateTime;
-    private Double batteryVoltage;
-    private Double batteryCurrent;
-    private Double batteryCapacity;
-    private Double batteryTemperature;
+    private double batteryVoltage;
+    private double batteryCurrent;
+    private double batteryCapacity;
+    private double batteryTemperature;
     private boolean chargeStatus;
     private int assistanceLevel;
-    private Double torqueCrank;
-    private Double bikeWheelSpeed;
+    private double torqueCrank;
+    private double bikeWheelSpeed;
     private int cadance;
     private int engine;
-    private Double enginePower;
-    private Double wheelPower;
-    private Double rolTorque;
-    private Double loadCell;
-    private Double rol;
-    private Double horizontalInclinationSensor;
-    private Double verticalInclinationSensor;
+    private double enginePower;
+    private double wheelPower;
+    private double rolTorque;
+    private double loadCell;
+    private double rol;
+    private double horizontalInclinationSensor;
+    private double verticalInclinationSensor;
     private int loadPower;
     private boolean statusPlug;
 
@@ -49,13 +49,13 @@ public class Test {
 
     }
 
-    public Test(LocalDateTime dateTime, Double batteryVoltage, Double batteryCurrent, Double batteryCapacity, Double batteryTemperature, boolean chargeStatus, int assistanceLevel, Double torqueCrank, Double bikeWheelSpeed, int cadance, int engine, Double enginePower, Double wheelPower, Double rolTorque, Double loadCell, Double rol, Double horizontalInclinationSensor, Double verticalInclinationSensor, int loadPower, boolean statusPlug, Bike bike, TestBench testBench, Technician technician) {
+    public Test(LocalDateTime dateTime, double batteryVoltage, double batteryCurrent, double batteryCapacity, boolean chargeStatus, double batteryTemperature, int assistanceLevel, double torqueCrank, double bikeWheelSpeed, int cadance, int engine, double enginePower, double wheelPower, double rolTorque, double loadCell, double rol, double horizontalInclinationSensor, double verticalInclinationSensor, int loadPower, boolean statusPlug, Bike bike, TestBench testBench, Technician technician) {
         this.dateTime = dateTime;
         this.batteryVoltage = batteryVoltage;
         this.batteryCurrent = batteryCurrent;
         this.batteryCapacity = batteryCapacity;
-        this.batteryTemperature = batteryTemperature;
         this.chargeStatus = chargeStatus;
+        this.batteryTemperature = batteryTemperature;
         this.assistanceLevel = assistanceLevel;
         this.torqueCrank = torqueCrank;
         this.bikeWheelSpeed = bikeWheelSpeed;

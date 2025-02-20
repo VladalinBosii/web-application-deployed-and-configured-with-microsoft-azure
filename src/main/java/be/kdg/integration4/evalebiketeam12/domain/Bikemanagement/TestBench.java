@@ -40,8 +40,7 @@ public class TestBench {
     }
 
     // Constructor with all fields
-    public TestBench(long id, BikeShop bikeshop, List<Test> tests, boolean status, boolean condition, LocalDate productionDate, LocalDate sellDate, long version) {
-        this.id = id;
+    public TestBench(BikeShop bikeshop, List<Test> tests, boolean status, boolean condition, LocalDate productionDate, LocalDate sellDate, long version) {
         this.bikeshop = bikeshop;
         this.tests = tests;
         this.status = status;
