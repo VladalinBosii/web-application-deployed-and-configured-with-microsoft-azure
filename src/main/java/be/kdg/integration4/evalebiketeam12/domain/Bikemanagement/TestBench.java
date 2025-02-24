@@ -15,10 +15,10 @@ public class TestBench {
         private long id;
 
         @ManyToOne
-        @JoinColumn(name = "bikeshop_id", nullable = false)
+        @JoinColumn(nullable = false)
         private BikeShop bikeshop;
 
-        @OneToMany(mappedBy = "testBench", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+        @OneToMany(mappedBy = "testBench", fetch = FetchType.LAZY)
         private final List<Test> tests= new ArrayList<>();
 
         @Column(nullable = false)

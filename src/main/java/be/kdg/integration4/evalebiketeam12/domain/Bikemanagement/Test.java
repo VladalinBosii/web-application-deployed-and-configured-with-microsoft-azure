@@ -1,9 +1,12 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
+import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Data
@@ -32,6 +35,8 @@ public class Test {
     private double verticalInclinationSensor;
     private int loadPower;
     private boolean statusPlug;
+    @OneToMany(fetch = FetchType.LAZY)
+    private final List<TestBenchError> errors = new ArrayList<>();
 
     @ManyToOne()
     private Bike bike;

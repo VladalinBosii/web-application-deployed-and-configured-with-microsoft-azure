@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -13,4 +15,8 @@ public class Log {
     private long id;
     @ManyToOne(fetch = FetchType.LAZY)
     private Profile profile;
+    @Column
+    private String message;
+    @Column
+    private LocalDateTime timestamp;
 }

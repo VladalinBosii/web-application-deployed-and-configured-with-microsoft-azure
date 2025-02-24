@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.domain.Profiles;
 
+import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,9 @@ public abstract class Profile {
     private String lastName;
     private String email;
     private String password;
+
+    @OneToMany
+    private List<TestBenchError> testBenchErrors=new ArrayList<>();
 
     @OneToMany(fetch=FetchType.LAZY)
     private final List<Log> logs = new ArrayList<>();
