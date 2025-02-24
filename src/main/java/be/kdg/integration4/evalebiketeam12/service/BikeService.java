@@ -1,4 +1,10 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
+import java.util.List;
+import java.util.Optional;
+
 public interface BikeService {
+    List<Bike> getAllBikes();
+    Optional<Bike> getBike(Long id);
 }
