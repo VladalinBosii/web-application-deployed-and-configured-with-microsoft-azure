@@ -3,14 +3,13 @@ package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Admin;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
+@Data
 public class BikeShop {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,25 +25,16 @@ public class BikeShop {
         private String country;
 
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true)
-        private List<TestBench> testBenches;
+        private final List<TestBench> testBenches= new ArrayList<>();
 
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true)
-        private List<Technician> technicians;
+        private final List<Technician> technicians= new ArrayList<>();
 
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true)
-        private List<Admin> admins;
+        private final List<Admin> admins= new ArrayList<>();
 
     public BikeShop() {}
 
-    public BikeShop(String name, String city, String country, List<TestBench> testBenches,
-                    List<Technician> technicians, List<Admin> admins) {
-        this.name = name;
-        this.city = city;
-        this.country = country;
-        this.testBenches = testBenches;
-        this.technicians = technicians;
-        this.admins = admins;
-    }
     @Override
     public String toString() {
         return "BikeShop{" +

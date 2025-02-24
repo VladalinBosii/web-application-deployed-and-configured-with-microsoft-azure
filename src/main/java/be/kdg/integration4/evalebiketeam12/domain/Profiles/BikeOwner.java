@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -18,5 +19,5 @@ import java.util.List;
 @NoArgsConstructor
 public class BikeOwner extends Profile {
     @OneToMany(fetch = FetchType.LAZY,mappedBy = "owner")
-    private List<Bike> bikes;
+    private final List<Bike> bikes= new ArrayList<>();
 }

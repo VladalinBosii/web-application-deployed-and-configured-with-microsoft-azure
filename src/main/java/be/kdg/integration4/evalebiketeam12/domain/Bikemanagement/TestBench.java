@@ -1,15 +1,14 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter
-@Setter
+@Data
 public class TestBench {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,7 +19,7 @@ public class TestBench {
         private BikeShop bikeshop;
 
         @OneToMany(mappedBy = "testBench", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-        private List<Test> tests;
+        private final List<Test> tests= new ArrayList<>();
 
         @Column(nullable = false)
         private boolean status;
@@ -36,19 +35,10 @@ public class TestBench {
         @Column(nullable = false)
         private long version;
 
+
     public TestBench() {
     }
 
-    // Constructor with all fields
-    public TestBench(BikeShop bikeshop, List<Test> tests, boolean status, boolean condition, LocalDate productionDate, LocalDate sellDate, long version) {
-        this.bikeshop = bikeshop;
-        this.tests = tests;
-        this.status = status;
-        this.condition = condition;
-        this.productionDate = productionDate;
-        this.sellDate = sellDate;
-        this.version = version;
-    }
 
     @Override
     public String toString() {

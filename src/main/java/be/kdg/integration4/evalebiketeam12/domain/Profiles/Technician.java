@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -14,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 public class Technician extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "technician")
-    private List<Test> tests;
+    private final List<Test> tests= new ArrayList<>();
 
     @Setter
     @Getter
