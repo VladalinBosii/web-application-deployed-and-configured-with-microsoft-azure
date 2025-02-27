@@ -2,9 +2,7 @@ package be.kdg.integration4.evalebiketeam12.domain.Profiles;
 
 import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import jakarta.persistence.*;
-import lombok.Data;
 import lombok.NoArgsConstructor;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +10,6 @@ import java.util.List;
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name= "role")
-@Data
 @NoArgsConstructor
 public abstract class Profile {
     @Id
@@ -28,4 +25,40 @@ public abstract class Profile {
 
     @OneToMany(fetch=FetchType.LAZY)
     private final List<Log> logs = new ArrayList<>();
+
+    public long getId() {
+        return id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
 }

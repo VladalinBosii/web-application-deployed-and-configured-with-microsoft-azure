@@ -17,26 +17,26 @@ INSERT INTO public.bike_shop (city, country, name) VALUES
 -- Populate public.profile (20 rows)
 -- ==============================================
 INSERT INTO public.profile (bike_shop_id, role, email, first_name, last_name, password) VALUES
-                                                                                            (1, 'ADMIN', 'admin1@nybikeshop.com', 'Alice', 'Johnson', 'pass1'),
-                                                                                            (1, 'TECHNICIAN', 'tech1@nybikeshop.com', 'Bob', 'Smith', 'pass2'),
-                                                                                            (2, 'ADMIN', 'admin2@sfcyclehub.com', 'Carol', 'Williams', 'pass3'),
-                                                                                            (2, 'TECHNICIAN', 'tech2@sfcyclehub.com', 'Dave', 'Brown', 'pass4'),
-                                                                                            (3, 'ADMIN', 'admin3@londonpedalers.co.uk', 'Eve', 'Davis', 'pass5'),
-                                                                                            (3, 'CUSTOMER', 'cust1@londonpedalers.co.uk', 'Frank', 'Miller', 'pass6'),
-                                                                                            (4, 'ADMIN', 'admin4@berlinbikegarage.de', 'Grace', 'Wilson', 'pass7'),
-                                                                                            (4, 'TECHNICIAN', 'tech3@berlinbikegarage.de', 'Heidi', 'Moore', 'pass8'),
-                                                                                            (5, 'ADMIN', 'admin5@tokyowheels.jp', 'Ivan', 'Taylor', 'pass9'),
-                                                                                            (5, 'TECHNICIAN', 'tech4@tokyowheels.jp', 'Judy', 'Anderson', 'pass10'),
-                                                                                            (6, 'ADMIN', 'admin6@pariscycle.fr', 'Karl', 'Thomas', 'pass11'),
-                                                                                            (6, 'TECHNICIAN', 'tech5@pariscycle.fr', 'Laura', 'Jackson', 'pass12'),
-                                                                                            (7, 'ADMIN', 'admin7@sydneysokes.au', 'Mallory', 'White', 'pass13'),
-                                                                                            (7, 'TECHNICIAN', 'tech6@sydneysokes.au', 'Niaj', 'Harris', 'pass14'),
-                                                                                            (8, 'ADMIN', 'admin8@torontobike.ca', 'Olivia', 'Martin', 'pass15'),
-                                                                                            (8, 'CUSTOMER', 'cust2@torontobike.ca', 'Peggy', 'Thompson', 'pass16'),
-                                                                                            (9, 'ADMIN', 'admin9@amsterdambicycles.nl', 'Quentin', 'Garcia', 'pass17'),
-                                                                                            (9, 'TECHNICIAN', 'tech7@amsterdambicycles.nl', 'Rupert', 'Martinez', 'pass18'),
-                                                                                            (10, 'ADMIN', 'admin10@barcelonabike.es', 'Sybil', 'Robinson', 'pass19'),
-                                                                                            (10, 'CUSTOMER', 'cust3@barcelonabike.es', 'Trent', 'Clark', 'pass20');
+                                                                                            (1, 'ADMIN', 'admin1@nybikeshop.com', 'Alice', 'Johnson', '$2a$10$t97DalYHHvoybPCERmHsq.we8NgsDs3.D9SXWwyQKaL3/xBXFUq46'),
+                                                                                            (1, 'TECHNICIAN', 'tech1@nybikeshop.com', 'Bob', 'Smith', '$2a$10$lObltpdWYXZa.NkaRjdy9u/95tqp3lRrVu9oD5AXdo.BPZcV4oxYm'),
+                                                                                            (2, 'ADMIN', 'admin2@sfcyclehub.com', 'Carol', 'Williams', '$2a$10$u6FdXOJRwiLoNJ.kmE5Ta.JnqDhKbeMXBHNQqR65.qltwWa9rgTBG'),
+                                                                                            (2, 'TECHNICIAN', 'tech2@sfcyclehub.com', 'Dave', 'Brown', '$2a$10$M3TlaWJZhlyuyr.VPCIuyeHEMd3NiCT9pe44ePtQr2orJpot1laTe'),
+                                                                                            (3, 'ADMIN', 'admin3@londonpedalers.co.uk', 'Eve', 'Davis', '$2a$10$H93/pdNdJqv0Z/8znYm6vOoFMs.L0tVCbzrNf4nb86YxnfubahvLa'),
+                                                                                            (3, 'CUSTOMER', 'cust1@londonpedalers.co.uk', 'Frank', 'Miller', '$2a$10$zTxOHb4s0RVh84fgGJTwt.DJ2nHKUwE8eLQ.rLefWOthP2TN2PPSu'),
+                                                                                            (4, 'ADMIN', 'admin4@berlinbikegarage.de', 'Grace', 'Wilson', '$2a$10$/q1nF0qxvUIdsa0yQ.anKu78I37HW2IZ9M.aqZNRGQAQ7OlqWqsrO'),
+                                                                                            (4, 'TECHNICIAN', 'tech3@berlinbikegarage.de', 'Heidi', 'Moore', '$2a$10$x0jKkkauUXjkWAIj2N594efhrENQ3y.tm2cIUhSH90RpeUWAjhc2W'),
+                                                                                            (5, 'ADMIN', 'admin5@tokyowheels.jp', 'Ivan', 'Taylor', '$2a$10$XiANJHhAhoa8aLLE8FDry.0ogKfCHN3uCz1FjhSlBNA.uBxoPMFPW'),
+                                                                                            (5, 'TECHNICIAN', 'tech4@tokyowheels.jp', 'Judy', 'Anderson', '$2a$10$kIleLQlL8SE.p21MlIh0k.qME9XE/IXfcTh3tnrUtuSq1Bf6XKanO'),
+                                                                                            (6, 'ADMIN', 'admin6@pariscycle.fr', 'Karl', 'Thomas', '$2a$10$o9E0ncYwKKrw7g76GhO38upN1kDecz5K/S1SvDoum51BvlnhHOR82'),
+                                                                                            (6, 'TECHNICIAN', 'tech5@pariscycle.fr', 'Laura', 'Jackson', '$2a$10$sZu8o7WEqHcruUnRDfSg4OaWX.NhaIpv6WqtSvGSUbS4DDdvFetEm'),
+                                                                                            (7, 'ADMIN', 'admin7@sydneysokes.au', 'Mallory', 'White', '$2a$10$SfSCjmcqCPKBfpbhhsIz6O8h.He8P8Ru38cnDe4YZ2DTqdXRfTSQW'),
+                                                                                            (7, 'TECHNICIAN', 'tech6@sydneysokes.au', 'Niaj', 'Harris', '$2a$10$N0uWHY1i3FYCpFliDK1Od.TdkGtOIl60YqjVIFgIQUipEqvPJJJGu'),
+                                                                                            (8, 'ADMIN', 'admin8@torontobike.ca', 'Olivia', 'Martin', '$2a$10$.q/VWAsUCa8CEVlpBt5A1.5C8TYtrju6z3j0ilOAr4ZqA/CGvBPPu'),
+                                                                                            (8, 'CUSTOMER', 'cust2@torontobike.ca', 'Peggy', 'Thompson', '$2a$10$kZ/vPIrWiErcqKPSVf8rquTWJJ8kxNrRmca0wKWsT1hwviyCL6y9a'),
+                                                                                            (9, 'ADMIN', 'admin9@amsterdambicycles.nl', 'Quentin', 'Garcia', '$2a$10$105u2lh2Wj6wb3y2wsaQOemWHAwHf0PW6ycQuGMX5p5AVMeFKz.i2'),
+                                                                                            (9, 'TECHNICIAN', 'tech7@amsterdambicycles.nl', 'Rupert', 'Martinez', '$2a$10$6xhrexYkmOvnuZGTHytKh.G3AO4iyGbUBrsrV1x8//4eWcTigyjHS'),
+                                                                                            (10, 'ADMIN', 'admin10@barcelonabike.es', 'Sybil', 'Robinson', '$2a$10$POC4sXgEKjtFMJZQW3W9heoKoEQnTCENPm/l0AnWCUDlhpCq5WiIS'),
+                                                                                            (10, 'CUSTOMER', 'cust3@barcelonabike.es', 'Trent', 'Clark', '$2a$10$C4AMYe2HFAPejiLN4gD5DeJCBcgGYYxa4usNlBtUIO5kP/GXLsMJG');
 
 -- ==============================================
 -- Populate public.bike (30 rows)
