@@ -15,11 +15,12 @@ public class BikeController {
         this.bikeService = bikeService;
     }
 
-    @GetMapping("bikes")
-    public ModelAndView allBikes() {
-        var mav = new ModelAndView();
-        mav.setViewName("bikes");
-        mav.addObject("bike");
-        return mav;
-    }
+  //  @GetMapping("bikes")
+  //  public ModelAndView allBikes() {
+  //      var mav = new ModelAndView();
+  //      mav.setViewName("bikes");
+  //      mav.addObject("bike", bikeService.getAllBikes()
+  //      .stream().map(bike -> new BikeV);
+  //      return mav;
+  //  }
 }
