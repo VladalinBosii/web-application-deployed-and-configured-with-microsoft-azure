@@ -5,7 +5,9 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @DiscriminatorValue("ADMIN")
@@ -13,4 +15,12 @@ import lombok.NoArgsConstructor;
 public class Admin extends Profile {
     @ManyToOne(fetch= FetchType.LAZY)
     private BikeShop bikeShop;
+
+    public BikeShop getBikeShop() {
+        return bikeShop;
+    }
+
+    public void setBikeShop(BikeShop bikeShop) {
+        this.bikeShop = bikeShop;
+    }
 }

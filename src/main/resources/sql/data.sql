@@ -19,6 +19,8 @@ INSERT INTO public.bike_shop (city, country, name) VALUES
 INSERT INTO public.profile (bike_shop_id, role, email, first_name, last_name, password) VALUES
                                                                                             (1, 'ADMIN', 'admin1@nybikeshop.com', 'Alice', 'Johnson', '$2a$10$t97DalYHHvoybPCERmHsq.we8NgsDs3.D9SXWwyQKaL3/xBXFUq46'),
                                                                                             (1, 'TECHNICIAN', 'tech1@nybikeshop.com', 'Bob', 'Smith', '$2a$10$lObltpdWYXZa.NkaRjdy9u/95tqp3lRrVu9oD5AXdo.BPZcV4oxYm'),
+                                                                                            (1, 'TECHNICIAN', 'tech8@nybikeshop.com', 'Donovan', 'Trowens', '$1$Q6aRb/EW$VVlfxQV24cQ8uxKYlE5R..'),
+                                                                                            (1, 'TECHNICIAN', 'tech9@nybikeshop.com', 'Jada', 'Flyers', '$1$V92yFZmc$W3hWxdol0.RmbW5gfPUI/0'),
                                                                                             (2, 'ADMIN', 'admin2@sfcyclehub.com', 'Carol', 'Williams', '$2a$10$u6FdXOJRwiLoNJ.kmE5Ta.JnqDhKbeMXBHNQqR65.qltwWa9rgTBG'),
                                                                                             (2, 'TECHNICIAN', 'tech2@sfcyclehub.com', 'Dave', 'Brown', '$2a$10$M3TlaWJZhlyuyr.VPCIuyeHEMd3NiCT9pe44ePtQr2orJpot1laTe'),
                                                                                             (3, 'ADMIN', 'admin3@londonpedalers.co.uk', 'Eve', 'Davis', '$2a$10$H93/pdNdJqv0Z/8znYm6vOoFMs.L0tVCbzrNf4nb86YxnfubahvLa'),
