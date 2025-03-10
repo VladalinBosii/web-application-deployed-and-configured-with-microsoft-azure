@@ -9,4 +9,6 @@ public interface BikeService {
     Optional<Bike> getBike(Long id);
     List<Bike> getAllBikesWithBikeModelAndOwner();
     Optional<Bike> getBikeWithBikeModelAndOwner(long id);
+    Optional<Bike> getBikesByOwnerId(long ownerId);
+    Optional<Bike> getBikesByOwnerEmail(String email);
 }

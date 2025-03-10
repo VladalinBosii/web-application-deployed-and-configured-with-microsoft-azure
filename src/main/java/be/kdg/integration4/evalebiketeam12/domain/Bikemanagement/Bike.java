@@ -20,7 +20,7 @@ public class Bike {
     private double mileage;
     private double accuCapacity;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne( fetch = FetchType.LAZY)
     private BikeModel bikeModel;
 
     @OneToMany(fetch = FetchType.LAZY)

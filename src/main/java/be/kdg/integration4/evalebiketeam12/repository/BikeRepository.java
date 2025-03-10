@@ -16,12 +16,38 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
             from Bike bike
                         left join fetch bike.bikeModel
                         left join fetch bike.owner""")
-    List<Bike> findAllWithBikeModelAndOwner();
+    List<Bike> findAll();
     @Query("""
             select bike
             from Bike bike
                         left join fetch bike.bikeModel
                         left join fetch bike.owner
             where bike.id = :id""")
-    Optional<Bike> findByIdWithBikeModelAndOwner(long id);
+    Optional<Bike> findById(long id);
+    @Query("""
+            select bike
+            from Bike bike
+                        left join fetch bike.bikeModel
+                        left join fetch bike.owner
+            where bike.owner = :id""")
+    Optional<Bike> findBikesByOwnerId(long id);
+
+    @Query("""
+            select bike
+            from Bike bike
+                        left join fetch bike.bikeModel
+                        left join fetch bike.owner
+            where bike.owner.email = :email""")
+    Optional<Bike> findBikesByOwnerEmail(String email);
+    @Query("""
+            select bike
+            from Bike bike
+                        left join fetch bike.bikeModel
+                        left join fetch bike.owner
+            where bike.owner.email = :email and bike.id = :id""")
+    Optional<Bike> findBikeByIdOfOwner(long id,String email);
+
+    Optional<Bike> findBikeByIdOfTechnician(long id);
+
+    Optional<Bike> findBikeById(long id);
 }
