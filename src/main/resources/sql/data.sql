@@ -1,101 +1,44 @@
--- Insert into bike_shop
-INSERT INTO bike_shop (city, country, name) VALUES
-                                                ('New York', 'USA', 'Bike World'),
-                                                ('London', 'UK', 'Cycle Hub'),
-                                                ('Berlin', 'Germany', 'Rad Haus'),
-                                                ('Paris', 'France', 'Vélo Ville'),
-                                                ('Tokyo', 'Japan', '自転車ショップ');
+-- Insert into bike_owner table
+INSERT INTO public.bike_owner (id, email, first_name, last_name, password)
+VALUES
+    (1, 'owner1@example.com', 'John', 'Doe', '$2a$10$8Gvp/TpBPW9LZEuR6/FC7uwTy8Pb2ai4C3Gsl2sZxee3aoMI14n5u'), --pass1
+    (2, 'owner2@example.com', 'Jane', 'Smith', '$2a$10$IGe5bqJUt6fhXbf5UMoAPuSoljDt56MYeugbW84zI8RIaLyatXpMm'), --pass2
+    (3, 'owner3@example.com', 'Alice', 'Johnson', '$2a$10$YRZqdzigIUD4UIGHPxU8Y.yxVEoK7rGFb8JT1y/wCa5afHBUzV2xG'), --pass3
+    (4, 'owner4@example.com', 'Bob', 'Brown', '$2a$10$k4SsLRuDO1Dw3XrPq4MegecmCOkXTmb/0z0ZywH6WZ/VKFNKExqK6'), --pass4
+    (5, 'owner5@example.com', 'Charlie', 'Davis', '$2a$10$r6BoW7sqZ.UeSizHvbPtfetidcL3RHaDFuD5Ur0Cz2ktyODSoVTJ.'); --pass5
 
--- Insert into bike_model
-INSERT INTO bike_model (engine_power_max, engine_power_nominal, engine_torque, max_support, bike_size, brand, engine_type, gear_type, powertrain, type) VALUES
-                                                                                                                                                            (500, 250, 50, 120, 'M', 'BrandA', 'Electric', 'Automatic', 'MID_DRIVE', 'Mountain'),
-                                                                                                                                                            (450, 200, 45, 110, 'L', 'BrandB', 'Electric', 'Manual', 'REAR_HUB', 'City'),
-                                                                                                                                                            (600, 300, 60, 130, 'XL', 'BrandC', 'Electric', 'Automatic', 'DUAL_HUB', 'Road'),
-                                                                                                                                                            (400, 180, 40, 100, 'S', 'BrandD', 'Electric', 'Manual', 'FRONT_HUB', 'Hybrid');
+-- Insert into super_admin table
+INSERT INTO public.super_admin (id, email, first_name, last_name, password)
+VALUES
+    (1, 'superadmin1@example.com', 'Super', 'Admin1', '$2a$10$BiyeOC51szuhSXC9IR5/m.vuh7FuoMGAioBZJnBs0BD7.u8OwaIZu'), --pass6
+    (2, 'superadmin2@example.com', 'Super', 'Admin2', '$2a$10$66cqt6H1sebQzkL9a5LIheFDYjclD1vpFdr8HbPHiZWVDoEkLtHjy'), --pass7
+    (3, 'superadmin3@example.com', 'Super', 'Admin3', '$2a$10$H5aCzQslj92bp5j00d3u5endIN.UQx/aCvjvOKyDsShLcAh1Essba'), --pass8
+    (4, 'superadmin4@example.com', 'Super', 'Admin4', '$2a$10$LftKV7o26fjou2AwTuR2revglyNpS.MYErpFOxyjW7HZ2xIaDzjDG'), --pass9
+    (5, 'superadmin5@example.com', 'Super', 'Admin5', '$2a$10$ABdqUF1HxsupxuDaIZnWJ.bmF8g5vgUNj94P4YZ//2BNIJiQu5kRi'); --pass10
 
--- Insert into profile (users)
-INSERT INTO profile (bike_shop_id, role, email, first_name, last_name, password) VALUES
-                                                                                     (1, 'SUPERADMIN', 'superadmin1@example.com', 'John', 'Doe', '$2a$10$8Gvp/TpBPW9LZEuR6/FC7uwTy8Pb2ai4C3Gsl2sZxee3aoMI14n5u'),
-                                                                                     (1, 'ADMIN', 'admin1@example.com', 'Jane', 'Smith', '$2a$10$IGe5bqJUt6fhXbf5UMoAPuSoljDt56MYeugbW84zI8RIaLyatXpMm'),
-                                                                                     (2, 'TECHNICIAN', 'tech1@example.com', 'Mike', 'Johnson', '$2a$10$YRZqdzigIUD4UIGHPxU8Y.yxVEoK7rGFb8JT1y/wCa5afHBUzV2xG'),
-                                                                                     (3, 'BIKEOWNER', 'owner1@example.com', 'Alice', 'Brown', '$2a$10$k4SsLRuDO1Dw3XrPq4MegecmCOkXTmb/0z0ZywH6WZ/VKFNKExqQ6'),
-                                                                                     (4, 'SUPERADMIN', 'superadmin2@example.com', 'Robert', 'Wilson', '$2a$10$r6BoW7sqZ.UeSizHvbPtfetidcL3RHaDFuD5Ur0Cz2ktyODSoVTJ.'),
-                                                                                     (5, 'ADMIN', 'admin2@example.com', 'Emily', 'Davis', '$2a$10$BiyeOC51szuhSXC9IR5/m.vuh7FuoMGAioBZJnBs0BD7.u8OwaIZu'),
-                                                                                     (1, 'TECHNICIAN', 'tech2@example.com', 'David', 'Martinez', '$2a$10$66cqt6H1sebQzkL9a5LIheFDYjclD1vpFdr8HbPHiZWVDoEkLtHjy'),
-                                                                                     (2, 'BIKEOWNER', 'owner2@example.com', 'Sarah', 'Garcia', '$2a$10$H5aCzQslj92bp5j00d3u5endIN.UQx/aCvjvOKyDsShLcAh1Essba'),
-                                                                                     (3, 'SUPERADMIN', 'superadmin3@example.com', 'Michael', 'Miller', '$2a$10$LftKV7o26fjou2AwTuR2revglyNpS.MYErpFOxyjW7HZ2xIaDzjDG'),
-                                                                                     (4, 'ADMIN', 'admin3@example.com', 'Laura', 'Rodriguez', '$2a$10$ABdqUF1HxsupxuDaIZnWJ.bmF8g5vgUNj94P4YZ//2BNIJiQu5kRi'),
-                                                                                     (5, 'TECHNICIAN', 'tech3@example.com', 'James', 'Hernandez', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW'),
-                                                                                     (1, 'BIKEOWNER', 'owner3@example.com', 'Linda', 'Lopez', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da'),
-                                                                                     (2, 'SUPERADMIN', 'superadmin4@example.com', 'William', 'Gonzalez', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK'),
-                                                                                     (3, 'ADMIN', 'admin4@example.com', 'Barbara', 'Perez', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a'),
-                                                                                     (4, 'TECHNICIAN', 'tech4@example.com', 'Richard', 'Taylor', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG'),
-                                                                                     (5, 'BIKEOWNER', 'owner4@example.com', 'Susan', 'Anderson', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO'),
-                                                                                     (1, 'SUPERADMIN', 'superadmin5@example.com', 'Joseph', 'Thomas', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS'),
-                                                                                     (2, 'ADMIN', 'admin5@example.com', 'Jessica', 'Lee', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92'),
-                                                                                     (3, 'TECHNICIAN', 'tech5@example.com', 'Thomas', 'White', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'),
-                                                                                     (4, 'BIKEOWNER', 'owner5@example.com', 'Karen', 'Harris', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq');
+-- Insert into bike_shop table (required for admin and technician)
+INSERT INTO public.bike_shop (id, city, country, name)
+VALUES
+    (1, 'New York', 'USA', 'Bike Shop 1'),
+    (2, 'London', 'UK', 'Bike Shop 2'),
+    (3, 'Berlin', 'Germany', 'Bike Shop 3'),
+    (4, 'Paris', 'France', 'Bike Shop 4'),
+    (5, 'Tokyo', 'Japan', 'Bike Shop 5');
 
--- Insert into bike
-INSERT INTO bike (accu_capacity, mileage, production_date, bike_model_id, owner_id, chassis_number) VALUES
-                                                                                                        (10.5, 1200, '2022-01-15', 1, 4, 'CH123456789'),
-                                                                                                        (12.0, 800, '2021-11-20', 2, 8, 'CH987654321'),
-                                                                                                        (11.0, 1500, '2020-05-10', 3, 12, 'CH456789123'),
-                                                                                                        (9.5, 2000, '2019-08-25', 4, 16, 'CH321654987');
+-- Insert into admin table
+INSERT INTO public.admin (id, bike_shop_id, email, first_name, last_name, password)
+VALUES
+    (1, 1, 'admin1@example.com', 'Admin', 'One', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW'), --pass11
+    (2, 2, 'admin2@example.com', 'Admin', 'Two', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da'), --pass12
+    (3, 3, 'admin3@example.com', 'Admin', 'Three', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK'), --pass13
+    (4, 4, 'admin4@example.com', 'Admin', 'Four', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a'), --pass14
+    (5, 5, 'admin5@example.com', 'Admin', 'Five', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG'); --pass15
 
--- Insert into bike_model_bikes
-INSERT INTO bike_model_bikes (bike_model_id, bikes_id) VALUES
-                                                           (1, 1),
-                                                           (2, 2),
-                                                           (3, 3),
-                                                           (4, 4);
-
--- Insert into log
-INSERT INTO log (profile_id, timestamp, message) VALUES
-                                                     (1, '2023-10-01 10:00:00', 'User logged in'),
-                                                     (2, '2023-10-01 10:05:00', 'Admin updated settings'),
-                                                     (3, '2023-10-01 10:10:00', 'Technician performed maintenance'),
-                                                     (4, '2023-10-01 10:15:00', 'Bike owner reported an issue');
-
--- Insert into profile_logs
-INSERT INTO profile_logs (logs_id, profile_id) VALUES
-                                                   (1, 1),
-                                                   (2, 2),
-                                                   (3, 3),
-                                                   (4, 4);
-
--- Insert into software_error
-INSERT INTO software_error (id, profile_id, timestamp, error_code, message, page) VALUES
-                                                                                      (1, 1, '2023-10-01 10:20:00', 'ERORR_1', 'Login failed', 'Login Page'),
-                                                                                      (2, 2, '2023-10-01 10:25:00', 'ERORR_2', 'Settings save failed', 'Settings Page');
-
--- Insert into test_bench
-INSERT INTO test_bench (condition, production_date, sell_date, status, bikeshop_id, version) VALUES
-                                                                                                 (true, '2022-03-01', NULL, true, 1, 1),
-                                                                                                 (false, '2021-07-15', '2022-01-10', false, 2, 2),
-                                                                                                 (true, '2023-01-20', NULL, true, 3, 1);
-
--- Insert into test
-INSERT INTO test (assistance_level, battery_capacity, battery_current, battery_temperature, battery_voltage, bike_wheel_speed, cadance, charge_status, engine, engine_power, horizontal_inclination_sensor, load_cell, load_power, rol, rol_torque, status_plug, torque_crank, vertical_inclination_sensor, wheel_power, bike_id, date_time, technician_id, test_bench_id) VALUES
-                                                                                                                                                                                                                                                                                                                                                                               (5, 10.5, 2.5, 30.0, 48.0, 25.0, 80, true, 1, 250.0, 0.5, 50.0, 200, 0.2, 10.0, true, 15.0, 0.3, 200.0, 1, '2023-10-01 11:00:00', 3, 1),
-                                                                                                                                                                                                                                                                                                                                                                               (3, 12.0, 3.0, 35.0, 52.0, 30.0, 90, false, 2, 200.0, 0.6, 60.0, 250, 0.3, 15.0, false, 20.0, 0.4, 250.0, 2, '2023-10-01 11:30:00', 7, 2);
-
--- Insert into bike_tests
-INSERT INTO bike_tests (bike_id, tests_id) VALUES
-                                               (1, 1),
-                                               (2, 2);
-
--- Insert into test_bench_error
-INSERT INTO test_bench_error (id, test_id, timestamp, error_code, message) VALUES
-                                                                               (1, 1, '2023-10-01 11:05:00', 'ERORR_1', 'Battery overheating'),
-                                                                               (2, 2, '2023-10-01 11:35:00', 'ERORR_2', 'Engine power fluctuation');
-
--- Insert into profile_test_bench_errors
-INSERT INTO profile_test_bench_errors (profile_id, test_bench_errors_id) VALUES
-                                                                             (3, 1),
-                                                                             (7, 2);
-
--- Insert into test_errors
-INSERT INTO test_errors (errors_id, test_id) VALUES
-                                                 (1, 1),
-                                                 (2, 2);
+-- Insert into technician table
+INSERT INTO public.technician (id, bike_shop_id, email, first_name, last_name, password)
+VALUES
+    (1, 1, 'tech1@example.com', 'Tech', 'One', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO'), --pass16
+    (2, 2, 'tech2@example.com', 'Tech', 'Two', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS'), --pass17
+    (3, 3, 'tech3@example.com', 'Tech', 'Three', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92'), --pass18
+    (4, 4, 'tech4@example.com', 'Tech', 'Four', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'), --pass19
+    (5, 5, 'tech5@example.com', 'Tech', 'Five', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq'); --pass20
