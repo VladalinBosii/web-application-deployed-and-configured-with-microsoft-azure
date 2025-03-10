@@ -52,8 +52,7 @@ public class BikeController {
     }
     @GetMapping("superadmin/bike")
     public ModelAndView oneBike(@RequestParam("id") long id) {
-        String currentUsername = SecurityContextHolder.getContext().getAuthentication().getName();
-        System.out.println("current username: " + currentUsername);
+        String currentEmail = SecurityContextHolder.getContext().getAuthentication().getName();
         var mav = new ModelAndView();
         mav.setViewName("bike");
         mav.addObject("bike",bikeService.getBikeWithBikeModelAndOwner(id).
