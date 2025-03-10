@@ -13,7 +13,6 @@
     document.getElementById('checklistForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (Array.from(checkboxes).every(checkbox => checkbox.checked)) {
-    // Replace with actual navigation
     window.location.href = '/next-page';
 }
 });
