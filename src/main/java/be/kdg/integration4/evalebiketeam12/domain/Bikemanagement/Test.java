@@ -35,16 +35,16 @@ public class Test {
     private double verticalInclinationSensor;
     private int loadPower;
     private boolean statusPlug;
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "test")
     private final List<TestBenchError> errors = new ArrayList<>();
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private Bike bike;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
 
     public Test() {

@@ -14,9 +14,9 @@ public class TestBench {
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private long id;
 
-        @ManyToOne
+        @ManyToOne(fetch = FetchType.LAZY)
         @JoinColumn(nullable = false)
-        private BikeShop bikeshop;
+        private BikeShop bikeShop;
 
         @OneToMany(mappedBy = "testBench", fetch = FetchType.LAZY)
         private final List<Test> tests= new ArrayList<>();
@@ -44,7 +44,7 @@ public class TestBench {
     public String toString() {
         return "TestBench{" +
                 "id=" + id +
-                ", bikeshop=" + bikeshop +
+                ", bikeshop=" + bikeShop +
                 ", tests=" + tests +
                 ", status=" + status +
                 ", condition=" + condition +

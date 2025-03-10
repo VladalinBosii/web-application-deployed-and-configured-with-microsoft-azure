@@ -24,13 +24,13 @@ public class BikeShop {
         @Column(nullable = false)
         private String country;
 
-        @OneToMany(mappedBy = "bikeshop", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<TestBench> testBenches= new ArrayList<>();
 
-        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<Technician> technicians= new ArrayList<>();
 
-        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true)
+        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<Admin> admins= new ArrayList<>();
 
     public BikeShop() {}

@@ -21,10 +21,7 @@ public abstract class Profile {
     private String email;
     private String password;
 
-    @OneToMany
-    private List<TestBenchError> testBenchErrors=new ArrayList<>();
-
-    @OneToMany(fetch=FetchType.LAZY)
+    @OneToMany(fetch=FetchType.LAZY, mappedBy = "profile")
     private final List<Log> logs = new ArrayList<>();
 
     public long getId() {
@@ -65,14 +62,6 @@ public abstract class Profile {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public List<TestBenchError> getTestBenchErrors() {
-        return testBenchErrors;
-    }
-
-    public void setTestBenchErrors(List<TestBenchError> testBenchErrors) {
-        this.testBenchErrors = testBenchErrors;
     }
 
     public List<Log> getLogs() {

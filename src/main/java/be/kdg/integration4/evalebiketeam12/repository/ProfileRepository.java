@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.repository;
 
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Profile;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.Optional;
 
