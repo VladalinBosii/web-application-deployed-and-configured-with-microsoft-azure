@@ -20,13 +20,13 @@ public class Bike {
     private double mileage;
     private double accuCapacity;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private BikeModel bikeModel;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.LAZY)
     private final List<Test> tests= new ArrayList<>();
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private BikeOwner owner;
 
     public Bike() {}

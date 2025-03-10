@@ -38,13 +38,13 @@ public class Test {
     @OneToMany(fetch = FetchType.LAZY)
     private final List<TestBenchError> errors = new ArrayList<>();
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private Bike bike;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
 
     public Test() {

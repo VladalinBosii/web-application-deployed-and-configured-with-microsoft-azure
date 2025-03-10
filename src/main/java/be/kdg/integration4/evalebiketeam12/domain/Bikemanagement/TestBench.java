@@ -14,7 +14,7 @@ public class TestBench {
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private long id;
 
-        @ManyToOne
+        @ManyToOne(fetch = FetchType.LAZY)
         @JoinColumn(nullable = false)
         private BikeShop bikeshop;
 
