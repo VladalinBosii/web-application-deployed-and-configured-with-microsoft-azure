@@ -15,26 +15,26 @@ INSERT INTO bike_model (engine_power_max, engine_power_nominal, engine_torque, m
 
 -- Insert into profile (users)
 INSERT INTO profile (bike_shop_id, role, email, first_name, last_name, password) VALUES
-                                                                                     (1, 'superadmin', 'superadmin1@example.com', 'John', 'Doe', '$2a$10$8Gvp/TpBPW9LZEuR6/FC7uwTy8Pb2ai4C3Gsl2sZxee3aoMI14n5u'),
-                                                                                     (1, 'admin', 'admin1@example.com', 'Jane', 'Smith', '$2a$10$IGe5bqJUt6fhXbf5UMoAPuSoljDt56MYeugbW84zI8RIaLyatXpMm'),
-                                                                                     (2, 'technician', 'tech1@example.com', 'Mike', 'Johnson', '$2a$10$YRZqdzigIUD4UIGHPxU8Y.yxVEoK7rGFb8JT1y/wCa5afHBUzV2xG'),
-                                                                                     (3, 'bikeowner', 'owner1@example.com', 'Alice', 'Brown', '$2a$10$k4SsLRuDO1Dw3XrPq4MegecmCOkXTmb/0z0ZywH6WZ/VKFNKExqQ6'),
-                                                                                     (4, 'superadmin', 'superadmin2@example.com', 'Robert', 'Wilson', '$2a$10$r6BoW7sqZ.UeSizHvbPtfetidcL3RHaDFuD5Ur0Cz2ktyODSoVTJ.'),
-                                                                                     (5, 'admin', 'admin2@example.com', 'Emily', 'Davis', '$2a$10$BiyeOC51szuhSXC9IR5/m.vuh7FuoMGAioBZJnBs0BD7.u8OwaIZu'),
-                                                                                     (1, 'technician', 'tech2@example.com', 'David', 'Martinez', '$2a$10$66cqt6H1sebQzkL9a5LIheFDYjclD1vpFdr8HbPHiZWVDoEkLtHjy'),
-                                                                                     (2, 'bikeowner', 'owner2@example.com', 'Sarah', 'Garcia', '$2a$10$H5aCzQslj92bp5j00d3u5endIN.UQx/aCvjvOKyDsShLcAh1Essba'),
-                                                                                     (3, 'superadmin', 'superadmin3@example.com', 'Michael', 'Miller', '$2a$10$LftKV7o26fjou2AwTuR2revglyNpS.MYErpFOxyjW7HZ2xIaDzjDG'),
-                                                                                     (4, 'admin', 'admin3@example.com', 'Laura', 'Rodriguez', '$2a$10$ABdqUF1HxsupxuDaIZnWJ.bmF8g5vgUNj94P4YZ//2BNIJiQu5kRi'),
-                                                                                     (5, 'technician', 'tech3@example.com', 'James', 'Hernandez', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW'),
-                                                                                     (1, 'bikeowner', 'owner3@example.com', 'Linda', 'Lopez', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da'),
-                                                                                     (2, 'superadmin', 'superadmin4@example.com', 'William', 'Gonzalez', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK'),
-                                                                                     (3, 'admin', 'admin4@example.com', 'Barbara', 'Perez', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a'),
-                                                                                     (4, 'technician', 'tech4@example.com', 'Richard', 'Taylor', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG'),
-                                                                                     (5, 'bikeowner', 'owner4@example.com', 'Susan', 'Anderson', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO'),
-                                                                                     (1, 'superadmin', 'superadmin5@example.com', 'Joseph', 'Thomas', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS'),
-                                                                                     (2, 'admin', 'admin5@example.com', 'Jessica', 'Lee', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92'),
-                                                                                     (3, 'technician', 'tech5@example.com', 'Thomas', 'White', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'),
-                                                                                     (4, 'bikeowner', 'owner5@example.com', 'Karen', 'Harris', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq');
+                                                                                     (1, 'SUPERADMIN', 'superadmin1@example.com', 'John', 'Doe', '$2a$10$8Gvp/TpBPW9LZEuR6/FC7uwTy8Pb2ai4C3Gsl2sZxee3aoMI14n5u'),
+                                                                                     (1, 'ADMIN', 'admin1@example.com', 'Jane', 'Smith', '$2a$10$IGe5bqJUt6fhXbf5UMoAPuSoljDt56MYeugbW84zI8RIaLyatXpMm'),
+                                                                                     (2, 'TECHNICIAN', 'tech1@example.com', 'Mike', 'Johnson', '$2a$10$YRZqdzigIUD4UIGHPxU8Y.yxVEoK7rGFb8JT1y/wCa5afHBUzV2xG'),
+                                                                                     (3, 'BIKEOWNER', 'owner1@example.com', 'Alice', 'Brown', '$2a$10$k4SsLRuDO1Dw3XrPq4MegecmCOkXTmb/0z0ZywH6WZ/VKFNKExqQ6'),
+                                                                                     (4, 'SUPERADMIN', 'superadmin2@example.com', 'Robert', 'Wilson', '$2a$10$r6BoW7sqZ.UeSizHvbPtfetidcL3RHaDFuD5Ur0Cz2ktyODSoVTJ.'),
+                                                                                     (5, 'ADMIN', 'admin2@example.com', 'Emily', 'Davis', '$2a$10$BiyeOC51szuhSXC9IR5/m.vuh7FuoMGAioBZJnBs0BD7.u8OwaIZu'),
+                                                                                     (1, 'TECHNICIAN', 'tech2@example.com', 'David', 'Martinez', '$2a$10$66cqt6H1sebQzkL9a5LIheFDYjclD1vpFdr8HbPHiZWVDoEkLtHjy'),
+                                                                                     (2, 'BIKEOWNER', 'owner2@example.com', 'Sarah', 'Garcia', '$2a$10$H5aCzQslj92bp5j00d3u5endIN.UQx/aCvjvOKyDsShLcAh1Essba'),
+                                                                                     (3, 'SUPERADMIN', 'superadmin3@example.com', 'Michael', 'Miller', '$2a$10$LftKV7o26fjou2AwTuR2revglyNpS.MYErpFOxyjW7HZ2xIaDzjDG'),
+                                                                                     (4, 'ADMIN', 'admin3@example.com', 'Laura', 'Rodriguez', '$2a$10$ABdqUF1HxsupxuDaIZnWJ.bmF8g5vgUNj94P4YZ//2BNIJiQu5kRi'),
+                                                                                     (5, 'TECHNICIAN', 'tech3@example.com', 'James', 'Hernandez', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW'),
+                                                                                     (1, 'BIKEOWNER', 'owner3@example.com', 'Linda', 'Lopez', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da'),
+                                                                                     (2, 'SUPERADMIN', 'superadmin4@example.com', 'William', 'Gonzalez', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK'),
+                                                                                     (3, 'ADMIN', 'admin4@example.com', 'Barbara', 'Perez', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a'),
+                                                                                     (4, 'TECHNICIAN', 'tech4@example.com', 'Richard', 'Taylor', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG'),
+                                                                                     (5, 'BIKEOWNER', 'owner4@example.com', 'Susan', 'Anderson', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO'),
+                                                                                     (1, 'SUPERADMIN', 'superadmin5@example.com', 'Joseph', 'Thomas', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS'),
+                                                                                     (2, 'ADMIN', 'admin5@example.com', 'Jessica', 'Lee', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92'),
+                                                                                     (3, 'TECHNICIAN', 'tech5@example.com', 'Thomas', 'White', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'),
+                                                                                     (4, 'BIKEOWNER', 'owner5@example.com', 'Karen', 'Harris', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq');
 
 -- Insert into bike
 INSERT INTO bike (accu_capacity, mileage, production_date, bike_model_id, owner_id, chassis_number) VALUES
