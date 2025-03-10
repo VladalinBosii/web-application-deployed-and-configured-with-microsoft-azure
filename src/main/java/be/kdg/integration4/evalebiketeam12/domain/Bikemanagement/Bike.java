@@ -11,30 +11,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Data
 public class Bike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-
-    private String brand;
-    private String type;
     private String chassisNumber;
     private LocalDate productionDate;
-
-    @Enumerated(EnumType.STRING)
-    private Size bikeSize;
     private double mileage;
-    private String gearType;
-    private String engineType;
-
-    @Enumerated(EnumType.STRING)
-    private Powertrain powertrain;
     private double accuCapacity;
-    private double maxSupport;
-    private double enginePowerMax;
-    private double enginePowerNominal;
-    private double engineTorque;
+
+    @ManyToOne
+    private BikeModel bikeModel;
 
     @OneToMany
     private final List<Test> tests= new ArrayList<>();
@@ -44,23 +31,75 @@ public class Bike {
 
     public Bike() {}
 
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getChassisNumber() {
+        return chassisNumber;
+    }
+
+    public void setChassisNumber(String chassisNumber) {
+        this.chassisNumber = chassisNumber;
+    }
+
+    public LocalDate getProductionDate() {
+        return productionDate;
+    }
+
+    public void setProductionDate(LocalDate productionDate) {
+        this.productionDate = productionDate;
+    }
+
+    public double getMileage() {
+        return mileage;
+    }
+
+    public void setMileage(double mileage) {
+        this.mileage = mileage;
+    }
+
+    public double getAccuCapacity() {
+        return accuCapacity;
+    }
+
+    public void setAccuCapacity(double accuCapacity) {
+        this.accuCapacity = accuCapacity;
+    }
+
+    public BikeModel getBikeModel() {
+        return bikeModel;
+    }
+
+    public void setBikeModel(BikeModel bikeModel) {
+        this.bikeModel = bikeModel;
+    }
+
+    public List<Test> getTests() {
+        return tests;
+    }
+
+    public BikeOwner getOwner() {
+        return owner;
+    }
+
+    public void setOwner(BikeOwner owner) {
+        this.owner = owner;
+    }
+
     @Override
     public String toString() {
         return "Bike{" +
-                "brand='" + brand + '\'' +
-                ", type='" + type + '\'' +
+                "id=" + id +
                 ", chassisNumber='" + chassisNumber + '\'' +
                 ", productionDate=" + productionDate +
-                ", bikeSize=" + bikeSize +
                 ", mileage=" + mileage +
-                ", gearType='" + gearType + '\'' +
-                ", engineType='" + engineType + '\'' +
-                ", powertrain=" + powertrain +
                 ", accuCapacity=" + accuCapacity +
-                ", maxSupport=" + maxSupport +
-                ", enginePowerMax=" + enginePowerMax +
-                ", enginePowerNominal=" + enginePowerNominal +
-                ", engineTorque=" + engineTorque +
+                ", bikeModel=" + bikeModel +
                 ", tests=" + tests +
                 ", owner=" + owner +
                 '}';
