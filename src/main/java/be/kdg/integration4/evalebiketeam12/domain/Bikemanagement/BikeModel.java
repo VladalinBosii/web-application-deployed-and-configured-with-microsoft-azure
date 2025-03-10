@@ -5,6 +5,8 @@ import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.enums.Size;
 import jakarta.persistence.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.util.List;
+
 @Entity
 public class BikeModel {
     @Id
@@ -24,6 +26,9 @@ public class BikeModel {
     private double enginePowerMax;
     private double enginePowerNominal;
     private double engineTorque;
+
+    @OneToMany
+    private List<Bike> bikes;
 
     public BikeModel() {}
 
@@ -113,6 +118,14 @@ public class BikeModel {
 
     public void setEngineTorque(double engineTorque) {
         this.engineTorque = engineTorque;
+    }
+
+    public List<Bike> getBikes() {
+        return bikes;
+    }
+
+    public void setBikes(List<Bike> bikes) {
+        this.bikes = bikes;
     }
 
     public BikeModel(double engineTorque, double enginePowerNominal, double enginePowerMax, double maxSupport, Powertrain powertrain, String engineType, String gearType, Size bikeSize, String type, String brand) {
