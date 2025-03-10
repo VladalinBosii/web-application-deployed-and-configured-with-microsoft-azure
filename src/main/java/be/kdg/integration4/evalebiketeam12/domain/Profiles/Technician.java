@@ -13,6 +13,7 @@ import java.util.List;
 @Entity
 @DiscriminatorValue("TECHNICIAN")
 @NoArgsConstructor
+@Requestable
 public class Technician extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "technician")
     private final List<Test> tests= new ArrayList<>();

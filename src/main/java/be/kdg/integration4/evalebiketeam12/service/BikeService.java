@@ -7,4 +7,6 @@ import java.util.Optional;
 public interface BikeService {
     List<Bike> getAllBikes();
     Optional<Bike> getBike(Long id);
+    List<Bike> getAllBikesWithBikeModelAndOwner();
+    Optional<Bike> getBikeWithBikeModelAndOwner(long id);
 }

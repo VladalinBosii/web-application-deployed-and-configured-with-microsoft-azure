@@ -27,4 +27,14 @@ public class BikeServiceJpa implements BikeService {
     public Optional<Bike> getBike(Long id) {
         return bikeRepository.findById(id);
     }
+
+    @Override
+    public List<Bike> getAllBikesWithBikeModelAndOwner() {
+        return bikeRepository.findAllWithBikeModelAndOwner();
+    }
+
+    @Override
+    public Optional<Bike> getBikeWithBikeModelAndOwner(long id) {
+        return bikeRepository.findByIdWithBikeModelAndOwner(id);
+    }
 }
