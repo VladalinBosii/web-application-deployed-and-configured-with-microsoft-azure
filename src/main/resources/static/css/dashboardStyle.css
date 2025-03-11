@@ -1,0 +1,60 @@
+:root {
+    --dashboard-primary: #2c3e50;
+    --dashboard-accent: #3498db;
+}
+
+.dashboard-header {
+    background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)),
+    url('https://source.unsplash.com/random/1920x300?workshop') center/cover;
+    color: white;
+    padding: 4rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.feature-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    margin: 1rem;
+    transition: all 0.3s ease;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    background: var(--dashboard-accent);
+    color: white;
+    cursor: pointer;
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.greeting {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .greeting {
+        font-size: 2rem;
+    }
+
+    .feature-card {
+        min-height: 150px;
+        padding: 1.5rem;
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+    }
+}
