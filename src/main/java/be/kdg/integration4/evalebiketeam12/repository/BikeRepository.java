@@ -38,7 +38,7 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
                         left join fetch bike.bikeModel
                         left join fetch bike.owner
             where bike.owner.email = :email""")
-    Optional<Bike> findBikesByOwnerEmail(String email);
+    List<Bike> findBikesByOwnerEmail(String email);
     @Query("""
             select bike
             from Bike bike
@@ -47,7 +47,13 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
             where bike.owner.email = :email and bike.id = :id""")
     Optional<Bike> findBikeByIdOfOwner(long id,String email);
 
-    Optional<Bike> findBikeByIdOfTechnician(long id);
-
-    Optional<Bike> findBikeById(long id);
+   // @Query("""
+   //         select bike
+   //         from Bike bike
+   //                     left join fetch bike.bikeModel
+   //                     left join fetch bike.owner
+   //                     left join fetch bike.tests
+   //                     left join fetch
+   //         where """)
+   // List<Bike> findBikesByBikeShopEmployeeEmail(String email);
 }

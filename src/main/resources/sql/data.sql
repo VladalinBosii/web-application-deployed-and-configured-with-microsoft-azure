@@ -42,3 +42,45 @@ VALUES
     (3, 3, 'tech3@example.com', 'Tech', 'Three', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92'), --pass18
     (4, 4, 'tech4@example.com', 'Tech', 'Four', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'), --pass19
     (5, 5, 'tech5@example.com', 'Tech', 'Five', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq'); --pass20
+
+-- Insert into bike_model
+INSERT INTO public.bike_model (engine_power_max, engine_power_nominal, engine_torque, max_support, bike_size, brand, engine_type, gear_type, powertrain, type)
+VALUES
+    (500.0, 250.0, 50.0, 120.0, 'M', 'BrandA', 'Electric', 'Automatic', 'MID_DRIVE', 'Mountain'),
+    (450.0, 220.0, 45.0, 110.0, 'L', 'BrandB', 'Electric', 'Manual', 'REAR_HUB', 'City');
+
+-- Insert into bike
+INSERT INTO public.bike (accu_capacity, mileage, production_date, bike_model_id, chassis_number,owner_id)
+VALUES
+    (500.0, 1000.0, '2022-01-01', 1, 'CH123456789',1),
+    (450.0, 1500.0, '2021-06-15', 2, 'CH987654321',2);
+
+-- Insert into test_bench
+INSERT INTO public.test_bench (condition, production_date, sell_date, status, bike_shop_id, version)
+VALUES
+    (true, '2020-05-10', NULL, true, 1, 1),
+    (false, '2019-08-20', '2021-12-25', false, 2, 2);
+
+-- Insert into test
+INSERT INTO public.test (assistance_level, battery_capacity, battery_current, battery_temperature, battery_voltage, bike_wheel_speed, cadance, charge_status, engine, engine_power, horizontal_inclination_sensor, load_cell, load_power, rol, rol_torque, status_plug, torque_crank, vertical_inclination_sensor, wheel_power, bike_id, date_time, test_bench_id)
+VALUES
+    (3, 500.0, 10.0, 25.0, 48.0, 30.0, 80, true, 1, 250.0, 5.0, 100.0, 200, 2.0, 10.0, true, 15.0, 3.0, 200.0, 1, '2023-10-01 10:00:00', 1),
+    (2, 450.0, 8.0, 22.0, 36.0, 25.0, 70, false, 2, 220.0, 4.0, 90.0, 180, 1.5, 8.0, false, 12.0, 2.5, 180.0, 2, '2023-10-02 11:00:00', 2);
+
+-- Insert into test_bench_error
+INSERT INTO public.test_bench_error (id,test_id, timestamp, error_code, message)
+VALUES
+    (1,1, '2023-10-01 10:05:00', 'ERORR_1', 'Battery voltage low'),
+    (2,2, '2023-10-02 11:10:00', 'ERORR_2', 'Engine power fluctuation');
+
+-- Insert into software_error
+INSERT INTO public.software_error (id, profile_id, timestamp, error_code, message, page)
+VALUES
+    (1, 1, '2023-10-01 09:00:00', 'ERORR_1', 'Login failed', 'LoginPage'),
+    (2, 2, '2023-10-02 10:00:00', 'ERORR_2', 'Data not found', 'Dashboard');
+
+-- Insert into log
+INSERT INTO public.log (profile_id, timestamp, message)
+VALUES
+    (1, '2023-10-01 09:30:00', 'User logged in'),
+    (2, '2023-10-02 10:30:00', 'Data fetched successfully');
