@@ -1,7 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.presentation.mvc;
 
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
@@ -9,18 +8,17 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 public class TechnicianController {
 
-    private final TechnicianService adminService;
+    private final TechnicianService technicianService;
 
     public TechnicianController(TechnicianService adminService) {
-        this.adminService = adminService;
+        this.technicianService = adminService;
     }
 
     @GetMapping("/admin/technicians")
-    public ModelAndView viewAllTechniciansForAdmin() {
-        String currentEmail = SecurityContextHolder.getContext().getAuthentication().getName();
+    public ModelAndView viewAllTechniciansForAdminByBikeShop() {
         var mav = new ModelAndView();
         mav.setViewName("technicians");
-        mav.addObject("technicians", adminService.getAllTechniciansForAdmin(currentEmail));
+        mav.addObject("technicians", technicianService.getTechniciansForAdminByBikeShop());
         return mav;
     }
 }

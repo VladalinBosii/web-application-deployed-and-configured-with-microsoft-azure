@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', function ()  {
 
 async function deleteTechnician(event) {
     const button = event.target.closest('button');
-    const divElement = button.closest('.list-group-item');
-    const technicianId = parseInt(divElement.id.replace('technician-', ''));
+    const tableRow = button.closest('tr');
+    const technicianId = parseInt(tableRow.id.replace('technician-', ''));
     if (isNaN(technicianId)) {
         console.error('Invalid Technician Id : ' + technicianId );
         return;
@@ -19,12 +19,14 @@ async function deleteTechnician(event) {
                 method: 'DELETE'
             });
         if (response.status === 204) {
-            divElement.remove();
+            tableRow.remove();
         } else  {
             console.error('Unable to delete Technician');
+            alert('Unable to delete Technician');
         }
 
     } catch (error) {
         console.error(error);
+        alert('An error occurred while deleting the technician');
     }
 }

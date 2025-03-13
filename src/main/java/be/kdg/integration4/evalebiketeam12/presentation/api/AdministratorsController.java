@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/admin")
-public class TechniciansController {
+public class AdministratorsController {
 
     private final TechnicianService technicianService;
 
-    public TechniciansController(TechnicianService adminService) {
+    public AdministratorsController(TechnicianService adminService) {
         this.technicianService = adminService;
     }
 

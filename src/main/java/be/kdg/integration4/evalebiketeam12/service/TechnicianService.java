@@ -5,6 +5,6 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
 import java.util.List;
 
 public interface TechnicianService {
-    List<TechnicianDTO> getAllTechniciansForAdmin(String email);
+    List<TechnicianDTO> getTechniciansForAdminByBikeShop();
     void deleteTechnicians (long technicianId);
 }
