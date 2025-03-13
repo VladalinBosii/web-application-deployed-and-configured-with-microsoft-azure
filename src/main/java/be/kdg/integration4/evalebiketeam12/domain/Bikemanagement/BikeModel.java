@@ -27,7 +27,7 @@ public class BikeModel {
     private double enginePowerNominal;
     private double engineTorque;
 
-    @OneToMany(fetch = FetchType.LAZY)
+    @OneToMany(mappedBy="bikeModel",fetch = FetchType.LAZY)
     private List<Bike> bikes;
 
     public BikeModel() {}

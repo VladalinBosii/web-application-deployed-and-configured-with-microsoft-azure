@@ -24,7 +24,7 @@ public class BikeShop {
         @Column(nullable = false)
         private String country;
 
-        @OneToMany(mappedBy = "bikeshop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<TestBench> testBenches= new ArrayList<>();
 
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)

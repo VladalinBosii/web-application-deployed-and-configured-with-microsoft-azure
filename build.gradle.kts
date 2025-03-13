@@ -31,7 +31,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("org.springframework.boot:spring-boot-starter-security")  // Security
     testImplementation("org.springframework.security:spring-security-test")  // Security testing
-    implementation ("org.projectlombok:lombok:1.18.24") // Use the latest version
+    implementation ("org.projectlombok:lombok:1.18.24")
+    implementation ("org.apache.poi:poi-ooxml:5.2.3")
 }
 
 tasks.withType<Test> {

@@ -1,9 +1,11 @@
 package be.kdg.integration4.evalebiketeam12.presentation.mvc;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.ModelAndView;
 
-@RestController
+@Controller
 public class DashboardController {
     @GetMapping("/admin")
     public String adminDashboard() {
@@ -16,8 +18,10 @@ public class DashboardController {
     }
 
     @GetMapping("/technician")
-    public String technicianDashboard() {
-        return "Welcome, Technician!";
+    public ModelAndView technicianDashboard() {
+        var mav = new ModelAndView();
+        mav.setViewName("technician-dashboard");
+        return mav;
     }
 
     @GetMapping("/bikeowner")
