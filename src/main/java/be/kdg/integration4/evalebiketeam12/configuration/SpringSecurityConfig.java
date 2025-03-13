@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -34,7 +35,18 @@ public class SpringSecurityConfig {
                         .failureUrl("/login?error=true")
                         .permitAll()
 
+                ).exceptionHandling(exceptionHandling ->
+                        exceptionHandling.authenticationEntryPoint(
+                                (request, response, exception) -> {
+                                    if (request.getRequestURI().startsWith("/api")) {
+                                        response.setStatus(HttpStatus.FORBIDDEN.value());
+                                    } else {
+                                        response.sendRedirect(
+                                                request.getContextPath() + "/login");
+                                    }
+                                })
                 )
+
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
