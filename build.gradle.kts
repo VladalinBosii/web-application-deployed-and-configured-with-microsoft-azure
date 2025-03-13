@@ -33,6 +33,8 @@ dependencies {
     testImplementation("org.springframework.security:spring-security-test")  // Security testing
     implementation ("org.projectlombok:lombok:1.18.24")
     implementation ("org.apache.poi:poi-ooxml:5.2.3")
+    implementation ("org.mapstruct:mapstruct:1.6.3")
+    annotationProcessor ("org.mapstruct:mapstruct-processor:1.6.3")
 }
 
 tasks.withType<Test> {
