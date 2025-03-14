@@ -51,8 +51,6 @@ public class BikeController {
         mav.setViewName("bikes");
         mav.addObject("bike",bikeService.getBikesByAuthenthicationWithModelAndOwner(authentication)
                 .stream().map(this::mapToBikeViewModel).toList());
-
-
         return mav;
     }
 
@@ -65,5 +63,4 @@ public class BikeController {
                 map(this::mapToBikeViewModel).orElseThrow());
         return mav;
     }
-
 }
