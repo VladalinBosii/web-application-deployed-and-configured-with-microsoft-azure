@@ -1,24 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Admin Dashboard</title>
+    <title>Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/dashboardStyle.css">
     <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
 </head>
 <body>
 <!-- Navbar Fragment -->
-<nav th:replace="~{fragments/navbar_superadmin :: navbar}"></nav>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
 
-<!-- Hero Section -->
 <section class="dashboard-hero text-white">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-md-12 text-center">
+            <!-- Hero Section for TECHNICIAN -->
+            <div class="col-md-12 text-center" sec:authorize="hasRole('TECHNICIAN')">
+                <h1 class="display-4 mb-3 gradient-text">Hello, <span th:text="${technicianName}">Technician</span></h1>
+                <h2 class="lead mb-4">Current Bench: <span th:text="${benchId}"></span></h2>
+            </div>
+            <!-- Hero Section for BIKEOWNER -->
+            <div class="col-md-12 text-center" sec:authorize="hasRole('BIKEOWNER')">
+                <h1 class="display-4 mb-3 gradient-text">Bike Owner Dashboard</h1>
+                <p class="lead">Manage your eBike diagnostics and reports</p>
+            </div>
+            <!-- Hero Section for ADMIN -->
+
+            <div class="col-md-12 text-center" sec:authorize="hasRole('ADMIN')">
+                <h1 class="display-4 mb-3 gradient-text">Admin Dashboard</h1>
+                <p class="lead">Manage your eBike diagnostics system efficiently</p>
+            </div>
+
+            <!-- Hero Section for SUPERADMIN -->
+            <div class="col-md-12 text-center" sec:authorize="hasRole('SUPERADMIN')">
                 <h1 class="display-4 mb-3 gradient-text">Super Admin Dashboard</h1>
                 <p class="lead">Manage your eBike diagnostics system with full control</p>
             </div>
@@ -30,8 +48,8 @@
 <div class="container py-5">
     <div class="row justify-content-center g-4">
         <!-- Existing Admin Features -->
-        <div class="col-md-4 col-6" sec:authorize="hasRole('ADMIN')">
-            <a href="#" class="text-decoration-none">
+        <div class="col-md-4 col-6">
+            <a href="/bikes" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-bicycle feature-icon"></i>
@@ -41,8 +59,8 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a href="#" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN','TECHNICIAN')">
+            <a href="/bikeowners" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-person-fill feature-icon"></i>
@@ -52,8 +70,8 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a href="#" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN','TECHNICIAN')">
+            <a href="/test-benches" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-tools feature-icon"></i>
@@ -63,8 +81,8 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a th:href="@{/admin/technicians}" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN')">
+            <a href="/technicians" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-person-gear feature-icon"></i>
@@ -75,7 +93,7 @@
         </div>
 
         <div class="col-md-4 col-6">
-            <a href="#" class="text-decoration-none">
+            <a href="/reports" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-card-text feature-icon"></i>
@@ -85,8 +103,8 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a href="#" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN')">
+            <a href="/errors" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-exclamation-octagon-fill feature-icon"></i>
@@ -97,8 +115,8 @@
         </div>
 
         <!-- Additional Super Admin Features -->
-        <div class="col-md-4 col-6">
-            <a th:href="@{/superadmin/admins}" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('SUPERADMIN')">
+            <a href="/admins" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-person-badge feature-icon"></i>
@@ -108,8 +126,8 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a th:href="@{/superadmin/bikeshops}" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('SUPERADMIN')">
+            <a href="/bike-shops" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-shop feature-icon"></i>
@@ -119,12 +137,23 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6">
-            <a th:href="@{/superadmin/logs}" class="text-decoration-none">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('SUPERADMIN')">
+            <a href="/logs" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-journal-text feature-icon"></i>
                         <h4>Logs</h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('TECHNICIAN')">
+            <a href="/safety-check" class="text-decoration-none">
+                <div class="feature-card step-card">
+                    <div class="text-center">
+                        <i class="fas fa-play-circle feature-icon"></i>
+                        <h4>New Test</h4>
                     </div>
                 </div>
             </a>

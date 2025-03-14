@@ -33,4 +33,9 @@ public class DashboardController {
         mav.setViewName("superadmin_dashboard");
         return mav;
     }
+
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "dashboard";
+    }
 }
