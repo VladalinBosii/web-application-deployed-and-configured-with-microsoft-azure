@@ -5,7 +5,6 @@ import be.kdg.integration4.evalebiketeam12.repository.BikeRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -31,41 +30,32 @@ public class BikeServiceJpa implements BikeService {
     }
 
     @Override
-    public List<Bike> getAllBikesWithBikeModelAndOwner() {
-        return bikeRepository.findAll();
-    }
-
-    @Override
     public Optional<Bike> getBikeWithBikeModelAndOwner(long id) {
-        return bikeRepository.findById(id);
+        return bikeRepository.findByIdWithBikeModelAndOwner(id);
     }
 
     @Override
-    public Optional<Bike> getBikesByOwnerId(long ownerId) {
-        return bikeRepository.findBikesByOwnerId(ownerId);
-    }
-
-    @Override
-    public List<Bike> getBikesByOwnerEmail(String email) {
-        return bikeRepository.findBikesByOwnerEmail(email);
-    }
-
-    @Override
-    public boolean isOwner(Authentication authentication, long id) {
-        return authentication.getName().equals(String.valueOf(bikeRepository.findById(id).orElseThrow().getOwner().getEmail()));
+    public boolean isAuthorized(Authentication authentication, long id) {
+        String role = authentication.getAuthorities().iterator().next().getAuthority();
+        return switch (role) {
+            case "ROLE_BIKEOWNER" -> authentication.getName()
+                    .equals(String.valueOf(bikeRepository.findByIdWithBikeModelAndOwner(id).orElseThrow(() -> new RuntimeException("Bike with id " + id + " not found"))
+                    .getOwner().getEmail()));
+            case "ROLE_ADMIN" -> bikeRepository.existsByIdAndAdminEmail(id, authentication.getName());
+            case "ROLE_TECHNICIAN" -> bikeRepository.existsByIdAndTechnicianEmail(id, authentication.getName());
+            default -> throw new IllegalStateException("Unexpected role: " + role);
+        };
     }
 
     @Override
     public List<Bike> getBikesByAuthenthicationWithModelAndOwner(Authentication authentication) {
         String role = authentication.getAuthorities().iterator().next().getAuthority();
         return switch (role) {
-            case "ROLE_SUPERADMIN" -> bikeRepository.findAll();
-            case "ROLE_BIKEOWNER" -> bikeRepository.findBikesByOwnerEmail(authentication.getName());
-//            case "ROLE_ADMIN":
-//                return
-//            case "ROLE_TECHNICIAN":
-//                return
-            default -> null;
+            case "ROLE_SUPERADMIN" -> bikeRepository.findAllWithBikeModelAndOwner();
+            case "ROLE_BIKEOWNER" -> bikeRepository.findBikesByOwnerEmailWithBikeModelAndOwner(authentication.getName());
+            case "ROLE_ADMIN" -> bikeRepository.findBikesByAdminEmailWithBikeModelAndOwner(authentication.getName());
+            case "ROLE_TECHNICIAN" -> bikeRepository.findBikesByTechnicianEmailWithBikeModelAndOwner(authentication.getName());
+            default -> throw new IllegalStateException("Unexpected role: " + role);
         };
     }
 }

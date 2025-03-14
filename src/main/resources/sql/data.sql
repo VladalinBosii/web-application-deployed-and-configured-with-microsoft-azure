@@ -43,30 +43,72 @@ VALUES
     (4, 4, 'tech4@example.com', 'Tech', 'Four', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa'), --pass19
     (5, 5, 'tech5@example.com', 'Tech', 'Five', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq'); --pass20
 
--- Insert into bike_model
+-- Insert into bike_model (add more models)
 INSERT INTO public.bike_model (engine_power_max, engine_power_nominal, engine_torque, max_support, bike_size, brand, engine_type, gear_type, powertrain, type)
 VALUES
-    (500.0, 250.0, 50.0, 120.0, 'M', 'BrandA', 'Electric', 'Automatic', 'MID_DRIVE', 'Mountain'),
-    (450.0, 220.0, 45.0, 110.0, 'L', 'BrandB', 'Electric', 'Manual', 'REAR_HUB', 'City');
+    (600.0, 300.0, 60.0, 130.0, 'XL', 'BrandC', 'Hybrid', 'Automatic', 'FRONT_HUB', 'Road'),
+    (550.0, 275.0, 55.0, 125.0, 'S', 'BrandD', 'Electric', 'Manual', 'REAR_HUB', 'Hybrid'),
+    (480.0, 240.0, 48.0, 115.0, 'M', 'BrandE', 'Electric', 'Automatic', 'MID_DRIVE', 'City');
 
--- Insert into bike
-INSERT INTO public.bike (accu_capacity, mileage, production_date, bike_model_id, chassis_number,owner_id)
+-- Insert into bike (10 bikes)
+INSERT INTO public.bike (accu_capacity, mileage, production_date, bike_model_id, chassis_number, owner_id)
 VALUES
-    (500.0, 1000.0, '2022-01-01', 1, 'CH123456789',1),
-    (450.0, 1500.0, '2021-06-15', 2, 'CH987654321',2);
+    -- Shop 1 bikes (admin1, tech1)
+    (500.0, 1000.0, '2022-01-01', 1, 'CH1000001', 1),  -- Bike 1
+    (550.0, 1200.0, '2022-02-01', 2, 'CH1000002', 2),  -- Bike 2
 
--- Insert into test_bench
+    -- Shop 2 bikes (admin2, tech2)
+    (600.0, 1500.0, '2021-03-01', 1, 'CH2000001', 3),  -- Bike 3
+    (480.0, 1800.0, '2021-04-01', 2, 'CH2000002', 4),  -- Bike 4
+
+    -- Shop 3 bikes (admin3, tech3)
+    (520.0, 2000.0, '2020-05-01', 1, 'CH3000001', 5),  -- Bike 5
+    (530.0, 2100.0, '2020-06-01', 2, 'CH3000002', 1),  -- Bike 6
+
+    -- Shop 4 bikes (admin4, tech4)
+    (540.0, 2200.0, '2019-07-01', 1, 'CH4000001', 2),  -- Bike 7
+    (560.0, 2300.0, '2019-08-01', 2, 'CH4000002', 3),  -- Bike 8
+
+    -- Shop 5 bikes (admin5, tech5)
+    (580.0, 2400.0, '2018-09-01', 1, 'CH5000001', 4),  -- Bike 9
+    (590.0, 2500.0, '2018-10-01', 2, 'CH5000002', 5);  -- Bike 10
+
+-- Insert into test_bench (one per shop)
 INSERT INTO public.test_bench (condition, production_date, sell_date, status, bike_shop_id, version)
 VALUES
-    (true, '2020-05-10', NULL, true, 1, 1),
-    (false, '2019-08-20', '2021-12-25', false, 2, 2);
+    (true, '2020-01-01', NULL, true, 1, 1),  -- Test Bench 1 (Shop 1)
+    (true, '2020-02-01', NULL, true, 2, 1),  -- Test Bench 2 (Shop 2)
+    (true, '2020-03-01', NULL, true, 3, 1),  -- Test Bench 3 (Shop 3)
+    (true, '2020-04-01', NULL, true, 4, 1),  -- Test Bench 4 (Shop 4)
+    (true, '2020-05-01', NULL, true, 5, 1);  -- Test Bench 5 (Shop 5)
 
--- Insert into test
-INSERT INTO public.test (assistance_level, battery_capacity, battery_current, battery_temperature, battery_voltage, bike_wheel_speed, cadance, charge_status, engine, engine_power, horizontal_inclination_sensor, load_cell, load_power, rol, rol_torque, status_plug, torque_crank, vertical_inclination_sensor, wheel_power, bike_id, date_time, test_bench_id)
+-- Insert into test (link bikes to technicians/shops)
+INSERT INTO public.test (
+    assistance_level, battery_capacity, battery_current, battery_temperature, battery_voltage,
+    bike_wheel_speed, cadance, charge_status, engine, engine_power, horizontal_inclination_sensor,
+    load_cell, load_power, rol, rol_torque, status_plug, torque_crank, vertical_inclination_sensor,
+    wheel_power, bike_id, date_time, test_bench_id, technician_id
+)
 VALUES
-    (3, 500.0, 10.0, 25.0, 48.0, 30.0, 80, true, 1, 250.0, 5.0, 100.0, 200, 2.0, 10.0, true, 15.0, 3.0, 200.0, 1, '2023-10-01 10:00:00', 1),
-    (2, 450.0, 8.0, 22.0, 36.0, 25.0, 70, false, 2, 220.0, 4.0, 90.0, 180, 1.5, 8.0, false, 12.0, 2.5, 180.0, 2, '2023-10-02 11:00:00', 2);
+    -- Shop 1 tests (tech1)
+    (3, 500.0, 10.0, 25.0, 48.0, 30.0, 80, true, 1, 250.0, 5.0, 100.0, 200, 2.0, 10.0, true, 15.0, 3.0, 200.0, 1, '2023-10-01 10:00:00', 1, 1),  -- Bike 1
+    (2, 550.0, 11.0, 26.0, 49.0, 31.0, 81, true, 1, 260.0, 5.1, 101.0, 201, 2.1, 10.1, true, 15.1, 3.1, 201.0, 2, '2023-10-02 10:00:00', 1, 1),  -- Bike 2
 
+    -- Shop 2 tests (tech2)
+    (3, 600.0, 12.0, 27.0, 50.0, 32.0, 82, true, 1, 270.0, 5.2, 102.0, 202, 2.2, 10.2, true, 15.2, 3.2, 202.0, 3, '2023-10-03 10:00:00', 2, 2),  -- Bike 3
+    (2, 480.0, 13.0, 28.0, 51.0, 33.0, 83, true, 1, 280.0, 5.3, 103.0, 203, 2.3, 10.3, true, 15.3, 3.3, 203.0, 4, '2023-10-04 10:00:00', 2, 2),  -- Bike 4
+
+    -- Shop 3 tests (tech3)
+    (3, 520.0, 14.0, 29.0, 52.0, 34.0, 84, true, 1, 290.0, 5.4, 104.0, 204, 2.4, 10.4, true, 15.4, 3.4, 204.0, 5, '2023-10-05 10:00:00', 3, 3),  -- Bike 5
+    (2, 530.0, 15.0, 30.0, 53.0, 35.0, 85, true, 1, 300.0, 5.5, 105.0, 205, 2.5, 10.5, true, 15.5, 3.5, 205.0, 6, '2023-10-06 10:00:00', 3, 3),  -- Bike 6
+
+    -- Shop 4 tests (tech4)
+    (3, 540.0, 16.0, 31.0, 54.0, 36.0, 86, true, 1, 310.0, 5.6, 106.0, 206, 2.6, 10.6, true, 15.6, 3.6, 206.0, 7, '2023-10-07 10:00:00', 4, 4),  -- Bike 7
+    (2, 560.0, 17.0, 32.0, 55.0, 37.0, 87, true, 1, 320.0, 5.7, 107.0, 207, 2.7, 10.7, true, 15.7, 3.7, 207.0, 8, '2023-10-08 10:00:00', 4, 4),  -- Bike 8
+
+    -- Shop 5 tests (tech5)
+    (3, 580.0, 18.0, 33.0, 56.0, 38.0, 88, true, 1, 330.0, 5.8, 108.0, 208, 2.8, 10.8, true, 15.8, 3.8, 208.0, 9, '2023-10-09 10:00:00', 5, 5),  -- Bike 9
+    (2, 590.0, 19.0, 34.0, 57.0, 39.0, 89, true, 1, 340.0, 5.9, 109.0, 209, 2.9, 10.9, true, 15.9, 3.9, 209.0, 10, '2023-10-10 10:00:00', 5, 5);  -- Bike 10
 -- Insert into test_bench_error
 INSERT INTO public.test_bench_error (id,test_id, timestamp, error_code, message)
 VALUES

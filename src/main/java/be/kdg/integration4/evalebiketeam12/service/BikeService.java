@@ -9,10 +9,7 @@ import java.util.Optional;
 public interface BikeService {
     List<Bike> getAllBikes();
     Optional<Bike> getBike(Long id);
-    List<Bike> getAllBikesWithBikeModelAndOwner();
     Optional<Bike> getBikeWithBikeModelAndOwner(long id);
-    Optional<Bike> getBikesByOwnerId(long ownerId);
-    List<Bike> getBikesByOwnerEmail(String email);
-    boolean isOwner(Authentication authentication, long id);
+    boolean isAuthorized(Authentication authentication, long id);
     List<Bike> getBikesByAuthenthicationWithModelAndOwner(Authentication authentication);
 }
