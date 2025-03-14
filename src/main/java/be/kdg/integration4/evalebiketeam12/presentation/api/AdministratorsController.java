@@ -1,11 +1,10 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -22,4 +21,13 @@ public class AdministratorsController {
         technicianService.deleteTechnicians(technicianId);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/update-technician/{technicianId}")
+    public ResponseEntity<UpdateTechnicianDto> updateTechnician(@PathVariable long technicianId,
+                                                          @RequestBody UpdateTechnicianDto updatedTechnician) {
+
+        UpdateTechnicianDto updateTechnicianDto = technicianService.updateTechnician(technicianId, updatedTechnician);
+        return ResponseEntity.ok(updateTechnicianDto);
+    }
+
 }

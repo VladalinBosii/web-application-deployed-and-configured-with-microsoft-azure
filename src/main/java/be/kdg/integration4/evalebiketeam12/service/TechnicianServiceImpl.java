@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.service;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Admin;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.TechnicianMapper;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import be.kdg.integration4.evalebiketeam12.repository.TechnicianRepository;
@@ -18,13 +19,13 @@ import java.util.stream.Collectors;
 public class TechnicianServiceImpl implements TechnicianService {
 
     private final TechnicianRepository technicianRepository;
-    private final TechnicianMapper technicianMapper;
     private final ProfileRepository profileRepository;
+    private final TechnicianMapper technicianMapper;
 
-    public TechnicianServiceImpl(TechnicianRepository technicianRepository, TechnicianMapper technicianMapper, ProfileRepository profileRepository) {
+    public TechnicianServiceImpl(TechnicianRepository technicianRepository, ProfileRepository profileRepository, TechnicianMapper technicianMapper) {
         this.technicianRepository = technicianRepository;
-        this.technicianMapper = technicianMapper;
         this.profileRepository = profileRepository;
+        this.technicianMapper = technicianMapper;
     }
 
     @Override
@@ -38,10 +39,23 @@ public class TechnicianServiceImpl implements TechnicianService {
 
     @Override
     public void deleteTechnicians(long technicianId) {
-        Technician technicianProfile = technicianRepository.findById(technicianId)
+        var technicianProfile = technicianRepository.findById(technicianId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Technician not found"));
         technicianRepository.delete(technicianProfile);
     }
+
+    @Override
+    public UpdateTechnicianDto updateTechnician(long technicianId, UpdateTechnicianDto updateTechnicianDto) {
+        var technician = technicianRepository.findById(technicianId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Technician not found"));
+
+        technician.setFirstName(updateTechnicianDto.firstName());
+        technician.setLastName(updateTechnicianDto.lastName());
+
+        var updatedTechnician = technicianRepository.save(technician);
+        return technicianMapper.toUpdateDto(updatedTechnician);
+    }
+
 
     private Admin adminProfileCheck() {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
