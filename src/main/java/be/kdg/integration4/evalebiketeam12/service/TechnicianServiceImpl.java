@@ -29,12 +29,16 @@ public class TechnicianServiceImpl implements TechnicianService {
     }
 
     @Override
-    public List<TechnicianDTO> getTechniciansForAdminByBikeShop() {
-        Admin admin = adminProfileCheck();
-        List<Technician> technicians = technicianRepository.findByBikeShopId(admin.getBikeShop().getId());
-        return technicians.stream()
-                .map(technicianMapper::toDto)
-                .collect(Collectors.toList());
+    public List<TechnicianDTO> getTechniciansByBikeShopAndAuthentication() {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
+            case "ROLE_SUPERADMIN" -> technicianRepository.findAll().stream().map(technicianMapper::toDto).toList();
+            case "ROLE_ADMIN" ->  technicianRepository
+                    .findByBikeShopId(((Admin) profileRepository
+                            .findByEmail(SecurityContextHolder.getContext().getAuthentication().getName())
+                            .orElseThrow(() -> new RuntimeException("Admin not found")))
+                            .getBikeShop().getId()).stream().map(technicianMapper::toDto).toList();
+            default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
+        };
     }
 
     @Override
@@ -54,12 +58,5 @@ public class TechnicianServiceImpl implements TechnicianService {
 
         var updatedTechnician = technicianRepository.save(technician);
         return technicianMapper.toUpdateDto(updatedTechnician);
-    }
-
-
-    private Admin adminProfileCheck() {
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        return (Admin) profileRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Admin not found"));
     }
 }

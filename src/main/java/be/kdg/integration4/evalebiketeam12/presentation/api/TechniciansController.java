@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
 import org.springframework.http.ResponseEntity;
@@ -8,11 +7,11 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/admin")
-public class AdministratorsController {
+public class TechniciansController {
 
     private final TechnicianService technicianService;
 
-    public AdministratorsController(TechnicianService adminService) {
+    public TechniciansController(TechnicianService adminService) {
         this.technicianService = adminService;
     }
 
