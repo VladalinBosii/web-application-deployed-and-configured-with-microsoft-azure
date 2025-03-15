@@ -25,4 +25,6 @@ public interface BikeMapper {
     @Mapping(source = "owner.email", target = "email")
     BikeDto toBikeDto(Bike bike);
     List<BikeDto> toBikeDtoList(List<Bike> bikes);
+
+    Bike toBike(BikeDto bikeDto);
 }

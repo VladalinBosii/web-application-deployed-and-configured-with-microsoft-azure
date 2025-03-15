@@ -44,14 +44,19 @@ public class BikeController {
         );
     }
 
+//    @Deprecated
+//    @GetMapping("/bikes")
+//    public ModelAndView allBikes() {
+//        var mav = new ModelAndView();
+//        mav.setViewName("bikes");
+//        mav.addObject("bike",bikeService.getBikesByAuthenthicationWithModelAndOwner()
+//                .stream().map(this::mapToBikeViewModel).toList());
+//        return mav;
+//    }
+
     @GetMapping("/bikes")
-    public ModelAndView allBikes() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        var mav = new ModelAndView();
-        mav.setViewName("bikes");
-        mav.addObject("bike",bikeService.getBikesByAuthenthicationWithModelAndOwner(authentication)
-                .stream().map(this::mapToBikeViewModel).toList());
-        return mav;
+    public String bikes() {
+        return "bikes";
     }
 
     @GetMapping("/bike")

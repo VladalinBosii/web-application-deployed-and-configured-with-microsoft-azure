@@ -6,7 +6,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class TestController {
-    @GetMapping("/technician/safety-check")
+    @GetMapping("/safety-check")
     public ModelAndView technicianDashboard() {
         var mav = new ModelAndView();
         mav.setViewName("safety-check");
