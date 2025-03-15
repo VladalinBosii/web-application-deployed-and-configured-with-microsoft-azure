@@ -1,12 +1,15 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
+import org.springframework.security.core.Authentication;
+
 import java.util.List;
 import java.util.Optional;
 
 public interface BikeService {
     List<Bike> getAllBikes();
     Optional<Bike> getBike(Long id);
-    List<Bike> getAllBikesWithBikeModelAndOwner();
     Optional<Bike> getBikeWithBikeModelAndOwner(long id);
+    boolean isAuthorized(Authentication authentication, long id);
+    List<Bike> getBikesByAuthenthicationWithModelAndOwner();
 }

@@ -12,12 +12,12 @@ import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/reports")
-public class ReportController {
-    private static final Logger logger = LoggerFactory.getLogger(ReportController.class);
+public class ReportsController {
+    private static final Logger logger = LoggerFactory.getLogger(ReportsController.class);
 
     private final ReportService reportService;
 
-    public ReportController(ReportService reportService) {
+    public ReportsController(ReportService reportService) {
         this.reportService = reportService;
     }
 

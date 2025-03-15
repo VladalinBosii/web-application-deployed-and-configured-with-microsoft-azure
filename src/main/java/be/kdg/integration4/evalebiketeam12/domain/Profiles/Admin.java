@@ -18,4 +18,12 @@ import lombok.Setter;
 public class Admin extends Profile {
     @ManyToOne(fetch= FetchType.LAZY)
     private BikeShop bikeShop;
+
+    public BikeShop getBikeShop() {
+        return bikeShop;
+    }
+
+    public void setBikeShop(BikeShop bikeShop) {
+        this.bikeShop = bikeShop;
+    }
 }
