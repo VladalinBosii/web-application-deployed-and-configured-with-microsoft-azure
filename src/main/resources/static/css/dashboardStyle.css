@@ -11,6 +11,12 @@ body {
     overflow-x: hidden;
 }
 
+.gradient-text {
+    background: linear-gradient(45deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 .dashboard-hero {
     height: 50vh;
     background: linear-gradient(45deg, var(--primary) 0%, var(--dark) 100%);
@@ -19,12 +25,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.gradient-text {
-    background: linear-gradient(45deg, var(--accent), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 .feature-card {
@@ -55,6 +55,32 @@ footer {
     color: var(--accent);
     clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
     padding-top: 80px;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.status-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-custom {
+    background: var(--primary);
+    border: none;
+    transition: background 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background: var(--dark);
 }
 
 @media (max-width: 768px) {
