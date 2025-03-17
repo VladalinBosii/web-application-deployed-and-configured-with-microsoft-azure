@@ -23,18 +23,16 @@ public class SpringSecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/superadmin/**").hasRole("SUPERADMIN")
-                        .requestMatchers("/technician/**").hasRole("TECHNICIAN")
-                        .requestMatchers("/bikeowner/**").hasRole("BIKEOWNER")
+                        .requestMatchers("/safety-check").hasRole("TECHNICIAN")
+                        .requestMatchers("/technicians").hasAnyRole("ADMIN","SUPERADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .successHandler(customSuccessHandler())
-                        .failureUrl("/login?error=true")
+                        .defaultSuccessUrl("/dashboard", true) // Redirect to /dashboard after successful login
+                        .failureUrl("/login?error=true") // Redirect to login page with error on failure
                         .permitAll()
 
                 )
@@ -49,11 +47,6 @@ public class SpringSecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
-    }
-
-    @Bean
-    public AuthenticationSuccessHandler customSuccessHandler() {
-        return new CustomAuthenticationSuccessHandler();
     }
 
     @Bean

@@ -14,11 +14,11 @@ public class TechnicianController {
         this.technicianService = adminService;
     }
 
-    @GetMapping("/admin/technicians")
+    @GetMapping("/technicians")
     public ModelAndView viewAllTechniciansForAdminByBikeShop() {
         var mav = new ModelAndView();
         mav.setViewName("technicians");
-        mav.addObject("technicians", technicianService.getTechniciansForAdminByBikeShop());
+        mav.addObject("technicians", technicianService.getTechniciansByBikeShopAndAuthentication());
         return mav;
     }
 }

@@ -6,27 +6,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class DashboardController {
-    @GetMapping("/admin")
-    public ModelAndView adminDashboard() {
-        var mav = new ModelAndView();
-        mav.setViewName("admin_dashboard");
-        return mav;
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "dashboard";
     }
-
-        @GetMapping("/superadmin")
-        public String superAdminDashboard () {
-            return "Welcome, SuperAdmin!";
-        }
-
-        @GetMapping("/technician")
-        public ModelAndView technicianDashboard() {
-            var mav = new ModelAndView();
-            mav.setViewName("technician-dashboard");
-            return mav;
-        }
-
-        @GetMapping("/bikeowner")
-        public String bikeOwnerDashboard () {
-            return "Welcome, Bike Owner!";
-        }
 }

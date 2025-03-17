@@ -11,5 +11,5 @@ public interface BikeService {
     Optional<Bike> getBike(Long id);
     Optional<Bike> getBikeWithBikeModelAndOwner(long id);
     boolean isAuthorized(Authentication authentication, long id);
-    List<Bike> getBikesByAuthenthicationWithModelAndOwner(Authentication authentication);
+    List<Bike> getBikesByAuthenthicationWithModelAndOwner();
 }

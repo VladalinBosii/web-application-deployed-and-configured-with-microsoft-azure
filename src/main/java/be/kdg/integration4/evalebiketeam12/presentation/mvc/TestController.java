@@ -6,12 +6,10 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 
-@RequestMapping("/technician")
 
 public class TestController {
-
     @GetMapping("/safety-check")
-    public ModelAndView technicianSafetyCheck() {
+    public ModelAndView technicianDashboard() {
         var mav = new ModelAndView();
         mav.setViewName("safety-check");
         return mav;
