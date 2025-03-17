@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Runner</title>
+  <style>
+    .form-group { margin: 10px 0; }
+    .status { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+  <link rel="stylesheet" th:href="@{/css/checklistStyle.css}">
+  <script defer th:src="@{/js/testrunning.js}"
+          src="../static/js/testrunning.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<h1>Run Test</h1>
+<form id="testForm">
+  <div class="form-group">
+    <label>Test Type:
+      <select name="type" required>
+        <option value="STRESS">Stress</option>
+        <option value="EFFICIENCY">Efficiency</option>
+        <option value="MANUAL">Manual</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Battery Capacity (Wh):
+      <input type="number" name="batteryCapacity" min="1" required>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Max Support (%):
+      <input type="number" name="maxSupport" min="1" required>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Engine Power Max (W):
+      <input type="number" name="enginePowerMax" min="1" required>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Engine Power Nominal (W):
+      <input type="number" name="enginePowerNominal" min="1" required>
+    </label>
+  </div>
+
+  <div class="form-group">
+    <label>Engine Torque (Nm):
+      <input type="number" name="engineTorque" min="1" required>
+    </label>
+  </div>
+
+  <button type="submit">Start Test</button>
+</form>
+<div class="status" id="status"></div>
+</body>
+</html>
