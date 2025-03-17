@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,6 +15,6 @@ import java.util.List;
 @DiscriminatorValue("BIKEOWNER")
 @NoArgsConstructor
 public class BikeOwner extends Profile {
-    @OneToMany(fetch = FetchType.LAZY,mappedBy = "owner")
-    private final List<Bike> bikes= new ArrayList<>();
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
+    private final List<Bike> bikes = new ArrayList<>();
 }

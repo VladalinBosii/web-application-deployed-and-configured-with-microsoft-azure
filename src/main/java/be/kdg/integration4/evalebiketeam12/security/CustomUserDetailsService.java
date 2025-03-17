@@ -1,4 +1,4 @@
-package be.kdg.integration4.evalebiketeam12.service;
+package be.kdg.integration4.evalebiketeam12.security;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Profile;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import org.springframework.security.core.authority.AuthorityUtils;
@@ -26,5 +26,3 @@ public class CustomUserDetailsService implements UserDetailsService {
         );
     }
 }
-
-

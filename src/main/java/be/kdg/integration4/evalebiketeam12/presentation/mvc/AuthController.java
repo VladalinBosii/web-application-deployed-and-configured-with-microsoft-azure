@@ -24,18 +24,18 @@ public class AuthController {
         return "login";
     }
 
-    @PostMapping("/register")
-    public String registerNewUser(
-            @Valid BikeShopEmployeeViewModel bikeShopEmployeeViewModel,
-            HttpServletRequest request) throws ServletException {
-        profileService.createBikeShopEmployee(
-                bikeShopEmployeeViewModel.email(),
-        bikeShopEmployeeViewModel.firstName(),
-        bikeShopEmployeeViewModel.lastName(),
-        bikeShopEmployeeViewModel.password(),
-        bikeShopEmployeeViewModel.role(),
-        bikeShopEmployeeViewModel.bikeShopName()
-        );
-        return "redirect:/";
-    }
+//    @PostMapping("/register")
+//    public String registerNewUser(
+//            @Valid BikeShopEmployeeViewModel bikeShopEmployeeViewModel,
+//            HttpServletRequest request) throws ServletException {
+//        profileService.createBikeShopEmployee(
+//                bikeShopEmployeeViewModel.email(),
+//        bikeShopEmployeeViewModel.firstName(),
+//        bikeShopEmployeeViewModel.lastName(),
+//        bikeShopEmployeeViewModel.password(),
+//        bikeShopEmployeeViewModel.role(),
+//        bikeShopEmployeeViewModel.bikeShopName()
+//        );
+//        return "redirect:/";
+//    }
 }
