@@ -54,6 +54,9 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.security:spring-security-test") // Security testing
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    //Annotation scanning
+    implementation("org.reflections:reflections:0.10.2")
 }
 
 tasks.withType<Test> {

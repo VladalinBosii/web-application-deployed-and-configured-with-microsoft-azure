@@ -26,10 +26,11 @@ public class ProfileServiceJpa implements ProfileService {
     public Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role, long bikeShopId) {
         Profile profile;
         var bikeShop = bikeShopRepository.findById(bikeShopId);
-        if (bikeShop.isPresent()) {
+        if (bikeShop.isEmpty()) {
             return Optional.empty();
         }
-        switch (role) {
+        System.out.println(bikeShop.get());
+        switch (role.toUpperCase()) {
             case "ADMIN":
                 profile = new Admin();
                 ((Admin) profile).setBikeShop(bikeShop.get());

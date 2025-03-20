@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.domain.Profiles;
 import jakarta.persistence.*;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -22,11 +21,8 @@ public class ProfileRequest {
     @Setter
     private LocalDateTime requestDate;
 
-    public Profile getProfile() {
-        return profile;
-    }
-
     public void setProfile(Profile profile) {
+
         if (profile != null && !isValidProfile(profile)) {
             throw new IllegalArgumentException("ProfileRequest can only hold profiles annotated with @Requestable.");
         }

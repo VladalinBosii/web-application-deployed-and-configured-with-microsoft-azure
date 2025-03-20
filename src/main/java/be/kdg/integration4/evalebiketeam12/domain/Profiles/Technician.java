@@ -14,18 +14,13 @@ import java.util.List;
 @DiscriminatorValue("TECHNICIAN")
 @NoArgsConstructor
 @Requestable
+@Getter
 public class Technician extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "technician")
     private final List<Test> tests= new ArrayList<>();
 
+    @Setter
     @ManyToOne(fetch = FetchType.LAZY)
     private BikeShop bikeShop;
 
-    public BikeShop getBikeShop() {
-        return bikeShop;
-    }
-
-    public void setBikeShop(BikeShop bikeShop) {
-        this.bikeShop = bikeShop;
-    }
 }

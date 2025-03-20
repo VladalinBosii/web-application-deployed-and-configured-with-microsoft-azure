@@ -27,7 +27,7 @@ public class SpringSecurityConfig {
                         .requestMatchers("/", "/index", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers("/safety-check").hasRole("TECHNICIAN")
                         .requestMatchers("/technicians").hasAnyRole("ADMIN","SUPERADMIN")
-                        .requestMatchers("/register").hasAnyRole("ADMIN","TECHNICIAN")
+                        .requestMatchers("/register").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
