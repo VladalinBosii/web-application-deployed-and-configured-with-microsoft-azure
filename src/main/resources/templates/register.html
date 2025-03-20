@@ -45,7 +45,7 @@
 
                         <div class="mb-3">
                             <label for="role">Account Type</label>
-                            <select class="form-control" id="role" name="role" required>
+                            <select th:field="*{role}" class="form-control" id="role" name="role" required>
                                 <option th:each="role : ${roles}"
                                         th:value="${role}"
                                         th:text="${role}">
@@ -55,7 +55,7 @@
 
                         <div class="mb-3">
                             <label for="bikeShops" class="form-label">Bike shop</label>
-                            <select class="form-control" id="bikeShops" name="bikeShops" required>
+                            <select th:field="*{bikeShopId}" class="form-control" id="bikeShops" name="bikeShops" required>
                             </select>
                         </div>
 
