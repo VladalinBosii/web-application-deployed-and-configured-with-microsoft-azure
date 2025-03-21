@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.presentation.api.mapper;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
@@ -27,4 +28,5 @@ public interface BikeMapper {
     List<BikeDto> toBikeDtoList(List<Bike> bikes);
 
     Bike toBike(BikeDto bikeDto);
+
 }

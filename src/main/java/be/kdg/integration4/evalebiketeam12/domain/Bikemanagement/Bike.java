@@ -1,10 +1,7 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
-import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.enums.Powertrain;
-import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.enums.Size;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 import jakarta.persistence.*;
-import lombok.Data;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
