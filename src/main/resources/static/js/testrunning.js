@@ -37,7 +37,6 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
         console.log("Extracted Test ID:", testId); // Debugging step
 
         startPolling(testResponse.id);
-
     } catch (error) {
         showError(error.message);
     } finally {

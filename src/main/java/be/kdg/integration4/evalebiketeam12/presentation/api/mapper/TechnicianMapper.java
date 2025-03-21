@@ -9,5 +9,4 @@ import org.springframework.stereotype.Component;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface TechnicianMapper {
-    
 }
