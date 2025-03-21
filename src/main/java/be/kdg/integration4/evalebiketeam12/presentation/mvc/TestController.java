@@ -20,5 +20,4 @@ public class TestController {
         mav.setViewName("test-portal");
         return mav;
     }
-
-    }
+}
