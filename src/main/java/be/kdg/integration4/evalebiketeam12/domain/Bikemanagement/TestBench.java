@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -9,6 +10,7 @@ import java.util.List;
 
 @Entity
 @Data
+@NoArgsConstructor
 public class TestBench {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,10 +36,6 @@ public class TestBench {
 
         @Column(nullable = false)
         private long version;
-
-
-    public TestBench() {
-    }
 
 
     @Override
