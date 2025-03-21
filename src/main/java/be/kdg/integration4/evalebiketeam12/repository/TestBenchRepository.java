@@ -1,0 +1,14 @@
+package be.kdg.integration4.evalebiketeam12.repository;
+
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestBench;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
+    @Query("select tb from TestBench tb left join fetch tb.bikeShop")
+    List<TestBench> findAllWithBikeShop();
+}
