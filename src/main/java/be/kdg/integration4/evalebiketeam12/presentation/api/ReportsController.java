@@ -7,6 +7,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -14,16 +16,15 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api/reports")
 public class ReportsController {
     private static final Logger logger = LoggerFactory.getLogger(ReportsController.class);
-
     private final ReportService reportService;
 
     public ReportsController(ReportService reportService) {
         this.reportService = reportService;
     }
 
-
-    @PostMapping(consumes = "multipart/form-data", produces = "application/json")
-    public ResponseEntity<ReportDto> createReport(@RequestParam("file") MultipartFile file) {
+    // Handle CSV upload and return the parsed report as JSON.
+    @PostMapping(value = "/visualize", consumes = "multipart/form-data", produces = "application/json")
+    public ResponseEntity<ReportDto> visualizeReport(@RequestParam("file") MultipartFile file) {
         try {
             reportService.parseAndCacheReport(file);
             ReportDto report = reportService.getCachedReport();
@@ -31,33 +32,31 @@ public class ReportsController {
                 logger.warn("Failed to parse report from uploaded file.");
                 return ResponseEntity.badRequest().build();
             }
-            return ResponseEntity
-                    .status(HttpStatus.CREATED)
-                    .header("Location", "/api/reports/current")
-                    .body(report);
+            return ResponseEntity.ok(report);
         } catch (Exception ex) {
             logger.error("Error parsing or caching report:", ex);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
 
-
-    @GetMapping(value = "/current", produces = "application/json")
+    // Endpoint for getting the summary report.
+    @GetMapping("/current")
     public ResponseEntity<ReportSummaryDto> getCurrentReportSummary() {
-        ReportSummaryDto summary;
         try {
-            summary = reportService.generateSummaryReport();
+            ReportSummaryDto summary = reportService.generateSummaryReport();
+            if (summary == null) {
+                return ResponseEntity.notFound().build();
+            }
+            return ResponseEntity.ok(summary);
         } catch (IllegalStateException ex) {
             logger.warn("No cached report available:", ex);
             return ResponseEntity.notFound().build();
         }
-        // If generateSummaryReport returned null for some reason
-        if (summary == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(summary);
     }
 }
+
+
+
 
 
 
