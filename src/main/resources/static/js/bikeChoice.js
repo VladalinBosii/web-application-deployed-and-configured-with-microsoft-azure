@@ -12,15 +12,15 @@ async function fetchBikes() {
         for (const bike of bikes) {
             bikesDiv.innerHTML += `
             <div class="col-md-4 mb-4">
-                <div class="card">
+                <div class="card feature-card">
                     <div class="card-body">
                         <h5 class="card-title">${bike.brand} ${bike.type}</h5>
                         <p class="card-text">Owner: ${bike.ownerFirstName} ${bike.ownerLastName}</p>
-                        <a href="/safety-check?bikeId=${bike.id}" class="btn btn-primary">Test Bike</a>
+                        <a href="/safety-check?bikeId=${bike.id}" class="btn btn-primary-custom">Test Bike</a>
                     </div>
                 </div>
             </div>
-            `
+            `;
         }
     } else {
         console.error("Failed to fetch bikes:", response.statusText);
