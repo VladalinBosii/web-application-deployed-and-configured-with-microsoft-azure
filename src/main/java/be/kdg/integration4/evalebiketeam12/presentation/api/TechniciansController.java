@@ -1,18 +1,35 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.TechnicianMapper;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/technicians")
 public class TechniciansController {
 
     private final TechnicianService technicianService;
+    private final TechnicianMapper technicianMapper;
 
-    public TechniciansController(TechnicianService adminService) {
+    public TechniciansController(TechnicianService adminService, TechnicianMapper technicianMapper) {
         this.technicianService = adminService;
+        this.technicianMapper = technicianMapper;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TechnicianDTO>> getTechnicians() {
+        var technicians = technicianService.getTechniciansbyAuthenticationWithBikeShop();
+        if (technicians.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.ok(technicianMapper.toTechnicianDTOList(technicians));
+        }
     }
 
     @DeleteMapping("{technicianId}")

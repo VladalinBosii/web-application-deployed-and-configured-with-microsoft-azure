@@ -1,7 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.domain.Errors.SoftwareError;
-import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ErrorDto;
 import be.kdg.integration4.evalebiketeam12.repository.SoftwareErrorRepository;
 import be.kdg.integration4.evalebiketeam12.repository.TestBenchErrorRepository;
@@ -23,44 +21,20 @@ public class ErrorServiceImpl implements ErrorService {
     }
 
     @Override
-    public List<ErrorDto> getAllErrorsForCurrentUser() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-        String role = authentication.getAuthorities().iterator().next().getAuthority();
-
-        List<ErrorDto> errorDtos = new ArrayList<>();
-
-        if ("ROLE_SUPERADMIN".equals(role)) {
-            // SuperAdmin sees all errors
-            testBenchErrorRepository.findAll().forEach(tbe -> errorDtos.add(toDto(tbe)));
-            softwareErrorRepository.findAll().forEach(se -> errorDtos.add(toDto(se)));
-        } else if ("ROLE_ADMIN".equals(role)) {
-            // Admin sees only errors related to their bike shop
-            testBenchErrorRepository.findByAdminEmail(email).forEach(tbe -> errorDtos.add(toDto(tbe)));
-            softwareErrorRepository.findByAdminEmail(email).forEach(se -> errorDtos.add(toDto(se)));
-        }
-
-        return errorDtos;
-    }
-
-    private ErrorDto toDto(TestBenchError error) {
-        return new ErrorDto(
-                error.getId(),
-                "TestBenchError",
-                error.getErrorCode().name(),
-                error.getMessage(),
-                error.getTimestamp()
-        );
-    }
-
-    private ErrorDto toDto(SoftwareError error) {
-        return new ErrorDto(
-                error.getId(),
-                "SoftwareError",
-                error.getErrorCode().name(),
-                error.getMessage(),
-                error.getTimestamp()
-        );
+    public List<Error> getAllErrorsForCurrentUser() {
+        List<Error> errors=new ArrayList<>();
+        switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
+            case "ROLE_SUPERADMIN" -> {
+                errors.addAll((List<Error>) (List<?>) softwareErrorRepository.findAll());
+                errors.addAll((List<Error>) (List<?>) testBenchErrorRepository.findAll());
+            }
+            case "ROLE_ADMIN" -> {
+                errors.addAll((List<Error>) (List<?>) softwareErrorRepository.findByAdminEmail(SecurityContextHolder.getContext().getAuthentication().getName()));
+                errors.addAll((List<Error>) (List<?>) testBenchErrorRepository.findByAdminEmail(SecurityContextHolder.getContext().getAuthentication().getName()));
+            }
+            default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
+        };
+        return errors;
     }
 }
 

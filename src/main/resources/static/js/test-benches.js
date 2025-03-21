@@ -1,16 +1,59 @@
-document.addEventListener('DOMContentLoaded', function () {
+const testBenchBody = document.getElementById('test-bench-body');
+
+async function fetchTestBenches() {
+    try {
+        const response = await fetch("/api/test-benches", {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.status === 200) {
+            const testBenches = await response.json();
+            testBenchBody.innerHTML = '';
+
+            testBenches.forEach((testBench, index) => {
+                const row = document.createElement('tr');
+                row.id = `test-bench-${testBench.id}`;
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${testBench.version}</td>
+                    <td>${testBench.productionDate}</td>
+                    <td>${testBench.bikeShopName}</td>
+                    <td>
+                        <button type="button" class="btn btn-primary btn-sm edit-test-bench-btn">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </td>
+                `;
+
+                testBenchBody.appendChild(row);
+            });
+
+            attachEventListeners();
+        } else {
+            console.error("Failed to fetch test benches", response.statusText);
+        }
+    } catch (error) {
+        console.error("Error fetching test benches:", error);
+    }
+}
+
+function attachEventListeners() {
     const editButtons = document.querySelectorAll('.edit-test-bench-btn');
     editButtons.forEach(editButton => {
         editButton.addEventListener('click', updateTestBench);
     });
 
     document.getElementById('createTestBenchBtn').addEventListener('click', createTestBench);
-});
+}
+
 async function createTestBench() {
     const version = document.getElementById('createVersion').value;
     const productionDate = document.getElementById('createProductionDate').value;
-    const bikeShopId = document.getElementById('createBikeShops').value;
-    const bikeShopName = document.getElementById('createBikeShops').options[bikeShopId].text;
+    const bikeShopId = document.getElementById('createBikeShop').value;
+    const bikeShopName = document.getElementById('createBikeShop').options[bikeShopId].text;
 
     const newTestBench = {
         bikeShopId: bikeShopId,
@@ -30,13 +73,11 @@ async function createTestBench() {
         if (response.ok) {
             const createdTestBench = await response.json();
 
-            // Dynamically add the new test bench to the table
-            const tableBody = document.querySelector('table tbody');
             const newRow = document.createElement('tr');
             newRow.id = `test-bench-${createdTestBench.id}`;
 
             newRow.innerHTML = `
-                <td>${tableBody.children.length + 1}</td>
+                <td>${testBenchBody.children.length + 1}</td>
                 <td>${createdTestBench.version}</td>
                 <td>${createdTestBench.productionDate}</td>
                 <td>${bikeShopName}</td>
@@ -47,18 +88,12 @@ async function createTestBench() {
                 </td>
             `;
 
-            tableBody.appendChild(newRow);
-
-            // Add event listener to the new edit button
+            testBenchBody.appendChild(newRow);
             newRow.querySelector('.edit-test-bench-btn').addEventListener('click', updateTestBench);
 
-            // Close the modal
             const createModal = bootstrap.Modal.getInstance(document.getElementById('createTestBenchModal'));
             createModal.hide();
-
-            // Clear the form
             document.getElementById('createTestBenchForm').reset();
-
             alert('Test bench created successfully!');
         } else {
             const error = await response.json();
@@ -69,13 +104,14 @@ async function createTestBench() {
         alert('An error occurred while creating the test bench');
     }
 }
+
 async function updateTestBench(event) {
     const button = event.target.closest('button');
     const row = button.closest('tr');
     const testBenchId = parseInt(row.id.replace('test-bench-', ''));
     const bikeShopName = row.querySelector('td:nth-child(4)').textContent;
 
-    const bikeShopSelect = document.getElementById('bikeShops');
+    const bikeShopSelect = document.getElementById('editBikeShop');
     const options = Array.from(bikeShopSelect.options);
     const selectedOption = options.find(opt => opt.text === bikeShopName);
 
@@ -86,17 +122,11 @@ async function updateTestBench(event) {
         bikeShopSelect.value = '';
     }
 
-    // Show the modal
     const editModal = new bootstrap.Modal(document.getElementById('editTestBenchModal'));
     editModal.show();
 
-    // Handle the Update button click
     document.getElementById('updateTestBenchBtn').addEventListener('click', async function () {
-        const updatedBikeShopId = document.getElementById('bikeShops').value;
-
-        const updatedTestBench = {
-            bikeShopId: updatedBikeShopId
-        };
+        const updatedBikeShopId = document.getElementById('editBikeShop').value;
 
         try {
             const response = await fetch(`/api/test-benches/${testBenchId}`, {
@@ -104,13 +134,12 @@ async function updateTestBench(event) {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(updatedTestBench)
+                body: JSON.stringify({ bikeShopId: updatedBikeShopId })
             });
 
             if (response.ok) {
                 const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
                 row.querySelector('td:nth-child(4)').textContent = selectedBikeShop;
-
                 alert('Test bench updated successfully!');
             } else {
                 const error = await response.json();
@@ -120,8 +149,9 @@ async function updateTestBench(event) {
             console.error('Error updating test bench:', error);
             alert('An error occurred while updating the test bench');
         }
-
-        // Close the modal
         editModal.hide();
-    }, { once: true }); // Use { once: true } to prevent multiple listeners
+    }, { once: true });
 }
+
+// Initial fetch
+fetchTestBenches();
