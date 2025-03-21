@@ -8,7 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     editButtons.forEach(editButton => {
         editButton.addEventListener('click', updateAdmin)
     })
-
 })
 
 async function deleteAdmin(event) {
@@ -17,7 +16,7 @@ async function deleteAdmin(event) {
     const adminId = parseInt(tableRow.id.replace('admin-', ''));
 
     if (isNaN(adminId)) {
-        console.error('Invalid Technician Id : ' + adminId);
+        console.error('Invalid Admin Id : ' + adminId);
         return;
     }
     try {
@@ -28,13 +27,13 @@ async function deleteAdmin(event) {
         if (response.status === 204) {
             tableRow.remove();
         } else {
-            console.error('Unable to delete Technician');
-            alert('Unable to delete Technician');
+            console.error('Unable to delete Admin');
+            alert('Unable to delete Admin');
         }
 
     } catch (error) {
         console.error(error);
-        alert('An error occurred while deleting the technician');
+        alert('An error occurred while deleting the admin');
     }
 }
 

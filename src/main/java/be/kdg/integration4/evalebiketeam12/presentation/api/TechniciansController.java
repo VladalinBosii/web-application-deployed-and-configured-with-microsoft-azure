@@ -17,16 +17,24 @@ public class TechniciansController {
 
     @DeleteMapping("{technicianId}")
     public ResponseEntity<Void> deleteTechnician (@PathVariable long technicianId) {
-        technicianService.deleteTechnicians(technicianId);
-        return ResponseEntity.noContent().build();
+        var technician=technicianService.getTechnicianById(technicianId);
+        if (technician.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }else{
+            technicianService.deleteTechnician(technicianId);
+            return ResponseEntity.noContent().build();
+        }
     }
 
     @PatchMapping("{technicianId}")
-    public ResponseEntity<UpdateTechnicianDto> updateTechnician(@PathVariable long technicianId,
+    public ResponseEntity<Void> updateTechnician(@PathVariable long technicianId,
                                                           @RequestBody UpdateTechnicianDto updatedTechnician) {
+        if(technicianService.changeTechnician(technicianId, updatedTechnician.email(), updatedTechnician.firstName(), updatedTechnician.lastName(), updatedTechnician.bikeShopId())){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
 
-        UpdateTechnicianDto updateTechnicianDto = technicianService.updateTechnician(technicianId, updatedTechnician);
-        return ResponseEntity.ok(updateTechnicianDto);
     }
 
 }

@@ -24,7 +24,7 @@ public class AdminsController {
         }
     }
     @PatchMapping("{id}")
-    public ResponseEntity<Void> updateBoardGame(
+    public ResponseEntity<Void> updateAdmin(
             @PathVariable long id,
             @RequestBody @Valid UpdateAdminDto adminDto) {
         if (adminService.changeAdmin(

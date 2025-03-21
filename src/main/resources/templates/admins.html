@@ -34,7 +34,7 @@
         <tbody>
         <tr th:each="admin, iterStat : ${admins}" th:id="'admin-' + ${admin.id}">
             <td th:text="${iterStat.count}"></td>
-            <td th:text="${admin.firstName}"></td>
+            <td th:text="${admin.email}"></td>
             <td th:text="${admin.lastName}"></td>
             <td th:text="${admin.email}"></td>
             <td th:text="${admin.bikeShopName}"></td>

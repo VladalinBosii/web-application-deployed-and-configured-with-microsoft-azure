@@ -1,62 +1,61 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.domain.Profiles.Admin;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
-import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.TechnicianMapper;
+import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import be.kdg.integration4.evalebiketeam12.repository.TechnicianRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 @Service
 public class TechnicianServiceImpl implements TechnicianService {
 
     private final TechnicianRepository technicianRepository;
-    private final ProfileRepository profileRepository;
-    private final TechnicianMapper technicianMapper;
+    private final BikeShopRepository bikeShopRepository;
 
-    public TechnicianServiceImpl(TechnicianRepository technicianRepository, ProfileRepository profileRepository, TechnicianMapper technicianMapper) {
+    public TechnicianServiceImpl(TechnicianRepository technicianRepository, BikeShopRepository bikeShopRepository) {
         this.technicianRepository = technicianRepository;
-        this.profileRepository = profileRepository;
-        this.technicianMapper = technicianMapper;
+        this.bikeShopRepository = bikeShopRepository;
     }
 
     @Override
-    public List<TechnicianDTO> getTechniciansByBikeShopAndAuthentication() {
+    public Optional<Technician> getTechnicianById(long id) {
+        return technicianRepository.findById(id);
+    }
+
+    @Override
+    public List<Technician> getTechniciansbyAuthenticationWithBikeShop() {
         return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
-            case "ROLE_SUPERADMIN" -> technicianRepository.findAll().stream().map(technicianMapper::toDto).toList();
-            case "ROLE_ADMIN" ->  technicianRepository
-                    .findByBikeShopId(((Admin) profileRepository
-                            .findByEmail(SecurityContextHolder.getContext().getAuthentication().getName())
-                            .orElseThrow(() -> new RuntimeException("Admin not found")))
-                            .getBikeShop().getId()).stream().map(technicianMapper::toDto).toList();
+            case "ROLE_SUPERADMIN" -> technicianRepository.findAllWithBikeShop();
+            case "ROLE_ADMIN" ->  technicianRepository.findAllByAdminEmailWithBikeShop(SecurityContextHolder.getContext().getAuthentication().getName());
             default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
         };
     }
 
     @Override
-    public void deleteTechnicians(long technicianId) {
-        var technicianProfile = technicianRepository.findById(technicianId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Technician not found"));
-        technicianRepository.delete(technicianProfile);
+    public void deleteTechnician(long id) {
+        technicianRepository.deleteById(id);
     }
 
     @Override
-    public UpdateTechnicianDto updateTechnician(long technicianId, UpdateTechnicianDto updateTechnicianDto) {
-        var technician = technicianRepository.findById(technicianId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Technician not found"));
+    @Transactional
+    public boolean changeTechnician(long technicianId, String email, String firstName, String lastName, long bikeShopId) {
+        var technicianOptional = technicianRepository.findById(technicianId);
+        if (technicianOptional.isEmpty()) {
+            return false;
+        }
+        var technician = technicianOptional.get();
+        technician.setEmail(email);
+        technician.setFirstName(firstName);
+        technician.setLastName(lastName);
+        technician.setBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
+        technicianRepository.save(technician);
 
-        technician.setFirstName(updateTechnicianDto.firstName());
-        technician.setLastName(updateTechnicianDto.lastName());
-
-        var updatedTechnician = technicianRepository.save(technician);
-        return technicianMapper.toUpdateDto(updatedTechnician);
+        return true;
     }
 }

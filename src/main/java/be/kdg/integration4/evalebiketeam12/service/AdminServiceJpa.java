@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebiketeam12.domain.Profiles.Admin;
 import be.kdg.integration4.evalebiketeam12.repository.AdminRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -33,6 +34,7 @@ public class AdminServiceJpa implements AdminService {
     }
 
     @Override
+    @Transactional
     public boolean changeAdmin(long id, String email, String firstName, String lastName, long bikeShopId) {
         var adminOptional = adminRepository.findById(id);
         if (adminOptional.isEmpty()) {

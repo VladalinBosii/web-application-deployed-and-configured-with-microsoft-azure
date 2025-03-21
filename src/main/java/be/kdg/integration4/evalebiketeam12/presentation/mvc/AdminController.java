@@ -25,7 +25,7 @@ public class AdminController {
                         admin.getLastName(),
                         admin.getBikeShop().getName()
                 )
-        ));
+        ).toList());
         return mav;
     }
 }
