@@ -4,7 +4,7 @@ import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.enums.TestType;
 
 import java.time.OffsetDateTime;
 
-public record TestResponse(
+public record TestResponseDTO(
         String id,
         OffsetDateTime expiryDate,
         String state,
