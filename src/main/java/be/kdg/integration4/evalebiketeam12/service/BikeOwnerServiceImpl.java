@@ -1,39 +1,59 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeOwnerMapper;
 import be.kdg.integration4.evalebiketeam12.repository.BikeOwnerRepository;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BikeOwnerServiceImpl implements BikeOwnerService {
 
     private final BikeOwnerRepository bikeOwnerRepository;
-    private final BikeOwnerMapper bikeOwnerMapper;
     private final PasswordEncoder passwordEncoder;
 
-    public BikeOwnerServiceImpl(BikeOwnerRepository bikeOwnerRepository, BikeOwnerMapper bikeOwnerMapper, PasswordEncoder passwordEncoder) {
+    public BikeOwnerServiceImpl(BikeOwnerRepository bikeOwnerRepository, PasswordEncoder passwordEncoder) {
         this.bikeOwnerRepository = bikeOwnerRepository;
-        this.bikeOwnerMapper = bikeOwnerMapper;
         this.passwordEncoder = passwordEncoder;
     }
 
     @Override
-    public BikeOwnerDto createBikeOwner(BikeOwnerDto bikeOwnerDto) {
-        var bikeOwner = bikeOwnerMapper.toBikeOwner(bikeOwnerDto);
-
-        String tempPassword = PasswordGeneratorService.generateTempPassword();
-        bikeOwner.setPassword(passwordEncoder.encode(tempPassword));
-
-        return bikeOwnerMapper.toBikeOwnerDto(bikeOwnerRepository.save(bikeOwner));
+    public Optional<BikeOwner> createBikeOwner(String firstName, String lastName, String email) {
+        var bikeOwner = new BikeOwner();
+        bikeOwner.setFirstName(firstName);
+        bikeOwner.setLastName(lastName);
+        bikeOwner.setEmail(email);
+        bikeOwner.setPassword(passwordEncoder.encode(PasswordGeneratorService.generateTempPassword()));
+        return Optional.of(bikeOwnerRepository.save(bikeOwner));
     }
 
     @Override
-    public List<BikeOwnerDto> getAllBikeOwners() {
-        var bikeOwners = bikeOwnerRepository.findAll();
-        return bikeOwnerMapper.toBikeOwnerDtos(bikeOwners);
+    public List<BikeOwner> getAllBikeOwners() {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
+            case "ROLE_SUPERADMIN" -> bikeOwnerRepository.findAll();
+            case "ROLE_ADMIN" -> bikeOwnerRepository.findAllByAdminEmail(SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_TECHNICIAN" -> bikeOwnerRepository.findAllByTechnicianEmail(SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
+        };
+    }
+
+    @Override
+    @Transactional
+    public boolean changeBikeOwner(long id, String email, String firstName, String lastName) {
+        var bikeOwnerOptional=bikeOwnerRepository.findById(id);
+        if (bikeOwnerOptional.isEmpty()) {
+            return false;
+        }
+        var bikeOwner = bikeOwnerOptional.get();
+        bikeOwner.setEmail(email);
+        bikeOwner.setFirstName(firstName);
+        bikeOwner.setLastName(lastName);
+        bikeOwnerRepository.save(bikeOwner);
+        return true;
     }
 }

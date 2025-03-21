@@ -5,6 +5,7 @@ import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BikeShopServiceJpa implements BikeShopService {
@@ -15,5 +16,28 @@ public class BikeShopServiceJpa implements BikeShopService {
     @Override
     public List<BikeShop> getAllBikeShops() {
         return bikeShopRepository.findAll();
+    }
+
+    @Override
+    public Optional<BikeShop> addBikeShop(String name, String city, String country) {
+        var newBikeShop = new BikeShop();
+        newBikeShop.setName(name);
+        newBikeShop.setCity(city);
+        newBikeShop.setCountry(country);
+        return Optional.of(bikeShopRepository.save(newBikeShop));
+    }
+
+    @Override
+    public boolean changeBikeShop(long id, String name, String city, String country) {
+        var bikeShopOptional= bikeShopRepository.findById(id);
+        if(bikeShopOptional.isEmpty()) {
+            return false;
+        }
+        BikeShop bikeShop = bikeShopOptional.get();
+        bikeShop.setName(name);
+        bikeShop.setCity(city);
+        bikeShop.setCountry(country);
+        bikeShopRepository.save(bikeShop);
+        return true;
     }
 }

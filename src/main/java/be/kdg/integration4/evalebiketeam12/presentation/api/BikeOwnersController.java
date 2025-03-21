@@ -35,7 +35,7 @@ public class BikeOwnersController {
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public ResponseEntity<BikeOwnerDto> createBikeOwner(@RequestBody BikeOwnerDto bikeOwnerDto) {
-        var bikeOwner = bikeOwnerService.createBikeOwner(bikeOwnerDto);
+        var bikeOwner = bikeOwnerService.createBikeOwner(, bikeOwnerDto, , );
         logger.info("created ownerId: {}",bikeOwner.id());
         return new ResponseEntity<>(bikeOwner,HttpStatus.CREATED);
     }

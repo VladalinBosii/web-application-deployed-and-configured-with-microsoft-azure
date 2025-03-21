@@ -48,7 +48,7 @@ public class BikesController {
     @PostMapping
     @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public ResponseEntity<NewBikeDto> createBike(@RequestBody NewBikeDto newBikeDto) {
-        var newBike = bikeService.createBike(newBikeDto);
+        var newBike = bikeService.addBike(, newBikeDto, , , , , );
         return new ResponseEntity<>(newBike, HttpStatus.CREATED);
     }
 }
