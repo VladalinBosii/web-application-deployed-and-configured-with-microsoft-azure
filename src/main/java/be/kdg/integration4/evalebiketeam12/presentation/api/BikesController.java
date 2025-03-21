@@ -6,6 +6,7 @@ import be.kdg.integration4.evalebiketeam12.service.BikeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -31,5 +32,12 @@ public class BikesController {
         } else {
             return ResponseEntity.ok(bikeMapper.toBikeDtoList(bikes));
         }
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<BikeDto> getBikeById(@PathVariable long id) {
+        return bikeService.getBikeWithBikeModelAndOwner(id)
+                .map(bikeMapper::toBikeDto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }

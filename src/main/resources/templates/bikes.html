@@ -8,6 +8,7 @@
     <script th:src="@{/js/bikes.js}" type="module"></script>
 </head>
 <body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
 <div class="container mt-4">
     <h2 class="text-center mb-4">All Bikes</h2>
     <div id="bikes" class="row">

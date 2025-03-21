@@ -1,3 +1,31 @@
+const urlParams = new URLSearchParams(window.location.search);
+const bikeId = urlParams.get('bikeId');
+
+// Redirect back if no bike selected
+if (!bikeId) {
+    alert("No bike selected. Please choose a bike first.");
+    window.location.href = "/bike-choice";
+}
+
+document.getElementById("bikeId").value = bikeId;
+
+// Load bike details for user display
+async function loadBikeInfo() {
+    const response = await fetch(`/api/bikes/${bikeId}`);
+    if (response.ok) {
+        const bike = await response.json();
+        document.getElementById("bikeInfo").innerHTML = `
+            <h5>${bike.brand} ${bike.type}</h5>
+            <p><strong>Owner:</strong> ${bike.ownerFirstName} ${bike.ownerLastName}</p>
+            <p><strong>Chassis:</strong> ${bike.chassisNumber}</p>
+        `;
+    } else {
+        document.getElementById("bikeInfo").textContent = "Failed to load bike info.";
+    }
+}
+
+loadBikeInfo();
+
 document.getElementById('testForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -6,12 +34,9 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
     startButton.innerHTML = 'Starting Test <span class="spinner-border spinner-border-sm"></span>';
 
     const formData = {
-        type: e.target.type.value,
-        batteryCapacity: parseInt(e.target.batteryCapacity.value),
-        maxSupport: parseInt(e.target.maxSupport.value),
-        enginePowerMax: parseInt(e.target.enginePowerMax.value),
-        enginePowerNominal: parseInt(e.target.enginePowerNominal.value),
-        engineTorque: parseInt(e.target.engineTorque.value)
+        bikeId: parseInt(document.getElementById("bikeId").value),
+        testType: document.getElementById("testType").value,
+        testBench: document.getElementById("testBench").value
     };
 
     try {
@@ -26,17 +51,14 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
         }
 
         const testResponse = await response.json();
-        console.log("Received Test Response:", testResponse); // Debugging step
 
         if (!testResponse || !testResponse.id) {
             throw new Error("Invalid response from server: Missing 'id'");
         }
 
-
         const testId = testResponse.id;
-        console.log("Extracted Test ID:", testId); // Debugging step
+        startPolling(testId);
 
-        startPolling(testResponse.id);
     } catch (error) {
         showError(error.message);
     } finally {

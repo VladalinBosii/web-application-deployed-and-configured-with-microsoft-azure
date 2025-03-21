@@ -1,17 +1,15 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestRequest;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestResponse;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestDetailsDTO;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestRequestDTO;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestResponseDTO;
+import be.kdg.integration4.evalebiketeam12.service.BikeService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
-
-import java.io.InputStream;
 
 @RestController
 @RequestMapping("/api/tests")
@@ -19,33 +17,54 @@ public class ApiController {
 
     @Value("${api.key}")
     private String apiKey;
+    private final BikeService bikeService;
+
 
     private final RestTemplate restTemplate = new RestTemplate();
 
+    public ApiController(BikeService bikeService) {
+        this.bikeService = bikeService;
+    }
+
     @PostMapping
-    public ResponseEntity<TestResponse> startTest(@RequestBody TestRequest request) {
+    public ResponseEntity<TestResponseDTO> startTest(@RequestBody TestDetailsDTO request) {
+        var optionalBike = bikeService.getBikeWithBikeModel(request.bikeId());
+
+        if (optionalBike.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+        }
+
+        var bike = optionalBike.get();
+        var model = bike.getBikeModel();
+
+        var externalRequest = new TestRequestDTO(
+                request.testType(),
+                (int)bike.getAccuCapacity(),
+                (int)model.getMaxSupport(),
+                (int)model.getEnginePowerMax(),
+                (int)model.getEnginePowerNominal(),
+                (int)model.getEngineTorque()
+        );
+
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", apiKey);
 
-        ResponseEntity<TestResponse> response = restTemplate.exchange(
+        ResponseEntity<TestResponseDTO> response = restTemplate.exchange(
                 "https://testbench.raoul.dev/api/test",
                 HttpMethod.POST,
-                new HttpEntity<>(request, headers),
-                TestResponse.class
+                new HttpEntity<>(externalRequest, headers),
+                TestResponseDTO.class
         );
 
-        TestResponse responseBody = response.getBody();
+        var responseBody = response.getBody();
         if (responseBody == null || responseBody.id() == null) {
             return ResponseEntity.badRequest().build();
         }
 
-        System.out.println("Extracted Test ID: " + responseBody.id()); // Debugging step
-
         return ResponseEntity.ok(responseBody);
     }
-
     @GetMapping("/{testId}")
-    public ResponseEntity<TestResponse> getStatus(@PathVariable String testId) {
+    public ResponseEntity<TestResponseDTO> getStatus(@PathVariable String testId) {
         if (testId == null || testId.isEmpty()) {
             throw new IllegalArgumentException("Test ID is missing!");
         }
@@ -55,11 +74,11 @@ public class ApiController {
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", apiKey);
 
-        ResponseEntity<TestResponse> response = restTemplate.exchange(
-                "https://testbench.raoul.dev/api/test/{testId}", // ✅ Correct expansion
+        ResponseEntity<TestResponseDTO> response = restTemplate.exchange(
+                "https://testbench.raoul.dev/api/test/{testId}",
                 HttpMethod.GET,
                 new HttpEntity<>(headers),
-                TestResponse.class,
+                TestResponseDTO.class,
                 testId
         );
 
