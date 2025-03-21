@@ -4,9 +4,9 @@ import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.enums.TestType;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
-public record TestRequest(
+public record TestRequestDTO(
         @NotNull
-        TestType type,
+        String type,
 
         @Min(1)
         int batteryCapacity,
