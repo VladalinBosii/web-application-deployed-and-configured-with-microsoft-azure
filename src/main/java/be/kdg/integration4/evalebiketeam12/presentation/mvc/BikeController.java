@@ -44,16 +44,6 @@ public class BikeController {
         );
     }
 
-//    @Deprecated
-//    @GetMapping("/bikes")
-//    public ModelAndView allBikes() {
-//        var mav = new ModelAndView();
-//        mav.setViewName("bikes");
-//        mav.addObject("bike",bikeService.getBikesByAuthenthicationWithModelAndOwner()
-//                .stream().map(this::mapToBikeViewModel).toList());
-//        return mav;
-//    }
-
     @GetMapping("/bikes")
     public String bikes() {
         return "bikes";

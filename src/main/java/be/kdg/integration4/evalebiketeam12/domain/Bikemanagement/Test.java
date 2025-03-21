@@ -4,12 +4,15 @@ import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Data
+@NoArgsConstructor
 public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,10 +49,6 @@ public class Test {
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
-
-    public Test() {
-
-    }
 
     @Override
     public String toString() {
