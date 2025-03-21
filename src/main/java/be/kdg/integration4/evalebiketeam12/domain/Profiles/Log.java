@@ -19,4 +19,5 @@ public class Log {
     private String message;
     @Column
     private LocalDateTime timestamp;
+
 }
