@@ -27,7 +27,6 @@ public class LogsController {
         if(logs.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
-        System.out.println(logs.getFirst().getMessage());
         return ResponseEntity.ok(
                 logMapper.toLogDtoList(logs)
         );

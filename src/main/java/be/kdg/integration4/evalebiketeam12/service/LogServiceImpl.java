@@ -24,6 +24,6 @@ public class LogServiceImpl implements LogService {
 
     @Override
     public List<Log> getLogs() {
-        return logRepository.findAll();
+        return logRepository.findAllWithProfile();
     }
 }

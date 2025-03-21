@@ -11,10 +11,7 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface LogMapper {
 
-  // @Mapping(source = "id", target = "id")
-  // @Mapping(source = "profile_id", target = "email")
-  // @Mapping(source = "message", target = "message")
-  // @Mapping(source = "timestamp", target = "timestamp")
+    @Mapping(source = "profile.email", target = "email")
     LogDto toLogDto(Log log);
     List<LogDto> toLogDtoList(List<Log> logs);
 }

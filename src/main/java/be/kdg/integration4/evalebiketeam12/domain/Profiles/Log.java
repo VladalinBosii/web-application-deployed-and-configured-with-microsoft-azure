@@ -2,15 +2,12 @@ package be.kdg.integration4.evalebiketeam12.domain.Profiles;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 public class Log {
     @Id
@@ -23,19 +20,4 @@ public class Log {
     @Column
     private LocalDateTime timestamp;
 
-    public long getId() {
-        return id;
-    }
-
-    public Profile getProfile() {
-        return profile;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
 }
