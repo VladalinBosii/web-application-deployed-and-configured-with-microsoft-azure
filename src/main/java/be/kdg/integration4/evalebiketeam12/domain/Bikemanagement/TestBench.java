@@ -24,15 +24,7 @@ public class TestBench {
         private final List<Test> tests= new ArrayList<>();
 
         @Column(nullable = false)
-        private boolean status;
-
-        @Column(nullable = false)
-        private boolean condition;
-
-        @Column(nullable = false)
         private LocalDate productionDate;
-
-        private LocalDate sellDate;
 
         @Column(nullable = false)
         private long version;
@@ -40,14 +32,11 @@ public class TestBench {
 
     @Override
     public String toString() {
-        return "TestBench{" +
+        return "TestBenchRepository{" +
                 "id=" + id +
                 ", bikeshop=" + bikeShop +
                 ", tests=" + tests +
-                ", status=" + status +
-                ", condition=" + condition +
                 ", productionDate=" + productionDate +
-                ", sellDate=" + sellDate +
                 ", version=" + version +
                 '}';
     }
