@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin")
+@RequestMapping("/api/technicians")
 public class TechniciansController {
 
     private final TechnicianService technicianService;
@@ -15,18 +15,26 @@ public class TechniciansController {
         this.technicianService = adminService;
     }
 
-    @DeleteMapping("/delete-technician/{technicianId}")
+    @DeleteMapping("{technicianId}")
     public ResponseEntity<Void> deleteTechnician (@PathVariable long technicianId) {
-        technicianService.deleteTechnicians(technicianId);
-        return ResponseEntity.noContent().build();
+        var technician=technicianService.getTechnicianById(technicianId);
+        if (technician.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }else{
+            technicianService.deleteTechnician(technicianId);
+            return ResponseEntity.noContent().build();
+        }
     }
 
-    @PatchMapping("/update-technician/{technicianId}")
-    public ResponseEntity<UpdateTechnicianDto> updateTechnician(@PathVariable long technicianId,
+    @PatchMapping("{technicianId}")
+    public ResponseEntity<Void> updateTechnician(@PathVariable long technicianId,
                                                           @RequestBody UpdateTechnicianDto updatedTechnician) {
+        if(technicianService.changeTechnician(technicianId, updatedTechnician.email(), updatedTechnician.firstName(), updatedTechnician.lastName(), updatedTechnician.bikeShopId())){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
+        }
 
-        UpdateTechnicianDto updateTechnicianDto = technicianService.updateTechnician(technicianId, updatedTechnician);
-        return ResponseEntity.ok(updateTechnicianDto);
     }
 
 }

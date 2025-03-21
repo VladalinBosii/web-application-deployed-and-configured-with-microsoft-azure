@@ -13,6 +13,7 @@ public interface BikeService {
     List<Bike> getAllBikes();
     Optional<Bike> getBike(Long id);
     Optional<Bike> getBikeWithBikeModelAndOwner(long id);
+    Optional<Bike> getBikeWithBikeModel(long id);
     boolean isAuthorized(Authentication authentication, long id);
     List<Bike> getBikesByAuthenthicationWithModelAndOwner();
     NewBikeDto createBike(NewBikeDto newBikeDto);
