@@ -1,216 +1,79 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.presentation.converters.CsvFileConverter;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.GeneralInfoDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportSummaryDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestMeasurementDto;
-import org.apache.poi.ss.usermodel.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.io.BufferedReader;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
 
 @Service
 public class ReportServiceImpl implements ReportService {
 
-    private ReportDto cachedReport;
+
+    private List<TestMeasurementDto> cachedMeasurements;
 
     @Override
     public void parseAndCacheReport(MultipartFile file) throws Exception {
-        try (InputStream is = file.getInputStream()) {
-            Workbook workbook = WorkbookFactory.create(is);
-            Sheet sheet = workbook.getSheetAt(0);
 
-            // Parse general information and measurements from the Excel sheet.
-            GeneralInfoDto generalInfo = parseGeneralInfo(sheet);
-            List<TestMeasurementDto> measurements = parseTestMeasurements(sheet);
-
-            cachedReport = new ReportDto(generalInfo, measurements);
-            workbook.close();
-        }
-    }
-
-    private GeneralInfoDto parseGeneralInfo(Sheet sheet) {
-        Row row0 = sheet.getRow(1);
-        String workshopName = row0 != null ? CsvFileConverter.getStringCellValue(row0.getCell(2, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK)) : "";
-        String technicianName = row0 != null ?
-                CsvFileConverter.getStringCellValue(row0.getCell(5, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK)) + " " +
-                        CsvFileConverter.getStringCellValue(row0.getCell(6, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK)) : "";
-        String bikeBrand = row0 != null ? CsvFileConverter.getStringCellValue(row0.getCell(9, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK)) : "";
-
-        Row row1 = sheet.getRow(2);
-        String workshopLocation = "";
-        String bikeOwner = "";
-        String bikeType = "";
-        String mileage = "";
-        String accuCapacity = "";
-        String enginePowerNominal = "";
-        if (row1 != null) {
-            workshopLocation = CsvFileConverter.getStringCellValue(row1.getCell(2, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK))
-                    + ", " + CsvFileConverter.getStringCellValue(row1.getCell(3, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            bikeOwner = CsvFileConverter.getStringCellValue(row1.getCell(5, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK))
-                    + " " + CsvFileConverter.getStringCellValue(row1.getCell(6, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            bikeType = CsvFileConverter.getStringCellValue(row1.getCell(9, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            mileage = CsvFileConverter.getStringCellValue(row1.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            accuCapacity = CsvFileConverter.getStringCellValue(row1.getCell(13, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            enginePowerNominal = CsvFileConverter.getStringCellValue(row1.getCell(15, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-        }
-
-        Row row2 = sheet.getRow(3);
-        String testbenchNumber = "";
-        String chassisNumber = "";
-        String gearType = "";
-        String maxSupport = "";
-        String engineTorque = "";
-        if (row2 != null) {
-            testbenchNumber = CsvFileConverter.getStringCellValue(row2.getCell(2, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            chassisNumber = CsvFileConverter.getStringCellValue(row2.getCell(9, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            gearType = CsvFileConverter.getStringCellValue(row2.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            maxSupport = CsvFileConverter.getStringCellValue(row2.getCell(13, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            engineTorque = CsvFileConverter.getStringCellValue(row2.getCell(15, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-        }
-
-        Row row3 = sheet.getRow(4);
-        String reviewDate = "";
-        String productionDate = "";
-        String engineType = "";
-        if (row3 != null) {
-            reviewDate = CsvFileConverter.getStringCellValue(row3.getCell(2, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            productionDate = CsvFileConverter.getStringCellValue(row3.getCell(9, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-            engineType = CsvFileConverter.getStringCellValue(row3.getCell(11, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK));
-        }
-
-        return new GeneralInfoDto(workshopName, workshopLocation, technicianName, bikeBrand,
-                bikeOwner, bikeType, mileage, accuCapacity, enginePowerNominal, testbenchNumber,
-                chassisNumber, gearType, maxSupport, engineTorque, reviewDate, productionDate, engineType);
-    }
-
-    private List<TestMeasurementDto> parseTestMeasurements(Sheet sheet) {
-        List<TestMeasurementDto> measurements = new ArrayList<>();
-        for (int i = 7; i <= sheet.getLastRowNum(); i++) {
-            Row row = sheet.getRow(i);
-            if (row == null || CsvFileConverter.isRowEmpty(row)) {
-                break;
-            }
-            TestMeasurementDto tm = new TestMeasurementDto(
-                    CsvFileConverter.parseDateTimeCell(row.getCell(0)),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(1)), 3),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(2)), 3),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(3)), 3),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(4)), 3),
-                    CsvFileConverter.getBoolean(row.getCell(5)),
-                    (int) CsvFileConverter.getDouble(row.getCell(6)),
-                    CsvFileConverter.getDouble(row.getCell(7)),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(8)), 3),
-                    (int) CsvFileConverter.getDouble(row.getCell(9)),
-                    (int) CsvFileConverter.getDouble(row.getCell(10)),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(11)), 3),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(12)), 2),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(13)), 2),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(14)), 2),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(15)), 2),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(16)), 2),
-                    CsvFileConverter.round(CsvFileConverter.getDouble(row.getCell(17)), 2),
-                    (int) CsvFileConverter.getDouble(row.getCell(18)),
-                    CsvFileConverter.getBoolean(row.getCell(19))
-            );
-            measurements.add(tm);
-        }
-        return measurements;
+        this.cachedMeasurements = parseCsvMeasurements(file);
     }
 
     @Override
     public ReportDto getCachedReport() {
-        return this.cachedReport;
+        return new ReportDto(null, cachedMeasurements);
     }
 
     @Override
     public ReportSummaryDto generateSummaryReport() {
-        if (cachedReport == null) {
+        if (cachedMeasurements == null || cachedMeasurements.isEmpty()) {
             throw new IllegalStateException("No cached report available.");
         }
-        GeneralInfoDto generalInfo = cachedReport.generalInfo();
-        List<TestMeasurementDto> measurements = cachedReport.measurements();
 
-        double avgBatteryVoltage        = calculateAverage(measurements, TestMeasurementDto::batteryVoltage);
-        double avgBatteryCurrent        = calculateAverage(measurements, TestMeasurementDto::batteryCurrent);
-        double avgBatteryCapacity       = calculateAverage(measurements, TestMeasurementDto::batteryCapacity);
-        double avgBatteryTemperature    = calculateAverage(measurements, TestMeasurementDto::batteryTemperature);
-        double avgAssistanceLevel       = calculateAverage(measurements, tm -> tm.assistanceLevel());
-        double avgTorqueCrank           = calculateAverage(measurements, TestMeasurementDto::torqueCrank);
-        double avgBikeWheelSpeed        = calculateAverage(measurements, TestMeasurementDto::bikeWheelSpeed);
-        double avgCadence               = calculateAverage(measurements, tm -> tm.cadence());
-        double avgEngineRpm             = calculateAverage(measurements, tm -> tm.engineRpm());
-        double avgEnginePower           = calculateAverage(measurements, TestMeasurementDto::enginePower);
-        double avgWheelPower            = calculateAverage(measurements, TestMeasurementDto::wheelPower);
-        double avgRolTorque             = calculateAverage(measurements, TestMeasurementDto::rolTorque);
-        double avgLoadCell              = calculateAverage(measurements, TestMeasurementDto::loadCell);
-        double avgRol                   = calculateAverage(measurements, TestMeasurementDto::rol);
-        double avgHorizontalInclination = calculateAverage(measurements, TestMeasurementDto::horizontalInclination);
-        double avgVerticalInclination   = calculateAverage(measurements, TestMeasurementDto::verticalInclination);
-        double avgLoadPower             = calculateAverage(measurements, tm -> tm.loadPower());
+        double avgBatteryVoltage = calculateAverage(cachedMeasurements, TestMeasurementDto::batteryVoltage);
+        double avgBatteryCurrent = calculateAverage(cachedMeasurements, TestMeasurementDto::batteryCurrent);
+        double avgBatteryTemperature = calculateAverage(cachedMeasurements, TestMeasurementDto::batteryTemperatureCelsius);
+        double avgEnginePower = calculateAverage(cachedMeasurements, TestMeasurementDto::enginePowerWatt);
+        double avgBikeWheelSpeed = calculateAverage(cachedMeasurements, TestMeasurementDto::bikeWheelSpeedKmh);
+        double avgWheelPower = calculateAverage(cachedMeasurements, TestMeasurementDto::wheelPowerWatt);
 
-        double batteryHealthScore = calculateBatteryHealthScore(measurements);
-        String batteryHealthStatus = getBatteryHealthStatus(batteryHealthScore);
-
-
-        double nominalEnginePower;
-        try {
-            nominalEnginePower = Double.parseDouble(generalInfo.enginePowerNominal());
-        } catch (Exception e) {
-            throw new IllegalStateException("Invalid engine power nominal value: " + generalInfo.enginePowerNominal());
-        }
-        double nominalTorque;
-        try {
-            nominalTorque = Double.parseDouble(generalInfo.engineTorque());
-        } catch (Exception e) {
-            throw new IllegalStateException("Invalid engine torque value: " + generalInfo.engineTorque());
-        }
-        double enginePowerScore = Math.min(avgEnginePower / nominalEnginePower, 1.0);
-        double torqueScore = Math.min(avgTorqueCrank / nominalTorque, 1.0);
-        double bikeHealthScore = (enginePowerScore * 0.5 + torqueScore * 0.5) * 100;
+        double bikeHealthScore = Math.min(avgEnginePower / 240.0, 1.0) * 100;
+        double batteryHealthScore = calculateBatteryHealthScore(cachedMeasurements);
 
         return new ReportSummaryDto(
-                generalInfo,
                 avgBatteryVoltage,
                 avgBatteryCurrent,
-                avgBatteryCapacity,
                 avgBatteryTemperature,
-                avgAssistanceLevel,
-                avgTorqueCrank,
-                avgBikeWheelSpeed,
-                avgCadence,
-                avgEngineRpm,
                 avgEnginePower,
-                avgWheelPower,
-                avgRolTorque,
-                avgLoadCell,
-                avgRol,
-                avgHorizontalInclination,
-                avgVerticalInclination,
-                avgLoadPower,
                 bikeHealthScore,
                 batteryHealthScore,
-                batteryHealthStatus,
-                measurements
+                avgBikeWheelSpeed,
+                avgWheelPower,
+                cachedMeasurements
         );
     }
 
 
     private double calculateAverage(List<TestMeasurementDto> measurements, ToDoubleFunction<TestMeasurementDto> mapper) {
-        return measurements.stream().mapToDouble(mapper).average().orElse(0);
+        return measurements.stream().mapToDouble(mapper).average().orElse(Double.NaN);
     }
 
     private double calculateBatteryHealthScore(List<TestMeasurementDto> measurements) {
         double avgVoltage = calculateAverage(measurements, TestMeasurementDto::batteryVoltage);
         double avgCurrent = calculateAverage(measurements, TestMeasurementDto::batteryCurrent);
-        double avgTemp = calculateAverage(measurements, TestMeasurementDto::batteryTemperature);
+        double avgTemp = calculateAverage(measurements, TestMeasurementDto::batteryTemperatureCelsius);
 
 
-        double optimalVoltage = 48.0;
+        double optimalVoltage = 20.0;
         double optimalTempMin = 20.0;
         double optimalTempMax = 35.0;
         double optimalCurrent = 10.0;
@@ -223,13 +86,65 @@ public class ReportServiceImpl implements ReportService {
         return (voltageScore * 0.4 + tempScore * 0.3 + currentScore * 0.3) * 100;
     }
 
-    private String getBatteryHealthStatus(double batteryHealthScore) {
-        if (batteryHealthScore >= 80) {
-            return "Good";
-        } else if (batteryHealthScore >= 50) {
-            return "Moderate";
-        } else {
-            return "Poor";
+    private List<TestMeasurementDto> parseCsvMeasurements(MultipartFile file) throws Exception {
+        List<TestMeasurementDto> measurements = new ArrayList<>();
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
+        try (InputStream is = file.getInputStream();
+             BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
+
+            String line;
+            boolean isHeader = true;
+            while ((line = reader.readLine()) != null) {
+                if (isHeader) {
+                    isHeader = false;
+                    System.out.println("Skipping header: " + line);
+                    continue;
+                }
+                System.out.println("Reading row: " + line);
+                String[] values = line.split(",");
+                System.out.println("Split values: " + Arrays.toString(values));
+                if (values.length < 19) {
+                    System.out.println("Row skipped due to insufficient columns.");
+                    continue;
+                }
+                try {
+                    String timestampText = values[0].trim().replace("\"", "");
+                    LocalDateTime timestamp = LocalDateTime.parse(timestampText, formatter);
+                    TestMeasurementDto tm = new TestMeasurementDto(
+                            timestamp,
+                            Double.parseDouble(values[1].trim()),      // batteryVoltage
+                            Double.parseDouble(values[2].trim()),      // batteryCurrent
+                            Double.parseDouble(values[3].trim()),      // batteryCapacity
+                            Double.parseDouble(values[4].trim()),      // batteryTemperatureCelsius
+                            Boolean.parseBoolean(values[5].trim()),    // chargeStatus
+                            Integer.parseInt(values[6].trim()),        // assistanceLevel
+                            Double.parseDouble(values[7].trim()),      // torqueCrankNm
+                            Double.parseDouble(values[8].trim()),      // bikeWheelSpeedKmh
+                            Integer.parseInt(values[9].trim()),        // cadanceRpm
+                            Integer.parseInt(values[10].trim()),       // engineRpm
+                            Double.parseDouble(values[11].trim()),     // enginePowerWatt
+                            Double.parseDouble(values[12].trim()),     // wheelPowerWatt
+                            Double.parseDouble(values[13].trim()),     // rollTorque
+                            Double.parseDouble(values[14].trim()),     // loadcellN
+                            Double.parseDouble(values[15].trim()),     // rolHz
+                            Double.parseDouble(values[16].trim()),     // horizontalInclination
+                            Double.parseDouble(values[17].trim()),     // verticalInclination
+                            Integer.parseInt(values[18].trim()),       // loadPower
+                            Boolean.parseBoolean(values[19].trim())      // statusPlug
+                    );
+                    measurements.add(tm);
+                } catch (Exception e) {
+                    System.err.println("Error parsing row: " + line);
+                    e.printStackTrace();
+                }
+            }
         }
+        return measurements;
     }
 }
+
+
+
+
+

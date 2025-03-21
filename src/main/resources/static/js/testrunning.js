@@ -68,7 +68,7 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
 });
 
 async function startPolling(testId) {
-    console.log("Polling test ID:", testId); // Debugging
+    console.log("Polling test ID:", testId);
 
     if (!testId || typeof testId !== "string") {
         showError("Invalid Test ID! Cannot poll status.");
@@ -81,14 +81,11 @@ async function startPolling(testId) {
     const timerInterval = setInterval(async () => {
         try {
             const response = await fetch(`/api/tests/${testId}`);
-
             if (!response.ok) {
                 throw new Error(`Failed to fetch test status: ${response.status}`);
             }
-
             const status = await response.json();
-            console.log("Test Status Response:", status); // Debugging step
-
+            console.log("Test Status Response:", status);
             const elapsed = Math.floor((Date.now() - startTime) / 1000);
             updateStatus(elapsed, status.state);
 
@@ -96,6 +93,8 @@ async function startPolling(testId) {
                 clearInterval(timerInterval);
                 console.log("Test completed! Downloading report...");
                 downloadReport(testId);
+                // Show the "Visualize Test Report" button
+                showVisualizeButton();
             }
         } catch (error) {
             clearInterval(timerInterval);
@@ -110,7 +109,6 @@ async function downloadReport(testId) {
         if (!response.ok) {
             throw new Error('Failed to download report');
         }
-
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -131,5 +129,21 @@ function updateStatus(seconds, state) {
 
 function showError(error) {
     document.getElementById('status').textContent = `Error: ${error}`;
+}
+
+
+function showVisualizeButton() {
+    let container = document.getElementById('visualizeReportContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'visualizeReportContainer';
+        container.classList.add('text-center', 'mt-3');
+        document.body.appendChild(container);
+    }
+    container.innerHTML = `
+        <button class="btn btn-secondary" onclick="window.location.href='/report'">
+            Visualize Test Report
+        </button>
+    `;
 }
 

@@ -8,21 +8,24 @@ public record TestMeasurementDto(
         double batteryVoltage,
         double batteryCurrent,
         double batteryCapacity,
-        double batteryTemperature,
+        double batteryTemperatureCelsius,
         boolean chargeStatus,
         int assistanceLevel,
-        double torqueCrank,
-        double bikeWheelSpeed,
-        int cadence,
+        double torqueCrankNm,
+        double bikeWheelSpeedKmh,
+        int cadanceRpm,
         int engineRpm,
-        double enginePower,
-        double wheelPower,
-        double rolTorque,
-        double loadCell,
-        double rol,
+        double enginePowerWatt,
+        double wheelPowerWatt,
+        double rollTorque,
+        double loadcellN,
+        double rolHz,
         double horizontalInclination,
         double verticalInclination,
         int loadPower,
         boolean statusPlug
 ) { }
+
+
+
 

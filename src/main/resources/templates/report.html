@@ -1,106 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>E-Bike Interactive Report</title>
-    <script src="/js/report.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Test Report Visualization</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="/css/report.css">
+    <script src="/js/report.js" defer></script>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-        <a class="navbar-brand" href="#">E-Bike Report</a>
-    </div>
-</nav>
-<div class="container my-4">
-    <div class="card">
-        <div class="card-header">
-            <h4>Upload E-Bike Test Excel File</h4>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container mt-4">
+    <h2>Visualize Test Report</h2>
+    <form id="reportForm" action="#" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="file" class="form-label">Upload CSV Report</label>
+            <input type="file" id="file" name="file" class="form-control" accept=".csv" required>
         </div>
-        <div class="card-body">
-            <form id="uploadForm">
-                <div class="mb-3">
-                    <input type="file" id="excelFile" class="form-control" accept=".xlsx" />
-                </div>
-                <button type="button" class="btn btn-primary" id="uploadBtn">Upload</button>
-            </form>
-        </div>
-    </div>
-    <div class="card">
-        <div class="card-header">
-            <h4>Test Report Summary</h4>
-        </div>
-        <div class="card-body">
-            <div id="generalInfo" class="mb-4"></div>
-            <h5>Average Measurements</h5>
-            <div class="row text-center">
-                <div class="col-md-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h6>Battery Voltage</h6>
-                            <p class="card-text"><span id="avgBatteryVoltage"></span> V</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h6>Battery Current</h6>
-                            <p class="card-text"><span id="avgBatteryCurrent"></span> A</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h6>Battery Temp</h6>
-                            <p class="card-text"><span id="avgBatteryTemperature"></span> °C</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <h6>Engine Power</h6>
-                            <p class="card-text"><span id="avgEnginePower"></span> W</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="my-4">
-                <h5>Health Scores</h5>
-                <p>Bike Health Score: <span id="bikeHealthScore"></span></p>
-                <p>Battery Health Score: <span id="batteryHealthScore"></span></p>
-                <p>Battery Health: <strong id="batteryHealthStatus"></strong></p>
-                <div class="row">
-                    <div class="col-md-6 text-center">
-                        <div class="chart-container">
-                            <canvas id="batteryGauge"></canvas>
-                        </div>
-                    </div>
-                    <div class="col-md-6 text-center">
-                        <div class="chart-container">
-                            <canvas id="bikeGauge"></canvas>
-                        </div>
-                    </div>
-                </div>
-                <div style="margin-top: 100px;"></div>
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <div class="chart-container">
-                            <canvas id="rideBarChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="text-center my-4">
-        <button type="button" class="btn btn-success" id="seeReportBtn">See Report</button>
-    </div>
+        <button type="submit" class="btn btn-primary">Visualize Report</button>
+    </form>
+    <div id="reportVisualization" class="mt-4"></div>
 </div>
 </body>
 </html>
+
+
