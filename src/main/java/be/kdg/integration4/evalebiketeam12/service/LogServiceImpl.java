@@ -2,23 +2,38 @@ package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Log;
 import be.kdg.integration4.evalebiketeam12.repository.LogRepository;
+import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class LogServiceImpl implements LogService {
     private final LogRepository logRepository;
+    private final ProfileRepository profileRepository;
 
     @Autowired
-    public LogServiceImpl(LogRepository logRepository) {
+    public LogServiceImpl(LogRepository logRepository, ProfileRepository profileRepository) {
         this.logRepository = logRepository;
+        this.profileRepository = profileRepository;
     }
 
     @Override
-    public Optional<Log> save(Log log) {
+    public Optional<Log> save(String email, String action, String entity, Long entity_id) {
+        var profile = profileRepository.findByEmail(email);
+        if (profile.isEmpty()) {
+            return Optional.empty();
+        }
+
+        String message = action + " " + entity + " with ID " + entity_id ;
+
+        var log = new Log();
+        log.setProfile(profile.orElse(null));
+        log.setMessage(message);
+        log.setTimestamp(LocalDateTime.now());
         return Optional.of(logRepository.save(log));
     }
 

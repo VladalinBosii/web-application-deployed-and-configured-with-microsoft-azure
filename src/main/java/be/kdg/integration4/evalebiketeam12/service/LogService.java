@@ -6,6 +6,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface LogService {
-    Optional<Log> save(Log log);
+    Optional<Log> save(String email, String action, String entity, Long entityId);
     List<Log> getLogs();
 }
