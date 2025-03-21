@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin")
+@RequestMapping("/api/technicians")
 public class TechniciansController {
 
     private final TechnicianService technicianService;
@@ -15,13 +15,13 @@ public class TechniciansController {
         this.technicianService = adminService;
     }
 
-    @DeleteMapping("/delete-technician/{technicianId}")
+    @DeleteMapping("{technicianId}")
     public ResponseEntity<Void> deleteTechnician (@PathVariable long technicianId) {
         technicianService.deleteTechnicians(technicianId);
         return ResponseEntity.noContent().build();
     }
 
-    @PatchMapping("/update-technician/{technicianId}")
+    @PatchMapping("{technicianId}")
     public ResponseEntity<UpdateTechnicianDto> updateTechnician(@PathVariable long technicianId,
                                                           @RequestBody UpdateTechnicianDto updatedTechnician) {
 
