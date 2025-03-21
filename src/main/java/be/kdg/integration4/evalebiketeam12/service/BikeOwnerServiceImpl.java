@@ -33,7 +33,7 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
     }
 
     @Override
-    public List<BikeOwner> getAllBikeOwners() {
+    public List<BikeOwner> getAllBikeOwnersByAuthenthication() {
         return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
             case "ROLE_SUPERADMIN" -> bikeOwnerRepository.findAll();
             case "ROLE_ADMIN" -> bikeOwnerRepository.findAllByAdminEmail(SecurityContextHolder.getContext().getAuthentication().getName());

@@ -7,15 +7,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class AdminController {
-    private final AdminService adminService;
-    public AdminController(AdminService adminService) {
-        this.adminService = adminService;
-    }
-
     @GetMapping("/admins")
     public String admins() {
         return "admins";
     }
-
-
 }

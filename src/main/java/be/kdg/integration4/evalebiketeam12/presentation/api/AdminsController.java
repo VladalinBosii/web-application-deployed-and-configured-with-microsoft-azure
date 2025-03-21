@@ -20,7 +20,7 @@ public class AdminsController {
         this.adminMapper = adminMapper;
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<AdminDto>> getAllAdmins() {
         var admins= adminService.getAllAdminsWithBikeShop();
         if(admins.isEmpty()) {

@@ -23,15 +23,11 @@ async function fetchAdmins() {
                     <td>${admin.email}</td>
                     <td>${admin.bikeShopName}</td>
                     <td>
-                        <button type="button" class="btn btn-info btn-sm details-admin-btn">
-                            <i class="bi bi-clipboard-check"></i>
-                        </button>
+                    
                         <button type="button" class="btn btn-primary btn-sm edit-admin-btn">
                             <i class="bi bi-pencil-square"></i>
                         </button>
-                        <button type="button" class="btn btn-danger btn-sm delete-admin-btn">
-                            <i class="bi bi-trash-fill"></i>
-                        </button>
+                       
                     </td>
                 `;
 
@@ -49,10 +45,6 @@ async function fetchAdmins() {
 }
 
 function attachEventListeners() {
-    const deleteButtons = document.querySelectorAll('.delete-admin-btn');
-    deleteButtons.forEach(deleteButton => {
-        deleteButton.addEventListener('click', deleteAdmin);
-    });
 
     const editButtons = document.querySelectorAll(".edit-admin-btn");
     editButtons.forEach(editButton => {
@@ -60,32 +52,6 @@ function attachEventListeners() {
     });
 }
 
-async function deleteAdmin(event) {
-    const button = event.target.closest('button');
-    const tableRow = button.closest('tr');
-    const adminId = parseInt(tableRow.id.replace('admin-', ''));
-
-    if (isNaN(adminId)) {
-        console.error('Invalid Admin Id : ' + adminId);
-        return;
-    }
-    try {
-        const response = await fetch(`/api/admins/${adminId}`,
-            {
-                method: 'DELETE'
-            });
-        if (response.status === 204) {
-            tableRow.remove();
-        } else {
-            console.error('Unable to delete Admin');
-            alert('Unable to delete Admin');
-        }
-
-    } catch (error) {
-        console.error(error);
-        alert('An error occurred while deleting the admin');
-    }
-}
 
 async function updateAdmin(event) {
     const button = event.target.closest('button');

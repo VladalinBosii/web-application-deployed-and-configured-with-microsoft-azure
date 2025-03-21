@@ -7,25 +7,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class TechnicianController {
-
-    private final TechnicianService technicianService;
-
-    public TechnicianController(TechnicianService adminService) {
-        this.technicianService = adminService;
-    }
-
     @GetMapping("/technicians")
-    public ModelAndView viewAllTechniciansForAdminByBikeShop() {
-        var mav = new ModelAndView();
-        mav.setViewName("technicians");
-//        mav.addObject("technicians", technicianService.getTechniciansbyAuthenticationWithBikeShop().stream()
-//                .map(technician -> new TechnicianViewModel(
-//                        technician.getId(),
-//                        technician.getEmail(),
-//                        technician.getFirstName(),
-//                        technician.getLastName(),
-//                        technician.getBikeShop().getName()
-//                )).toList());
-        return mav;
+    public String getTechnicians() {
+        return "technicians";
     }
 }

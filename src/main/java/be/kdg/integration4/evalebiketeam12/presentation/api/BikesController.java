@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("/api/bikes")
@@ -46,9 +49,17 @@ public class BikesController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
-    public ResponseEntity<NewBikeDto> createBike(@RequestBody NewBikeDto newBikeDto) {
-        var newBike = bikeService.addBike(, newBikeDto, , , , , );
-        return new ResponseEntity<>(newBike, HttpStatus.CREATED);
+    public ResponseEntity<BikeDto> createBike(@RequestBody @Valid NewBikeDto newBikeDto) {
+        var newBikeOptional = bikeService.addBike(newBikeDto.chassisNumber(),newBikeDto.productionDate(),
+                newBikeDto.mileage(), newBikeDto.accuCapacity(), newBikeDto.modelId(), newBikeDto.ownerId());
+        if(newBikeOptional.isPresent()) {
+            var newBike = newBikeOptional.get();
+            return new ResponseEntity<>(
+                    bikeMapper.toBikeDto(newBike),
+                    CREATED // 201
+            );
+        } else {
+            return ResponseEntity.badRequest().build();
+        }
     }
 }

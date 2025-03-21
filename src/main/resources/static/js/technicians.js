@@ -1,40 +1,51 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const deleteButtons = document.querySelectorAll('.delete-technician-btn');
-    deleteButtons.forEach(deleteButton => {
-        deleteButton.addEventListener('click', deleteTechnician);
-    });
+const technicianDiv = document.getElementById('technician-body');
 
+async function fetchTechnicians(){
+    try {
+        const response = await fetch("/api/technicians", {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.status === 200) {
+            const technicians = await response.json();
+            technicianDiv.innerHTML = '';
+
+            technicians.forEach((technician, index) => {
+                const row = document.createElement('tr');
+                row.id = `technician-${technician.id}`;
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${technician.firstName}</td>
+                    <td>${technician.lastName}</td>
+                    <td>${technician.email}</td>
+                    <td>${technician.bikeShopName}</td>
+                    <td>
+                        <button type="button" class="btn btn-primary btn-sm edit-technician-btn">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </td>
+                `;
+
+                technicianDiv.appendChild(row);
+            });
+
+            // Attach event listeners after buttons are added to the DOM
+            attachEventListeners();
+        } else {
+            console.error("Failed to fetch technicians", response.statusText);
+        }
+    } catch (error) {
+        console.error("Error fetching technicians:", error);
+    }
+}
+function attachEventListeners(){
     const editButtons = document.querySelectorAll('.edit-technician-btn');
     editButtons.forEach(editButton => {
         editButton.addEventListener('click', updateTechnician);
     });
-});
-
-async function deleteTechnician(event) {
-    const button = event.target.closest('button');
-    const tableRow = button.closest('tr');
-    const technicianId = parseInt(tableRow.id.replace('technician-', ''));
-
-    if (isNaN(technicianId)) {
-        console.error('Invalid Technician Id: ' + technicianId);
-        return;
-    }
-
-    try {
-        const response = await fetch(`/api/technicians/${technicianId}`, {
-            method: 'DELETE'
-        });
-
-        if (response.status === 204) {
-            tableRow.remove();
-        } else {
-            console.error('Unable to delete Technician');
-            alert('Unable to delete Technician');
-        }
-    } catch (error) {
-        console.error(error);
-        alert('An error occurred while deleting the technician');
-    }
 }
 
 async function updateTechnician(event) {
@@ -114,3 +125,5 @@ async function updateTechnician(event) {
         editModal.hide();
     }, { once: true }); // Use { once: true } to prevent multiple listeners
 }
+
+fetchTechnicians()

@@ -9,23 +9,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class TestBenchController {
-    TestBenchServiceJpa testBenchServiceJpa;
-    public TestBenchController(TestBenchServiceJpa testBenchServiceJpa) {
-        this.testBenchServiceJpa = testBenchServiceJpa;
-    }
     @GetMapping("/test-benches")
-    public ModelAndView testBenches() {
-        var mav = new ModelAndView();
-        mav.setViewName("test-benches");
-//        mav.addObject("testBenches",testBenchServiceJpa.getTestBenchesByAuthenticationWithBikeShop().stream()
-//                .map(
-//                        testBench -> new TestBenchViewModel(
-//                                testBench.getId(),
-//                                testBench.getVersion(),
-//                                testBench.getProductionDate(),
-//                                testBench.getBikeShop().getName()
-//                        )
-//                ).toList());
-        return mav;
+    public String testBenches() {
+        return "test-benches";
     }
 }
