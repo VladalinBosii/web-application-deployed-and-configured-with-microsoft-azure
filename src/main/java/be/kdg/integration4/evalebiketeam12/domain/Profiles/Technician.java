@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Requestable
 @Getter
-public class Technician extends Profile {
+public class Technician extends Profile{
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "technician")
     private final List<Test> tests= new ArrayList<>();
 

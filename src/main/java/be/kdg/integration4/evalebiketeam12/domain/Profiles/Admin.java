@@ -15,7 +15,7 @@ import lombok.Setter;
 @DiscriminatorValue("ADMIN")
 @NoArgsConstructor
 @Requestable
-public class Admin extends Profile {
+public class Admin extends Profile{
     @ManyToOne(fetch= FetchType.LAZY)
     private BikeShop bikeShop;
 }
