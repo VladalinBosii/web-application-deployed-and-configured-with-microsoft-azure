@@ -31,25 +31,8 @@
             <th>Actions</th>
         </tr>
         </thead>
-        <tbody>
-        <tr th:each="admin, iterStat : ${admins}" th:id="'admin-' + ${admin.id}">
-            <td th:text="${iterStat.count}"></td>
-            <td th:text="${admin.email}"></td>
-            <td th:text="${admin.lastName}"></td>
-            <td th:text="${admin.email}"></td>
-            <td th:text="${admin.bikeShopName}"></td>
-            <td>
-                <button type="button" class="btn btn-info btn-sm details-admin-btn">
-                    <i class="bi bi-clipboard-check"></i>
-                </button>
-                <button type="button" class="btn btn-primary btn-sm edit-admin-btn">
-                    <i class="bi bi-pencil-square"></i>
-                </button>
-                <button type="button" class="btn btn-danger btn-sm delete-admin-btn">
-                    <i class="bi bi-trash-fill"></i>
-                </button>
-            </td>
-        </tr>
+        <tbody id="admin-body">
+
         </tbody>
     </table>
 </div>

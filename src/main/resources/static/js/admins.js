@@ -1,14 +1,64 @@
-document.addEventListener('DOMContentLoaded', function () {
+const adminsDiv = document.getElementById('admin-body');
+
+async function fetchAdmins() {
+    try {
+        const response = await fetch("/api/admins", {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.status === 200) {
+            const admins = await response.json();
+            adminsDiv.innerHTML = ''; // Clear existing content
+
+            admins.forEach((admin, index) => {
+                const row = document.createElement('tr');
+                row.id = `admin-${admin.id}`;
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${admin.firstName}</td>
+                    <td>${admin.lastName}</td>
+                    <td>${admin.email}</td>
+                    <td>${admin.bikeShopName}</td>
+                    <td>
+                        <button type="button" class="btn btn-info btn-sm details-admin-btn">
+                            <i class="bi bi-clipboard-check"></i>
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm edit-admin-btn">
+                            <i class="bi bi-pencil-square"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm delete-admin-btn">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>
+                    </td>
+                `;
+
+                adminsDiv.appendChild(row);
+            });
+
+            // Attach event listeners after buttons are added to the DOM
+            attachEventListeners();
+        } else {
+            console.error("Failed to fetch admins", response.statusText);
+        }
+    } catch (error) {
+        console.error("Error fetching admins:", error);
+    }
+}
+
+function attachEventListeners() {
     const deleteButtons = document.querySelectorAll('.delete-admin-btn');
     deleteButtons.forEach(deleteButton => {
-        deleteButton.addEventListener('click', deleteAdmin)
-    })
+        deleteButton.addEventListener('click', deleteAdmin);
+    });
 
     const editButtons = document.querySelectorAll(".edit-admin-btn");
     editButtons.forEach(editButton => {
-        editButton.addEventListener('click', updateAdmin)
-    })
-})
+        editButton.addEventListener('click', updateAdmin);
+    });
+}
 
 async function deleteAdmin(event) {
     const button = event.target.closest('button');
@@ -106,3 +156,6 @@ async function updateAdmin(event) {
         editModal.hide();
     }, { once: true }); // Use { once: true } to prevent multiple listeners
 }
+
+// Fetch admins when the page loads
+fetchAdmins();

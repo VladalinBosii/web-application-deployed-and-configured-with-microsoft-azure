@@ -4,6 +4,7 @@ public record TechnicianDTO(
         long id,
         String firstName,
         String lastName,
-        String email
+        String email,
+        String bikeShopName
 ) {
 }
