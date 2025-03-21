@@ -28,6 +28,5 @@ public class BikeShopsController {
         }else{
             return ResponseEntity.ok(bikeShopMapper.toBikeShopDtoList(bikeShops));
         }
-
     }
 }

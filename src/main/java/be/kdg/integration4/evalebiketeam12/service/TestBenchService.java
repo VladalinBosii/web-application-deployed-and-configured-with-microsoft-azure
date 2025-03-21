@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TestBenchService {
-    List<TestBench> getTestBenchesWithBikeShop();
+    List<TestBench> getTestBenchesByAuthenticationWithBikeShop();
     Optional<TestBench> addTestBench(long bikeShopId, LocalDate productionDate, long version);
     boolean changeTestBench(long id, long bikeShopId);
 }

@@ -11,4 +11,16 @@ import java.util.List;
 public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
     @Query("select tb from TestBench tb left join fetch tb.bikeShop")
     List<TestBench> findAllWithBikeShop();
+
+    @Query("SELECT tb from TestBench tb "+
+            "JOIN fetch tb.bikeShop bs " +
+            "JOIN Admin a ON bs.id = a.bikeShop.id " +
+            "WHERE a.email = :adminEmail")
+    List<TestBench> findAllByAdminEmailWithBikeShop(String adminEmail);
+
+    @Query("SELECT tb from TestBench tb "+
+            "JOIN fetch tb.bikeShop bs " +
+            "JOIN Technician t ON bs.id = t.bikeShop.id " +
+            "WHERE t.email = :technicianEmail")
+    List<TestBench> findAllByTechnicianEmailWithBikeShop(String technicianEmail);
 }

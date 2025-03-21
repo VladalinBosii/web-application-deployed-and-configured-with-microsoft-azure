@@ -74,13 +74,13 @@ VALUES
     (590.0, 2500.0, '2018-10-01', 2, 'CH5000002', 5);  -- Bike 10
 
 -- Insert into test_bench (one per shop)
-INSERT INTO public.test_bench (condition, production_date, sell_date, status, bike_shop_id, version)
+INSERT INTO public.test_bench (production_date, bike_shop_id, version)
 VALUES
-    (true, '2020-01-01', NULL, true, 1, 1),  -- Test Bench 1 (Shop 1)
-    (true, '2020-02-01', NULL, true, 2, 1),  -- Test Bench 2 (Shop 2)
-    (true, '2020-03-01', NULL, true, 3, 1),  -- Test Bench 3 (Shop 3)
-    (true, '2020-04-01', NULL, true, 4, 1),  -- Test Bench 4 (Shop 4)
-    (true, '2020-05-01', NULL, true, 5, 1);  -- Test Bench 5 (Shop 5)
+    ( '2020-01-01',  1, 1),  -- Test Bench 1 (Shop 1)
+    ( '2020-02-01',  2, 1),  -- Test Bench 2 (Shop 2)
+    ( '2020-03-01', 3, 1),  -- Test Bench 3 (Shop 3)
+    ( '2020-04-01',  4, 1),  -- Test Bench 4 (Shop 4)
+    ( '2020-05-01', 5, 1);  -- Test Bench 5 (Shop 5)
 
 -- Insert into test (link bikes to technicians/shops)
 INSERT INTO public.test (
