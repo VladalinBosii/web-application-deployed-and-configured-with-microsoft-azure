@@ -59,8 +59,19 @@
             </a>
         </div>
 
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('TECHNICIAN')">
+            <a href="/create/bike" class="text-decoration-none">
+                <div class="feature-card step-card">
+                    <div class="text-center">
+                        <i class="bi bi-plus-lg feature-icon"></i>
+                        <h4>Add Bike</h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+
         <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN','TECHNICIAN')">
-            <a href="/bikeowners" class="text-decoration-none">
+            <a href="/bikeOwners" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-person-fill feature-icon"></i>
@@ -70,8 +81,19 @@
             </a>
         </div>
 
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('TECHNICIAN')">
+            <a href="/create/bikeOwner" class="text-decoration-none">
+                <div class="feature-card step-card">
+                    <div class="text-center">
+                        <i class="bi bi-plus-lg feature-icon"></i>
+                        <h4>New Customer</h4>
+                    </div>
+                </div>
+            </a>
+        </div>
+
         <div class="col-md-4 col-6" sec:authorize="hasAnyRole('ADMIN','SUPERADMIN','TECHNICIAN')">
-            <a href="/test-benches" class="text-decoration-none">
+            <a href="#" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">
                         <i class="bi bi-tools feature-icon"></i>
@@ -162,17 +184,7 @@
 </div>
 
 <!-- Footer -->
-<footer class="mt-5">
-    <div class="container py-5">
-        <div class="row">
-            <div class="col-md-6">
-                <p class="small">Made for Riders, by Riders</p>
-            </div>
-            <div class="col-md-6 text-end">
-            </div>
-        </div>
-    </div>
-</footer>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pzjw8f+ua7Kw1TIq0RuO2YzDgWfiZmWhXOf7NdXkbBzG2s9R8H+gRoe6mG5ixvf0" crossorigin="anonymous"></script>

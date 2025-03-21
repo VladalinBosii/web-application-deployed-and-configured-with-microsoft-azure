@@ -1,8 +1,11 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeDto;
 import org.springframework.security.core.Authentication;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,4 +16,5 @@ public interface BikeService {
     Optional<Bike> getBikeWithBikeModel(long id);
     boolean isAuthorized(Authentication authentication, long id);
     List<Bike> getBikesByAuthenthicationWithModelAndOwner();
+    NewBikeDto createBike(NewBikeDto newBikeDto);
 }
