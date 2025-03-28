@@ -35,6 +35,14 @@ public class BikeShop {
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<Admin> admins= new ArrayList<>();
 
+        @ManyToMany(fetch = FetchType.LAZY)
+        @JoinTable(
+                name = "bike_shop_bikes",
+                joinColumns = @JoinColumn(name = "bike_id"),
+                inverseJoinColumns = @JoinColumn(name = "bike_shop_id")
+        )
+        private final List<Bike> bikes= new ArrayList<>();
+
     @Override
     public String toString() {
         return "BikeShop{" +

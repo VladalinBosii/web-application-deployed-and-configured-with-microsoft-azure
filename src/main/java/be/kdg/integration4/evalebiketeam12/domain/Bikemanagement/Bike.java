@@ -30,6 +30,9 @@ public class Bike {
     @ManyToOne(fetch = FetchType.LAZY)
     private BikeOwner owner;
 
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "bikes")
+    private final List<BikeShop> bikeShops = new ArrayList<>();
+
     @Override
     public String toString() {
         return "Bike{" +
