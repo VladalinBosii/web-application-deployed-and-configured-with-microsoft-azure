@@ -11,8 +11,8 @@ import java.util.List;
 public interface BikeOwnerRepository extends JpaRepository<BikeOwner,Long> {
     @Query("SELECT bo from BikeOwner bo " +
             "join Bike bi On bo.id=bi.owner.id " +
-            "join Test t on t.bike.id=bi.id " +
-            "join Technician te on te.id=t.technician.id " +
+            "join bi.bikeShops bs " +
+            "join Technician te on bs.id=te.bikeShop.id " +
             "where te.email = :email")
     List<BikeOwner> findAllByTechnicianEmail(String email);
 

@@ -38,8 +38,8 @@ public class BikeShop {
         @ManyToMany(fetch = FetchType.LAZY)
         @JoinTable(
                 name = "bike_shop_bikes",
-                joinColumns = @JoinColumn(name = "bike_id"),
-                inverseJoinColumns = @JoinColumn(name = "bike_shop_id")
+                joinColumns = @JoinColumn(name = "bike_shop_id"),
+                inverseJoinColumns = @JoinColumn(name = "bike_id")
         )
         private final List<Bike> bikes= new ArrayList<>();
 

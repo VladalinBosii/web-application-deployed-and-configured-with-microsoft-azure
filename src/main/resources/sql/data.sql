@@ -72,6 +72,20 @@ VALUES
     -- Shop 5 bikes (admin5, tech5)
     (580.0, 2400.0, '2018-09-01', 1, 'CH5000001', 4),  -- Bike 9
     (590.0, 2500.0, '2018-10-01', 2, 'CH5000002', 5);  -- Bike 10
+--Insert into bike_shop_bikes
+INSERT INTO public.bike_shop_bikes(bike_id, bike_shop_id)
+VALUES
+(1,1),
+(2,1),
+(3,2),
+(4,2),
+(5,3),
+(6,3),
+(7,4),
+(8,4),
+(9,5),
+(10,5);
+
 
 -- Insert into test_bench (one per shop)
 INSERT INTO public.test_bench (production_date, bike_shop_id, version)
