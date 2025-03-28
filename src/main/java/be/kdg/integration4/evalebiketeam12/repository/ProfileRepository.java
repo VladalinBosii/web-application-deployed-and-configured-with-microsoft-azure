@@ -8,5 +8,7 @@ import java.util.Optional;
 
 public interface ProfileRepository extends JpaRepository<Profile,Long> {
     Optional<Profile> findByEmail(String email);
+    @Query("SELECT t.id FROM Profile t WHERE t.email = :email")
+    Long findIdByEmail (String email);
 
 }

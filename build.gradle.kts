@@ -57,6 +57,8 @@ dependencies {
 
     //Annotation scanning
     implementation("org.reflections:reflections:0.10.2")
+    implementation ("com.opencsv:opencsv:5.7.1")
+
 }
 
 tasks.withType<Test> {
