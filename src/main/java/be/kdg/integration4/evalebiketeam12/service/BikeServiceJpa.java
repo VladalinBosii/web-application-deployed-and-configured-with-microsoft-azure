@@ -1,8 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeDto;
-import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.NewBikeMapper;
 import be.kdg.integration4.evalebiketeam12.repository.BikeModelRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeOwnerRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeRepository;
@@ -12,6 +10,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,14 +19,12 @@ public class BikeServiceJpa implements BikeService {
     BikeRepository bikeRepository;
     private final BikeOwnerRepository bikeOwnerRepository;
     private final BikeModelRepository bikeModelRepository;
-    private final NewBikeMapper bikeMapper;
 
     @Autowired
-    public BikeServiceJpa(BikeRepository bikeRepository, BikeOwnerRepository bikeOwnerRepository, BikeModelRepository bikeModelRepository, NewBikeMapper bikeMapper) {
+    public BikeServiceJpa(BikeRepository bikeRepository, BikeOwnerRepository bikeOwnerRepository, BikeModelRepository bikeModelRepository) {
         this.bikeRepository = bikeRepository;
         this.bikeOwnerRepository = bikeOwnerRepository;
         this.bikeModelRepository = bikeModelRepository;
-        this.bikeMapper = bikeMapper;
     }
 
     @Override
@@ -74,19 +71,22 @@ public class BikeServiceJpa implements BikeService {
     }
 
     @Override
-    public NewBikeDto createBike(NewBikeDto newBikeDto) {
-        var model = bikeModelRepository.findById(newBikeDto.modelId())
-                .orElseThrow(() -> new RuntimeException("Model with id " + newBikeDto.modelId() + " not found"));
-        var owner = bikeOwnerRepository.findById(newBikeDto.ownerId())
-                .orElseThrow(() -> new RuntimeException("Owner with id " + newBikeDto.ownerId() + " not found"));
-
-        var newBike = new Bike();
-        newBike.setBikeModel(model);
-        newBike.setOwner(owner);
-        newBike.setAccuCapacity(newBikeDto.accuCapacity());
-        newBike.setMileage(newBikeDto.mileage());
-        newBike.setChassisNumber(newBikeDto.chassisNumber());
-        newBike.setProductionDate(newBikeDto.productionDate());
-        return bikeMapper.toNewBike(bikeRepository.save(newBike));
+    public Optional<Bike> addBike(String chassisNumber, LocalDate productionDate, double mileage, double accuCapacity, long bikeModelId, long ownerId) {
+        var bikeModel=bikeModelRepository.findById(bikeModelId);
+        if(bikeModel.isEmpty()) {
+            return Optional.empty();
+        }
+        var bikeOwner=bikeOwnerRepository.findById(ownerId);
+        if(bikeOwner.isEmpty()) {
+            return Optional.empty();
+        }
+        var bike= new Bike();
+        bike.setChassisNumber(chassisNumber);
+        bike.setProductionDate(productionDate);
+        bike.setMileage(mileage);
+        bike.setAccuCapacity(accuCapacity);
+        bike.setBikeModel(bikeModel.get());
+        bike.setOwner(bikeOwner.get());
+        return Optional.of(bikeRepository.save(bike));
     }
 }

@@ -1,10 +1,12 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface BikeOwnerService {
-    BikeOwnerDto createBikeOwner(BikeOwnerDto bikeOwnerDto);
-    List<BikeOwnerDto> getAllBikeOwners();
+    Optional<BikeOwner> createBikeOwner(String firstName, String lastName, String email);
+    List<BikeOwner> getAllBikeOwnersByAuthenthication();
+    boolean changeBikeOwner(long id, String email, String firstName, String lastName);
 }

@@ -1,6 +1,6 @@
-package be.kdg.integration4.evalebiketeam12.presentation.mvc.viewmodels;
+package be.kdg.integration4.evalebiketeam12.presentation.api.dto;
 
-public record TechnicianViewModel(
+public record AdminDto(
         long id,
         String email,
         String firstName,

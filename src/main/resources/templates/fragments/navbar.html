@@ -30,7 +30,7 @@
 
                 <!-- Technicians Link (Visible to ADMIN and SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/admin/technicians}">Technicians</a>
+                    <a class="nav-link" th:href="@{/technicians}">Technicians</a>
                 </li>
 
                 <!-- Bikes Link (Visible to all authenticated users) -->
@@ -40,37 +40,37 @@
 
                 <!-- Customers Link (Visible to ADMIN, SUPERADMIN, and TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN', 'TECHNICIAN')">
-                    <a class="nav-link" href="#">Customers</a>
+                    <a class="nav-link" href="/bike-owners">Bike Owners</a>
                 </li>
 
                 <!-- Test-Benches Link (Visible to ADMIN, SUPERADMIN, and TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN', 'TECHNICIAN')">
-                    <a class="nav-link" href="#">Test-Benches</a>
+                    <a class="nav-link" href="/test-benches">Test-Benches</a>
                 </li>
 
                 <!-- Errors Link (Visible to ADMIN and SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN')">
-                    <a class="nav-link" href="#">Errors</a>
+                    <a class="nav-link" href="/errors">Errors</a>
                 </li>
 
                 <!-- Admins Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/superadmin/admins}">Admins</a>
+                    <a class="nav-link" th:href="@{/admins}">Admins</a>
                 </li>
 
                 <!-- Bike Shops Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/superadmin/bikeshops}">Bike Shops</a>
+                    <a class="nav-link" href="/bike-shops">Bike Shops</a>
                 </li>
 
                 <!-- Logs Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/superadmin/logs}">Logs</a>
+                    <a class="nav-link" th:href="@{/logs}">Logs</a>
                 </li>
 
                 <!-- New Test Link (Visible only to TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
-                    <a class="nav-link" href="/technician/safety-check">New Test</a>
+                    <a class="nav-link" href="/safety-check">New Test</a>
                 </li>
 
                 <!-- Logout Link (Visible to all authenticated users) -->

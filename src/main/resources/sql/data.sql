@@ -17,13 +17,13 @@ VALUES
     ( 'superadmin5@example.com', 'Super', 'Admin5', '$2a$10$ABdqUF1HxsupxuDaIZnWJ.bmF8g5vgUNj94P4YZ//2BNIJiQu5kRi','SUPERADMIN'); --pass10
 
 -- Insert into bike_shop table (required for admin and technician)
-INSERT INTO public.bike_shop (id, city, country, name)
+INSERT INTO public.bike_shop (city, country, name)
 VALUES
-    (1, 'New York', 'USA', 'Bike Shop 1'),
-    (2, 'London', 'UK', 'Bike Shop 2'),
-    (3, 'Berlin', 'Germany', 'Bike Shop 3'),
-    (4, 'Paris', 'France', 'Bike Shop 4'),
-    (5, 'Tokyo', 'Japan', 'Bike Shop 5');
+    ('New York', 'USA', 'Bike Shop 1'),
+    ('London', 'UK', 'Bike Shop 2'),
+    ('Berlin', 'Germany', 'Bike Shop 3'),
+    ( 'Paris', 'France', 'Bike Shop 4'),
+    ('Tokyo', 'Japan', 'Bike Shop 5');
 
 -- Insert into admin table
 INSERT INTO public.profile ( bike_shop_id, email, first_name, last_name, password,profile_type)

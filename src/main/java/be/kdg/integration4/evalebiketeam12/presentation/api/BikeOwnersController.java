@@ -1,42 +1,62 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateBikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeOwnerMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeOwnerService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static org.springframework.http.HttpStatus.CREATED;
+
 @RestController
 @RequestMapping("/api/bikeOwners")
 public class BikeOwnersController {
-
-    private static final Logger logger = LoggerFactory.getLogger(BikeOwnersController.class);
     private final BikeOwnerService bikeOwnerService;
-
-    public BikeOwnersController(BikeOwnerService bikeOwnerService) {
+    private final BikeOwnerMapper bikeOwnerMapper;
+    public BikeOwnersController(BikeOwnerService bikeOwnerService, BikeOwnerMapper bikeOwnerMapper) {
         this.bikeOwnerService = bikeOwnerService;
+        this.bikeOwnerMapper = bikeOwnerMapper;
     }
 
     @GetMapping
-    public ResponseEntity<List<BikeOwnerDto>> getAllBikeOwners() {
-        var bikeOwners = bikeOwnerService.getAllBikeOwners();
+    public ResponseEntity<List<BikeOwnerDto>> getBikeOwners() {
+        var bikeOwners = bikeOwnerService.getAllBikeOwnersByAuthenthication();
         if (bikeOwners.isEmpty()) {
             return ResponseEntity.noContent().build();
         } else {
-           return ResponseEntity.ok(bikeOwners);
+           return ResponseEntity.ok(bikeOwnerMapper.toBikeOwnerDtos(bikeOwners));
         }
-
     }
 
-    @PostMapping()
-    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
-    public ResponseEntity<BikeOwnerDto> createBikeOwner(@RequestBody BikeOwnerDto bikeOwnerDto) {
-        var bikeOwner = bikeOwnerService.createBikeOwner(bikeOwnerDto);
-        logger.info("created ownerId: {}",bikeOwner.id());
-        return new ResponseEntity<>(bikeOwner,HttpStatus.CREATED);
+    //Spring security note here, not secure for other technicians/admins
+    @PatchMapping("{id}")
+    @PreAuthorize("hasAnyRole('ROLE_TECHNICIAN','ROLE_ADMIN','ROLE_SUPERADMIN')")
+    public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateBikeOwnerDto updateBikeOwnerDto){
+        if(bikeOwnerService.changeBikeOwner(id,updateBikeOwnerDto.email(),updateBikeOwnerDto.firstName(),updateBikeOwnerDto.lastName())){
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.ok().build();
+        }
+    }
+
+    @PostMapping
+    public ResponseEntity<BikeOwnerDto> createBikeOwner(@RequestBody @Valid NewBikeOwnerDto newBikeOwnerDto) {
+        var bikeOwnerOptional = bikeOwnerService.createBikeOwner(
+                newBikeOwnerDto.firstName(),newBikeOwnerDto.lastName(),newBikeOwnerDto.email()
+        );
+        if(bikeOwnerOptional.isPresent()) {
+            var newBikeOwner = bikeOwnerOptional.get();
+            return new ResponseEntity<>(
+                    bikeOwnerMapper.toBikeOwnerDto(newBikeOwner),
+                    CREATED // 201
+            );
+        } else {
+            return ResponseEntity.badRequest().build();
+        }
     }
 }

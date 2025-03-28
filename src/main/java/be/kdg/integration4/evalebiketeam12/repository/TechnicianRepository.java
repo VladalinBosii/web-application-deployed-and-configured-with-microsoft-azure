@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TechnicianRepository extends JpaRepository<Technician, Long> {
-    List<Technician> findByBikeShopId(Long bikeShopId);
     @Query("select t from Technician t left join fetch t.bikeShop")
     List<Technician> findAllWithBikeShop();
     @Query("select t from Technician t left join fetch t.bikeShop bs join Admin a ON bs.id = a.bikeShop.id WHERE a.email = :email")
