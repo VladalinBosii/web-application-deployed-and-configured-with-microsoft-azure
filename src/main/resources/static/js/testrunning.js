@@ -24,7 +24,64 @@ async function loadBikeInfo() {
     }
 }
 
-loadBikeInfo();
+// Load available test benches
+async function loadTestBenches() {
+    try {
+        const response = await fetch("/api/test-benches", {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            const testBenches = await response.json();
+            const testBenchSelect = document.getElementById("testBench");
+
+            // Clear existing options
+            testBenchSelect.innerHTML = '';
+
+            // Add default option
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = 'Select a test bench';
+            defaultOption.disabled = true;
+            defaultOption.selected = true;
+            testBenchSelect.appendChild(defaultOption);
+
+            // Add fetched test benches
+            testBenches.forEach(testBench => {
+                const option = document.createElement('option');
+                option.value = testBench.id;
+                option.textContent = `Bench ${testBench.id}`;
+                testBenchSelect.appendChild(option);
+            });
+        } else {
+            console.error("Failed to fetch test benches", response.statusText);
+            // Fallback to default options if fetch fails
+            const testBenchSelect = document.getElementById("testBench");
+            testBenchSelect.innerHTML = `
+                <option value="1">Default bench 1</option>
+                <option value="2">Default bench 2</option>
+            `;
+        }
+    } catch (error) {
+        console.error("Error fetching test benches:", error);
+        // Fallback to default options if error occurs
+        const testBenchSelect = document.getElementById("testBench");
+        testBenchSelect.innerHTML = `
+            <option value="1">Bench 1</option>
+            <option value="2">Bench 2</option>
+        `;
+    }
+}
+
+// Initialize the page
+async function initPage() {
+    await loadBikeInfo();
+    await loadTestBenches();
+}
+
+initPage();
 
 document.getElementById('testForm').addEventListener('submit', async (e) => {
     e.preventDefault();
