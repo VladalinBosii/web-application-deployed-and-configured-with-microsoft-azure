@@ -1,10 +1,13 @@
 package be.kdg.integration4.evalebiketeam12.repository;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestBench;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     List<Technician> findByBikeShopId(Long bikeShopId);

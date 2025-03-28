@@ -10,4 +10,5 @@ public interface TechnicianService {
     List<Technician> getTechniciansbyAuthenticationWithBikeShop();
     void deleteTechnician(long id);
     boolean changeTechnician(long id, String email, String firstName, String lastName, long bikeShopId);
+    Long getIdByEmail(String email);
 }
