@@ -6,6 +6,7 @@ import be.kdg.integration4.evalebiketeam12.service.TestBenchService;
 import be.kdg.integration4.evalebiketeam12.service.TestBenchServiceJpa;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class TestBenchesController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN', 'ROLE_TECHNICIAN') ")
     public ResponseEntity<List<TestBenchDto>> getTestBenches(){
         var testBenches = testBenchService.getTestBenchesByAuthenticationWithBikeShop();
         if (testBenches.isEmpty()) {
@@ -33,6 +35,7 @@ public class TestBenchesController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') ")
     public ResponseEntity<TestBenchDto> createTestBench(
             @RequestBody @Valid NewTestBenchDto newTestBench) {
         var createdTestBenchOptional=testBenchService.addTestBench(
@@ -51,6 +54,7 @@ public class TestBenchesController {
         }
     }
     @PatchMapping("{id}")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') ")
     public ResponseEntity<Void> updateTestBench(@PathVariable long id,
                                                 @RequestBody UpdateTestBenchDto updateTestBenchDto) {
         if(testBenchService.changeTestBench(id,updateTestBenchDto.bikeShopId())){
