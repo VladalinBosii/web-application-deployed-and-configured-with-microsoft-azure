@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/errors")
+@PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN')")
 public class ErrorsController {
 
     private final ErrorService errorService;
