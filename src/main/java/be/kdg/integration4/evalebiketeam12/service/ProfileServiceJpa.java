@@ -33,22 +33,16 @@ public class ProfileServiceJpa implements ProfileService {
         if (bikeShop.isEmpty()) {
             return Optional.empty();
         }
-        switch (role.toUpperCase()) {
-            case "ADMIN":
-                profile = new Admin();
-                ((Admin) profile).setBikeShop(bikeShop.get());
-                break;
-            case "TECHNICIAN":
-                profile = new Technician();
-                ((Technician) profile).setBikeShop(bikeShop.get());
-                break;
-                default:
-                    throw new IllegalArgumentException("Invalid role: " + role);
-        }
+        profile = switch (role.toUpperCase()) {
+            case "ADMIN" -> new Admin();
+            case "TECHNICIAN" -> new Technician();
+            default -> throw new IllegalArgumentException("Invalid role: " + role);
+        };
         profile.setEmail(email);
         profile.setFirstName(firstName);
         profile.setLastName(lastName);
         profile.setPassword(passwordEncoder.encode(password));
+        profile.addBikeShop(bikeShop.get());
         ProfileRequest profileRequest = new ProfileRequest();
         profileRequest.setProfile(profile);
         profileRequest.setRequestDate(LocalDateTime.now());

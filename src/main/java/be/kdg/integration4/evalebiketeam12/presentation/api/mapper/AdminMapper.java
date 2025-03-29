@@ -10,7 +10,7 @@ import java.util.List;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface AdminMapper {
-    @Mapping(source="bikeShop.name", target="bikeShopName")
+    @Mapping(source="bikeShops.first.name", target="bikeShopName")
     AdminDto toAdminDto(Admin admin);
     List<AdminDto> toAdminDtoList(List<Admin> admins);
 }

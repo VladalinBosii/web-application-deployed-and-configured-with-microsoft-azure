@@ -45,32 +45,15 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
     @Query("SELECT b FROM Bike b " +
             "JOIN fetch b.owner bo " +
             "JOIN fetch b.bikeModel bm " +
-            "JOIN Test t ON b.id = t.bike.id " +
-            "JOIN t.testBench tb " +
-            "JOIN tb.bikeShop bs " +
-            "JOIN Admin a ON bs.id = a.bikeShop.id " +
-            "WHERE a.email = :email")
-    List<Bike> findBikesByAdminEmailWithBikeModelAndOwner(String email);
-
-    @Query("SELECT b FROM Bike b " +
-            "JOIN fetch b.owner bo " +
-            "JOIN fetch b.bikeModel bm " +
-            "JOIN Test t ON b.id = t.bike.id " +
-            "JOIN Technician tech ON t.technician.id = tech.id " +
-            "WHERE tech.email = :email")
-    List<Bike> findBikesByTechnicianEmailWithBikeModelAndOwner(@Param("email") String email);
+            "JOIN bo.bikeShops bs " +
+            "JOIN bs.profiles e ON TYPE(e) = Admin or TYPE(e) = Technician "+
+            "WHERE e.email = :email ")
+    List<Bike> findBikesByEmployeeEmailWithBikeModelAndOwner(String email);
 
     @Query("SELECT COUNT(b) > 0 FROM Bike b " +
-            "JOIN b.tests t " +
-            "JOIN t.testBench tb " +
-            "JOIN tb.bikeShop bs " +
-            "JOIN bs.admins a " +
-            "WHERE b.id = :bikeId AND a.email = :adminEmail")
-    boolean existsByIdAndAdminEmail(@Param("bikeId") long bikeId, @Param("adminEmail") String adminEmail);
-
-    @Query("SELECT COUNT(b) > 0 FROM Bike b " +
-            "JOIN b.tests t " +
-            "JOIN t.technician tech " +
-            "WHERE b.id = :bikeId AND tech.email = :technicianEmail")
-    boolean existsByIdAndTechnicianEmail(@Param("bikeId") long bikeId, @Param("technicianEmail") String technicianEmail);
+            "JOIN b.owner bo " +
+            "JOIN bo.bikeShops bs " +
+            "JOIN bs.profiles e ON TYPE(e) = Admin or TYPE(e) = Technician " +
+            "WHERE b.id = :bikeId AND e.email = :email")
+    boolean existsByIdAndEmployeeEmail(@Param("bikeId") long bikeId, String email);
 }

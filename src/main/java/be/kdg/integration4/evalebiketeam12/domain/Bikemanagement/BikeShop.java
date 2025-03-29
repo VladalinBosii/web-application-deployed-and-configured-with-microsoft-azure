@@ -1,6 +1,7 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Admin;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.Profile;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -29,19 +30,13 @@ public class BikeShop {
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
         private final List<TestBench> testBenches= new ArrayList<>();
 
-        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-        private final List<Technician> technicians= new ArrayList<>();
-
-        @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-        private final List<Admin> admins= new ArrayList<>();
-
         @ManyToMany(fetch = FetchType.LAZY)
         @JoinTable(
-                name = "bike_shop_bikes",
+                name = "profile_bike_shop",
                 joinColumns = @JoinColumn(name = "bike_shop_id"),
-                inverseJoinColumns = @JoinColumn(name = "bike_id")
+                inverseJoinColumns = @JoinColumn(name = "profile_id")
         )
-        private final List<Bike> bikes= new ArrayList<>();
+        private final List<Profile> profiles = new ArrayList<>();
 
     @Override
     public String toString() {
@@ -50,10 +45,7 @@ public class BikeShop {
                 ", name='" + name + '\'' +
                 ", city='" + city + '\'' +
                 ", country='" + country + '\'' +
-                ", testBenches=" + testBenches +
-                ", technicians=" + technicians +
-                ", admins=" + admins +
-                '}';
+                ", testBenches=" + testBenches;
     }
 
 }

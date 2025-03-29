@@ -33,7 +33,6 @@ public class BikeOwnersController {
         }
     }
 
-    //Spring security note here, not secure for other technicians/admins
     @PatchMapping("{id}")
     @PreAuthorize("hasAnyRole('ROLE_TECHNICIAN','ROLE_ADMIN','ROLE_SUPERADMIN')")
     public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateBikeOwnerDto updateBikeOwnerDto){

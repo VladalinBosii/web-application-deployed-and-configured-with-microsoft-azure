@@ -14,13 +14,13 @@ public interface TestBenchRepository extends JpaRepository<TestBench, Long> {
 
     @Query("SELECT tb from TestBench tb "+
             "JOIN fetch tb.bikeShop bs " +
-            "JOIN Admin a ON bs.id = a.bikeShop.id " +
+            "JOIN bs.profiles a ON TYPE(a) = Admin " +
             "WHERE a.email = :adminEmail")
     List<TestBench> findAllByAdminEmailWithBikeShop(String adminEmail);
 
     @Query("SELECT tb from TestBench tb "+
             "JOIN fetch tb.bikeShop bs " +
-            "JOIN Technician t ON bs.id = t.bikeShop.id " +
+            "JOIN bs.profiles t ON TYPE(t) = Technician " +
             "WHERE t.email = :technicianEmail")
     List<TestBench> findAllByTechnicianEmailWithBikeShop(String technicianEmail);
 }

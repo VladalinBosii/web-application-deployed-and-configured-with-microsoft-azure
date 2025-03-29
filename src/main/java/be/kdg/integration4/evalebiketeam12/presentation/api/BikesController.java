@@ -41,6 +41,7 @@ public class BikesController {
         }
     }
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(authentication, #id))")
     public ResponseEntity<BikeDto> getBikeById(@PathVariable long id) {
         return bikeService.getBikeWithBikeModelAndOwner(id)
                 .map(bikeMapper::toBikeDto)

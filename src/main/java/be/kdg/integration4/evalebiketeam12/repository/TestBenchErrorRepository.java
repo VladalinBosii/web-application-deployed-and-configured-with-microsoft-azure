@@ -17,7 +17,7 @@ public interface TestBenchErrorRepository extends JpaRepository<TestBenchError, 
         JOIN tbe.test test
         JOIN test.testBench tb
         JOIN tb.bikeShop bs
-        JOIN bs.admins a
+        JOIN bs.profiles a ON TYPE(a) = Admin
         WHERE a.email = :adminEmail
     """)
     List<TestBenchError> findByAdminEmail(String adminEmail);

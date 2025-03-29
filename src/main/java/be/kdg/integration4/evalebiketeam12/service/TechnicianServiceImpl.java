@@ -53,7 +53,7 @@ public class TechnicianServiceImpl implements TechnicianService {
         technician.setEmail(email);
         technician.setFirstName(firstName);
         technician.setLastName(lastName);
-        technician.setBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
+        technician.addBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
         technicianRepository.save(technician);
 
         return true;

@@ -12,8 +12,22 @@ Content-Type: application/json
   "ownerId": 1
 }
 
+
 ###
 GET http://localhost:8080/api/bikeOwners
 
 ###
 GET http://localhost:8080/api/bikeModel
+
+###
+POST http://localhost:8080/api/
+
+###
+PATCH http://localhost:8080/api/bikeOwners/1
+Content-Type: application/json
+
+{
+    "firstName": "r",
+    "lastName": "r",
+    "email": "r"
+}

@@ -53,8 +53,7 @@ public class BikeServiceJpa implements BikeService {
             case "ROLE_BIKEOWNER" -> authentication.getName()
                     .equals(String.valueOf(bikeRepository.findByIdWithBikeModelAndOwner(id).orElseThrow(() -> new RuntimeException("Bike with id " + id + " not found"))
                     .getOwner().getEmail()));
-            case "ROLE_ADMIN" -> bikeRepository.existsByIdAndAdminEmail(id, authentication.getName());
-            case "ROLE_TECHNICIAN" -> bikeRepository.existsByIdAndTechnicianEmail(id, authentication.getName());
+            case "ROLE_ADMIN", "ROLE_TECHNICIAN" -> bikeRepository.existsByIdAndEmployeeEmail(id, authentication.getName());
             default -> throw new IllegalStateException("Unexpected role: " + role);
         };
     }
@@ -64,8 +63,7 @@ public class BikeServiceJpa implements BikeService {
         return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
             case "ROLE_SUPERADMIN" -> bikeRepository.findAllWithBikeModelAndOwner();
             case "ROLE_BIKEOWNER" -> bikeRepository.findBikesByOwnerEmailWithBikeModelAndOwner(SecurityContextHolder.getContext().getAuthentication().getName());
-            case "ROLE_ADMIN" -> bikeRepository.findBikesByAdminEmailWithBikeModelAndOwner(SecurityContextHolder.getContext().getAuthentication().getName());
-            case "ROLE_TECHNICIAN" -> bikeRepository.findBikesByTechnicianEmailWithBikeModelAndOwner(SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_ADMIN", "ROLE_TECHNICIAN" -> bikeRepository.findBikesByEmployeeEmailWithBikeModelAndOwner(SecurityContextHolder.getContext().getAuthentication().getName());
             default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
         };
     }

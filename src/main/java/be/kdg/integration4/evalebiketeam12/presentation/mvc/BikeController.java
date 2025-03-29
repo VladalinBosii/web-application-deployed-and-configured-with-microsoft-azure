@@ -58,6 +58,7 @@ public class BikeController {
                 map(this::mapToBikeViewModel).orElseThrow());
         return mav;
     }
+
     @GetMapping("/bike-choice")
     public String TestBikes() {
         return "choose-bike-to-test";
