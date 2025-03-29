@@ -12,7 +12,7 @@ import java.util.List;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface TechnicianMapper {
-    @Mapping(source="bikeShops.first.name", target="bikeShopName")
+    @Mapping(source="bikeShops.last.name", target="bikeShopName")
     TechnicianDTO toTechnicianDTO(Technician technician);
     List<TechnicianDTO> toTechnicianDTOList(List<Technician> technicianList);
 }

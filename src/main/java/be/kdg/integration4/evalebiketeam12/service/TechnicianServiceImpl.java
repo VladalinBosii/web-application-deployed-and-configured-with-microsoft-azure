@@ -58,4 +58,9 @@ public class TechnicianServiceImpl implements TechnicianService {
 
         return true;
     }
+
+    @Override
+    public boolean isAuthorized(long id) {
+        return technicianRepository.existsByIdAndEmployeeEmail(id, SecurityContextHolder.getContext().getAuthentication().getName());
+    }
 }

@@ -6,12 +6,14 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnician
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.TechnicianMapper;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/technicians")
+@PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN') ")
 public class TechniciansController {
 
     private final TechnicianService technicianService;
@@ -32,18 +34,8 @@ public class TechniciansController {
         }
     }
 
-    @DeleteMapping("{technicianId}")
-    public ResponseEntity<Void> deleteTechnician (@PathVariable long technicianId) {
-        var technician=technicianService.getTechnicianById(technicianId);
-        if (technician.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }else{
-            technicianService.deleteTechnician(technicianId);
-            return ResponseEntity.noContent().build();
-        }
-    }
-
     @PatchMapping("{technicianId}")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<Void> updateTechnician(@PathVariable long technicianId,
                                                           @RequestBody UpdateTechnicianDto updatedTechnician) {
         if(technicianService.changeTechnician(technicianId, updatedTechnician.email(), updatedTechnician.firstName(), updatedTechnician.lastName(), updatedTechnician.bikeShopId())){
@@ -53,5 +45,4 @@ public class TechniciansController {
         }
 
     }
-
 }

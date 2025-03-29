@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.repository;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 
@@ -11,4 +12,9 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
     List<Technician> findAllWithBikeShop();
     @Query("select t from Technician t left join fetch t.bikeShops bs join bs.profiles a ON TYPE(a) = Admin WHERE a.email = :email")
     List<Technician> findAllByAdminEmailWithBikeShop(String email);
+    @Query("SELECT COUNT(t) > 0 FROM Technician t " +
+            "JOIN t.bikeShops bs " +
+            "JOIN bs.profiles a ON TYPE(a) = Admin " +
+            "WHERE t.id = :technicianId AND a.email = :email")
+    boolean existsByIdAndEmployeeEmail(long technicianId, String email);
 }
