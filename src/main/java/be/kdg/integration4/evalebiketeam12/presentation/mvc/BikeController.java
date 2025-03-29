@@ -50,7 +50,7 @@ public class BikeController {
     }
 
     @GetMapping("/bike")
-    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(authentication, #id))")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(#id))")
     public ModelAndView oneBike(@RequestParam("id") long id) {
         var mav = new ModelAndView();
         mav.setViewName("bike");

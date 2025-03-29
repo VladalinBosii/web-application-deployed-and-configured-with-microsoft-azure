@@ -5,7 +5,6 @@ import be.kdg.integration4.evalebiketeam12.repository.BikeModelRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeOwnerRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -47,14 +46,13 @@ public class BikeServiceJpa implements BikeService {
     }
 
     @Override
-    public boolean isAuthorized(Authentication authentication, long id) {
-        String role = authentication.getAuthorities().iterator().next().getAuthority();
-        return switch (role) {
-            case "ROLE_BIKEOWNER" -> authentication.getName()
+    public boolean isAuthorized(long id) {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()) {
+            case "ROLE_BIKEOWNER" -> SecurityContextHolder.getContext().getAuthentication().getName()
                     .equals(String.valueOf(bikeRepository.findByIdWithBikeModelAndOwner(id).orElseThrow(() -> new RuntimeException("Bike with id " + id + " not found"))
                     .getOwner().getEmail()));
-            case "ROLE_ADMIN", "ROLE_TECHNICIAN" -> bikeRepository.existsByIdAndEmployeeEmail(id, authentication.getName());
-            default -> throw new IllegalStateException("Unexpected role: " + role);
+            case "ROLE_ADMIN", "ROLE_TECHNICIAN" -> bikeRepository.existsByIdAndEmployeeEmail(id, SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority());
         };
     }
 

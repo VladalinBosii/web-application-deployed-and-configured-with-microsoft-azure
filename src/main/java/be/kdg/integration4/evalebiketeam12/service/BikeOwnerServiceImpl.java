@@ -59,4 +59,9 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
         bikeOwnerRepository.save(bikeOwner);
         return true;
     }
+
+    @Override
+    public boolean isAuthorized(long id) {
+        return bikeOwnerRepository.existsByIdAndEmployeeEmail(id, SecurityContextHolder.getContext().getAuthentication().getName());
+    }
 }
