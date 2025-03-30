@@ -17,10 +17,12 @@ public class TechnicianServiceImpl implements TechnicianService {
 
     private final TechnicianRepository technicianRepository;
     private final BikeShopRepository bikeShopRepository;
+    private final ProfileRepository profileRepository;
 
-    public TechnicianServiceImpl(TechnicianRepository technicianRepository, BikeShopRepository bikeShopRepository) {
+    public TechnicianServiceImpl(TechnicianRepository technicianRepository, BikeShopRepository bikeShopRepository, ProfileRepository profileRepository) {
         this.technicianRepository = technicianRepository;
         this.bikeShopRepository = bikeShopRepository;
+        this.profileRepository = profileRepository;
     }
 
     @Override
@@ -62,5 +64,8 @@ public class TechnicianServiceImpl implements TechnicianService {
     @Override
     public boolean isAuthorized(long id) {
         return technicianRepository.existsByIdAndEmployeeEmail(id, SecurityContextHolder.getContext().getAuthentication().getName());
+    }
+    public Long getIdByEmail(String email) {
+        return profileRepository.findIdByEmail(email);
     }
 }

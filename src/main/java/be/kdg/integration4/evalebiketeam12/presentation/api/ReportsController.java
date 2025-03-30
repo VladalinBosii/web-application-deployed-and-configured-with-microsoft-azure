@@ -1,28 +1,29 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
-
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportDto;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportSummaryDto;
 import be.kdg.integration4.evalebiketeam12.service.ReportService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportSummaryDto;
+
+
 
 @RestController
 @RequestMapping("/api/reports")
 public class ReportsController {
+
     private static final Logger logger = LoggerFactory.getLogger(ReportsController.class);
     private final ReportService reportService;
+
 
     public ReportsController(ReportService reportService) {
         this.reportService = reportService;
     }
 
-    // Handle CSV upload and return the parsed report as JSON.
+    // Upload CSV => parse => cache
     @PostMapping(value = "/visualize", consumes = "multipart/form-data", produces = "application/json")
     public ResponseEntity<ReportDto> visualizeReport(@RequestParam("file") MultipartFile file) {
         try {
@@ -39,7 +40,7 @@ public class ReportsController {
         }
     }
 
-    // Endpoint for getting the summary report.
+    // Summaries for the manual CSV path
     @GetMapping("/current")
     public ResponseEntity<ReportSummaryDto> getCurrentReportSummary() {
         try {
@@ -53,10 +54,11 @@ public class ReportsController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    //  DB-based path => return complete ReportDto
+    @GetMapping("/db")
+    public ReportDto getDbReport(@RequestParam String testId) {
+        return reportService.loadReportFromDatabase(testId);
+    }
+
 }
-
-
-
-
-
-

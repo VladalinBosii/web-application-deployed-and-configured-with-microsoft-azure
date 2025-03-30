@@ -1,0 +1,29 @@
+package be.kdg.integration4.evalebiketeam12.repository;
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import java.util.List;
+
+
+public interface TestRepository extends JpaRepository<Test, String> {
+    @Query("""
+            SELECT new be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto(
+           t.testId,
+           CONCAT(tech.firstName, ' ', tech.lastName),
+           CONCAT(owner.firstName, ' ', owner.lastName),
+           CONCAT(model.brand, ' ', model.type),
+           shop.name,
+           t.savedAt
+       )
+       FROM Test t
+       JOIN t.technician tech
+       JOIN t.bike b
+       JOIN b.owner owner
+       JOIN b.bikeModel model
+       JOIN t.testBench bench
+       JOIN bench.bikeShop shop
+       ORDER BY t.savedAt DESC
+    """)
+    List<TestOverviewDto> findAllTestOverviews();
+}

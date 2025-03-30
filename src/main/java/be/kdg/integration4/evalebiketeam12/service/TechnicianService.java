@@ -11,4 +11,5 @@ public interface TechnicianService {
     void deleteTechnician(long id);
     boolean changeTechnician(long id, String email, String firstName, String lastName, long bikeShopId);
     public boolean isAuthorized(long id);
+    Long getIdByEmail(String email);
 }

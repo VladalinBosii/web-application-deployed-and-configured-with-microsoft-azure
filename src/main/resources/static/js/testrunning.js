@@ -24,7 +24,64 @@ async function loadBikeInfo() {
     }
 }
 
-loadBikeInfo();
+// Load available test benches
+async function loadTestBenches() {
+    try {
+        const response = await fetch("/api/test-benches", {
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+            const testBenches = await response.json();
+            const testBenchSelect = document.getElementById("testBench");
+
+            // Clear existing options
+            testBenchSelect.innerHTML = '';
+
+            // Add default option
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = 'Select a test bench';
+            defaultOption.disabled = true;
+            defaultOption.selected = true;
+            testBenchSelect.appendChild(defaultOption);
+
+            // Add fetched test benches
+            testBenches.forEach(testBench => {
+                const option = document.createElement('option');
+                option.value = testBench.id;
+                option.textContent = `Bench ${testBench.id}`;
+                testBenchSelect.appendChild(option);
+            });
+        } else {
+            console.error("Failed to fetch test benches", response.statusText);
+            // Fallback to default options if fetch fails
+            const testBenchSelect = document.getElementById("testBench");
+            testBenchSelect.innerHTML = `
+                <option value="1">Default bench 1</option>
+                <option value="2">Default bench 2</option>
+            `;
+        }
+    } catch (error) {
+        console.error("Error fetching test benches:", error);
+        // Fallback to default options if error occurs
+        const testBenchSelect = document.getElementById("testBench");
+        testBenchSelect.innerHTML = `
+            <option value="1">Bench 1</option>
+            <option value="2">Bench 2</option>
+        `;
+    }
+}
+
+// Initialize the page
+async function initPage() {
+    await loadBikeInfo();
+    await loadTestBenches();
+}
+
+initPage();
 
 document.getElementById('testForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -93,8 +150,7 @@ async function startPolling(testId) {
                 clearInterval(timerInterval);
                 console.log("Test completed! Downloading report...");
                 downloadReport(testId);
-                // Show the "Visualize Test Report" button
-                showVisualizeButton();
+                showVisualizeButton(testId);
             }
         } catch (error) {
             clearInterval(timerInterval);
@@ -132,7 +188,7 @@ function showError(error) {
 }
 
 
-function showVisualizeButton() {
+function showVisualizeButton(testId) {
     let container = document.getElementById('visualizeReportContainer');
     if (!container) {
         container = document.createElement('div');
@@ -140,10 +196,17 @@ function showVisualizeButton() {
         container.classList.add('text-center', 'mt-3');
         document.body.appendChild(container);
     }
+
     container.innerHTML = `
-        <button class="btn btn-secondary" onclick="window.location.href='/report'">
-            Visualize Test Report
+        <!-- Manual CSV approach -->
+        <button class="btn btn-secondary me-2" onclick="window.location.href='/report'">
+            Visualize Test Report (Manual CSV Upload)
+        </button>
+        <!--  auto approach -->
+        <button class="btn btn-primary" onclick="window.location.href='/auto-report?testId=${testId}'">
+            Automatically Generate Report
         </button>
     `;
 }
+
 
