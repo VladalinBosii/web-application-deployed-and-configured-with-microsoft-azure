@@ -14,6 +14,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportSummaryDto
 
 @RestController
 @RequestMapping("/api/reports")
+@PreAuthorize("hasRole('ROLE_TECHNICIAN')")
 public class ReportsController {
 
     private static final Logger logger = LoggerFactory.getLogger(ReportsController.class);
