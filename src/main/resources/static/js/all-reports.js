@@ -20,20 +20,27 @@ window.onload = async function() {
                     <th>Bike Model</th>
                     <th>Workshop</th>
                     <th>Date</th>
+                    <th>See Report Details</th>
                 </tr>
             </thead>
             <tbody>`;
 
         for (const test of tests) {
             html += `<tr>
-                <td>${test.testId}</td>
-                <td>${test.technicianName}</td>
-                <td>${test.customerName}</td>
-                <td>${test.bikeModel}</td>
-                <td>${test.workshop}</td>
-                <td>${test.savedAt.replace('T', ' ').substring(0, 19)}</td>
-            </tr>`;
+        <td>${test.testId}</td>
+        <td>${test.technicianName}</td>
+        <td>${test.customerName}</td>
+        <td>${test.bikeModel}</td>
+        <td>${test.workshop}</td>
+        <td>${test.savedAt.replace('T', ' ').substring(0, 19)}</td>
+        <td>
+            <a class="btn btn-sm btn-primary" href="/auto-report?testId=${test.testId}">
+                See Report
+            </a>
+        </td>
+    </tr>`;
         }
+
 
         html += "</tbody></table>";
         container.innerHTML = html;
