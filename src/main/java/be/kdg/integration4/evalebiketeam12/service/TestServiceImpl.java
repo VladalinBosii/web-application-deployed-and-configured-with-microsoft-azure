@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
 import be.kdg.integration4.evalebiketeam12.repository.*;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
@@ -89,4 +90,10 @@ public class TestServiceImpl implements TestService {
         test.setTechnician(technicianRepository.findById(technicianId).orElseThrow(() -> new RuntimeException("Technician not found")));
         testRepository.save(test);
     }
+
+    @Override
+    public List<TestOverviewDto> getAllTests() {
+        return testRepository.findAllTestOverviews();
+    }
+
 }
