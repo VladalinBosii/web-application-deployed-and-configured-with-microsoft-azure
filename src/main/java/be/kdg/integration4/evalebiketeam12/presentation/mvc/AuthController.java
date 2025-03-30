@@ -48,8 +48,7 @@ public class AuthController {
                 bikeShopEmployeeViewModel.getFirstName(),
                 bikeShopEmployeeViewModel.getLastName(),
                 bikeShopEmployeeViewModel.getPassword(),
-                bikeShopEmployeeViewModel.getRole(),
-                bikeShopEmployeeViewModel.getBikeShopId()
+                bikeShopEmployeeViewModel.getRole()
         );
         return "redirect:/";
     }

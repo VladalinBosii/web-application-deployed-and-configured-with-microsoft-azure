@@ -27,12 +27,8 @@ public class ProfileServiceJpa implements ProfileService {
         this.passwordEncoder = passwordEncoder;
     }
     @Override
-    public Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role, long bikeShopId) {
+    public Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role) {
         Profile profile;
-        var bikeShop = bikeShopRepository.findById(bikeShopId);
-        if (bikeShop.isEmpty()) {
-            return Optional.empty();
-        }
         profile = switch (role.toUpperCase()) {
             case "ADMIN" -> new Admin();
             case "TECHNICIAN" -> new Technician();
@@ -42,7 +38,6 @@ public class ProfileServiceJpa implements ProfileService {
         profile.setFirstName(firstName);
         profile.setLastName(lastName);
         profile.setPassword(passwordEncoder.encode(password));
-        profile.addBikeShop(bikeShop.get());
         ProfileRequest profileRequest = new ProfileRequest();
         profileRequest.setProfile(profile);
         profileRequest.setRequestDate(LocalDateTime.now());

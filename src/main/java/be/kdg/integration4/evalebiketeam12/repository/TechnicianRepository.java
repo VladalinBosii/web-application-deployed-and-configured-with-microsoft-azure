@@ -8,9 +8,9 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface TechnicianRepository extends JpaRepository<Technician, Long> {
-    @Query("select t from Technician t left join fetch t.bikeShops")
+    @Query("select t from Technician t right join fetch t.bikeShops")
     List<Technician> findAllWithBikeShop();
-    @Query("select t from Technician t left join fetch t.bikeShops bs join bs.profiles a ON TYPE(a) = Admin WHERE a.email = :email")
+    @Query("select t from Technician t right join fetch t.bikeShops bs join bs.profiles a ON TYPE(a) = Admin WHERE a.email = :email")
     List<Technician> findAllByAdminEmailWithBikeShop(String email);
     @Query("SELECT COUNT(t) > 0 FROM Technician t " +
             "JOIN t.bikeShops bs " +

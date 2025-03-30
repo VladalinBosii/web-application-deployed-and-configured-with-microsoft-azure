@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 
 public interface AdminRepository extends JpaRepository<Admin, Long> {
-    @Query("select a from Admin a left join fetch a.bikeShops")
+    @Query("select a from Admin a right join fetch a.bikeShops")
     List<Admin> findAllWithBikeShop();
 }
