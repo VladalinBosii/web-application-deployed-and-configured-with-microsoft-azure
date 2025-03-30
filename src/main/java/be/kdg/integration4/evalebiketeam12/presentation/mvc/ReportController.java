@@ -11,5 +11,15 @@ public class ReportController {
     public String report() {
         return "report";
     }
-}
 
+    @GetMapping("/auto-report")
+    public String showAutoReportPage() {
+        return "auto-report";
+    }
+
+    @GetMapping("/reports-overview")
+    public String reportsOverviewPage() {
+        return "reports-overview";
+    }
+
+}
