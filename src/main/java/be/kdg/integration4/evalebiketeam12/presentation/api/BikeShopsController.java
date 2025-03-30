@@ -15,6 +15,7 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("/api/bike-shops")
+@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
 public class BikeShopsController {
     private final BikeShopService bikeShopService;
     private final BikeShopListMapper bikeShopListMapper;

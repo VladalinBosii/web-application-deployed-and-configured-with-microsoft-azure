@@ -26,22 +26,41 @@ VALUES
     ('Tokyo', 'Japan', 'Bike Shop 5');
 
 -- Insert into admin table
-INSERT INTO public.profile ( bike_shop_id, email, first_name, last_name, password,profile_type)
+INSERT INTO public.profile (email, first_name, last_name, password,profile_type)
 VALUES
-    ( 1, 'admin1@example.com', 'Admin', 'One', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW','ADMIN'), --pass11
-    ( 2, 'admin2@example.com', 'Admin', 'Two', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da','ADMIN'), --pass12
-    (3, 'admin3@example.com', 'Admin', 'Three', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK','ADMIN'), --pass13
-    ( 4, 'admin4@example.com', 'Admin', 'Four', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a','ADMIN'), --pass14
-    ( 5, 'admin5@example.com', 'Admin', 'Five', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG','ADMIN'); --pass15
+    (  'admin1@example.com', 'Admin', 'One', '$2a$10$Bk7Z0gErXBwKX.qlZpVCfeg62NImRn9H807zs7M3U2imV9Y61SwVW','ADMIN'), --pass11
+    (  'admin2@example.com', 'Admin', 'Two', '$2a$10$blDWPVe3vENl50OQ2GTcBuwDOMiS2ToMdcVXOY7dL2KF4VtecE9da','ADMIN'), --pass12
+    ( 'admin3@example.com', 'Admin', 'Three', '$2a$10$XwhEWz7/bTR1o.q6Fwi3ROlyLyAoUrLWP43rkyjWVRWrjWXsr3XFK','ADMIN'), --pass13
+    ( 'admin4@example.com', 'Admin', 'Four', '$2a$10$VRT2tzoH.h6Za4QZyM7wSelChgZRxN4svyXQPw5IDrhY0YbQSm80a','ADMIN'), --pass14
+    (  'admin5@example.com', 'Admin', 'Five', '$2a$10$eV2TAsZpgOKF.JgZ1gypdeq.rpi651IMpIXXaW2nkhBInXG87wAbG','ADMIN'); --pass15
 
 -- Insert into technician table
-INSERT INTO public.profile ( bike_shop_id, email, first_name, last_name, password,profile_type)
+INSERT INTO public.profile (email, first_name, last_name, password,profile_type)
 VALUES
-    ( 1, 'tech1@example.com', 'Tech', 'One', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO','TECHNICIAN'), --pass16
-    ( 2, 'tech2@example.com', 'Tech', 'Two', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS','TECHNICIAN'), --pass17
-    ( 3, 'tech3@example.com', 'Tech', 'Three', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92','TECHNICIAN'), --pass18
-    (4, 'tech4@example.com', 'Tech', 'Four', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa','TECHNICIAN'), --pass19
-    (5, 'tech5@example.com', 'Tech', 'Five', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq','TECHNICIAN'); --pass20
+    (  'tech1@example.com', 'Tech', 'One', '$2a$10$4sZ3W6sszTuT5mAfIyHHmuK9J.XUTj0QGwGL0ZS4skfuQ6.3OogjO','TECHNICIAN'), --pass16
+    (  'tech2@example.com', 'Tech', 'Two', '$2a$10$jf8zZASj7OleGZwguvvq6ucDLIy7iFDKa3Aak7M/GLAc.V2tDeGsS','TECHNICIAN'), --pass17
+    (  'tech3@example.com', 'Tech', 'Three', '$2a$10$SzljteqrizxPPJemt9HV/uU1AqsAsnpFoK9ZkGDc5Gs0QgLLeHL92','TECHNICIAN'), --pass18
+    ('tech4@example.com', 'Tech', 'Four', '$2a$10$XeKpFBHCl247mIfnbrKct.39Z1xm8BhEhrfxJkzsmPOx1XdN8RYKa','TECHNICIAN'), --pass19
+    ( 'tech5@example.com', 'Tech', 'Five', '$2a$10$OCSaCWwFRDctC82Bpc0b1OIQahRldlq2IAxePQUXW7FaRixj13aYq','TECHNICIAN'); --pass20
+
+--Insert into profile_bike_shop
+INSERT INTO public.profile_bike_shop (bike_shop_id,profile_id)
+VALUES
+(1,1),
+(2,2),
+(3,3),
+(4,4),
+(5,5),
+(1,11),
+(2,12),
+(3,13),
+(4,14),
+(5,15),
+(1,16),
+(2,17),
+(3,18),
+(4,19),
+(5,20);
 
 -- Insert into bike_model (add more models)
 INSERT INTO public.bike_model (engine_power_max, engine_power_nominal, engine_torque, max_support, bike_size, brand, engine_type, gear_type, powertrain, type)
@@ -55,22 +74,22 @@ INSERT INTO public.bike (accu_capacity, mileage, production_date, bike_model_id,
 VALUES
     -- Shop 1 bikes (admin1, tech1)
     (500.0, 1000.0, '2022-01-01', 1, 'CH1000001', 1),  -- Bike 1
-    (550.0, 1200.0, '2022-02-01', 2, 'CH1000002', 2),  -- Bike 2
+    (550.0, 1200.0, '2022-02-01', 2, 'CH1000002', 1),  -- Bike 2
 
     -- Shop 2 bikes (admin2, tech2)
-    (600.0, 1500.0, '2021-03-01', 1, 'CH2000001', 3),  -- Bike 3
-    (480.0, 1800.0, '2021-04-01', 2, 'CH2000002', 4),  -- Bike 4
+    (600.0, 1500.0, '2021-03-01', 1, 'CH2000001', 2),  -- Bike 3
+    (480.0, 1800.0, '2021-04-01', 2, 'CH2000002', 2),  -- Bike 4
 
     -- Shop 3 bikes (admin3, tech3)
-    (520.0, 2000.0, '2020-05-01', 1, 'CH3000001', 5),  -- Bike 5
-    (530.0, 2100.0, '2020-06-01', 2, 'CH3000002', 1),  -- Bike 6
+    (520.0, 2000.0, '2020-05-01', 1, 'CH3000001', 3),  -- Bike 5
+    (530.0, 2100.0, '2020-06-01', 2, 'CH3000002', 3),  -- Bike 6
 
     -- Shop 4 bikes (admin4, tech4)
-    (540.0, 2200.0, '2019-07-01', 1, 'CH4000001', 2),  -- Bike 7
-    (560.0, 2300.0, '2019-08-01', 2, 'CH4000002', 3),  -- Bike 8
+    (540.0, 2200.0, '2019-07-01', 1, 'CH4000001', 4),  -- Bike 7
+    (560.0, 2300.0, '2019-08-01', 2, 'CH4000002', 4),  -- Bike 8
 
     -- Shop 5 bikes (admin5, tech5)
-    (580.0, 2400.0, '2018-09-01', 1, 'CH5000001', 4),  -- Bike 9
+    (580.0, 2400.0, '2018-09-01', 1, 'CH5000001', 5),  -- Bike 9
     (590.0, 2500.0, '2018-10-01', 2, 'CH5000002', 5);  -- Bike 10
 
 -- Insert into test_bench (one per shop)

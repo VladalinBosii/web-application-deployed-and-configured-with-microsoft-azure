@@ -6,12 +6,14 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.AdminMapper;
 import be.kdg.integration4.evalebiketeam12.service.AdminService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/admins")
+@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
 public class AdminsController {
     private final AdminService adminService;
     private final AdminMapper adminMapper;

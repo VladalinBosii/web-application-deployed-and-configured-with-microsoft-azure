@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
-import be.kdg.integration4.evalebiketeam12.domain.Profiles.Profile;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
@@ -56,10 +55,15 @@ public class TechnicianServiceImpl implements TechnicianService {
         technician.setEmail(email);
         technician.setFirstName(firstName);
         technician.setLastName(lastName);
-        technician.setBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
+        technician.addBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
         technicianRepository.save(technician);
 
         return true;
+    }
+
+    @Override
+    public boolean isAuthorized(long id) {
+        return technicianRepository.existsByIdAndEmployeeEmail(id, SecurityContextHolder.getContext().getAuthentication().getName());
     }
     public Long getIdByEmail(String email) {
         return profileRepository.findIdByEmail(email);

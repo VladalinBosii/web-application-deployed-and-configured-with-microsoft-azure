@@ -24,6 +24,7 @@ public class BikeOwnersController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_TECHNICIAN','ROLE_ADMIN','ROLE_SUPERADMIN')")
     public ResponseEntity<List<BikeOwnerDto>> getBikeOwners() {
         var bikeOwners = bikeOwnerService.getAllBikeOwnersByAuthenthication();
         if (bikeOwners.isEmpty()) {
@@ -33,9 +34,8 @@ public class BikeOwnersController {
         }
     }
 
-    //Spring security note here, not secure for other technicians/admins
     @PatchMapping("{id}")
-    @PreAuthorize("hasAnyRole('ROLE_TECHNICIAN','ROLE_ADMIN','ROLE_SUPERADMIN')")
+    @PreAuthorize("(@bikeOwnerServiceImpl.isAuthorized(#id))")
     public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateBikeOwnerDto updateBikeOwnerDto){
         if(bikeOwnerService.changeBikeOwner(id,updateBikeOwnerDto.email(),updateBikeOwnerDto.firstName(),updateBikeOwnerDto.lastName())){
             return ResponseEntity.noContent().build();
@@ -45,6 +45,7 @@ public class BikeOwnersController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN','ROLE_TECHNICIAN')")
     public ResponseEntity<BikeOwnerDto> createBikeOwner(@RequestBody @Valid NewBikeOwnerDto newBikeOwnerDto) {
         var bikeOwnerOptional = bikeOwnerService.createBikeOwner(
                 newBikeOwnerDto.firstName(),newBikeOwnerDto.lastName(),newBikeOwnerDto.email()

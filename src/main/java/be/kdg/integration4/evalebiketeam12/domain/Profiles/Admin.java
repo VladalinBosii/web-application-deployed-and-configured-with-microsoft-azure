@@ -16,6 +16,5 @@ import lombok.Setter;
 @NoArgsConstructor
 @Requestable
 public class Admin extends Profile{
-    @ManyToOne(fetch= FetchType.LAZY)
-    private BikeShop bikeShop;
+
 }

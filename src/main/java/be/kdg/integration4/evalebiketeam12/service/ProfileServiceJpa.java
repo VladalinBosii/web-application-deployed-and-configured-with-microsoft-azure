@@ -27,24 +27,13 @@ public class ProfileServiceJpa implements ProfileService {
         this.passwordEncoder = passwordEncoder;
     }
     @Override
-    public Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role, long bikeShopId) {
+    public Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role) {
         Profile profile;
-        var bikeShop = bikeShopRepository.findById(bikeShopId);
-        if (bikeShop.isEmpty()) {
-            return Optional.empty();
-        }
-        switch (role.toUpperCase()) {
-            case "ADMIN":
-                profile = new Admin();
-                ((Admin) profile).setBikeShop(bikeShop.get());
-                break;
-            case "TECHNICIAN":
-                profile = new Technician();
-                ((Technician) profile).setBikeShop(bikeShop.get());
-                break;
-                default:
-                    throw new IllegalArgumentException("Invalid role: " + role);
-        }
+        profile = switch (role.toUpperCase()) {
+            case "ADMIN" -> new Admin();
+            case "TECHNICIAN" -> new Technician();
+            default -> throw new IllegalArgumentException("Invalid role: " + role);
+        };
         profile.setEmail(email);
         profile.setFirstName(firstName);
         profile.setLastName(lastName);

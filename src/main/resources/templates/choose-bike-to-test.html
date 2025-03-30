@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>All Bikes</title>
@@ -15,7 +15,15 @@
 <div class="dashboard-hero">
     <h1 class="text-white display-4 gradient-text">Choose a Bike to Be Tested</h1>
 </div>
-
+<div class="container mt-3">
+    <div class="row">
+        <div class="col text-center">
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createBikeModal">
+                <i class="bi bi-plus-lg"></i> Add New Bike
+            </button>
+        </div>
+    </div>
+</div>
 <div class="container mt-5">
     <div id="bikes" class="row">
     </div>
@@ -24,6 +32,55 @@
 <footer class="mt-5 py-5 text-center">
     <p class="mb-0">© 2023 Bike Testing App. All rights reserved.</p>
 </footer>
+<!-- Create Bike Modal -->
+<div class="modal fade" id="createBikeModal" tabindex="-1" aria-labelledby="createBikeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createBikeModalLabel">Create New Bike</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createBikeForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="chassisNumber" class="form-label">Chassis Number</label>
+                                <input type="text" class="form-control" id="chassisNumber" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="productionDate" class="form-label">Production Date</label>
+                                <input type="date" class="form-control" id="productionDate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="mileage" class="form-label">Mileage</label>
+                                <input type="number" step="0.1" class="form-control" id="mileage" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="accuCapacity" class="form-label">Battery Capacity</label>
+                                <input type="number" step="0.1" class="form-control" id="accuCapacity" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bikeModel" class="form-label">Bike Model</label>
+                                <select class="form-control" id="bikeModel" required></select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bikeOwner" class="form-label">Bike Owner</label>
+                                <select class="form-control" id="bikeOwner" required></select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="createBikeBtn">Create</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

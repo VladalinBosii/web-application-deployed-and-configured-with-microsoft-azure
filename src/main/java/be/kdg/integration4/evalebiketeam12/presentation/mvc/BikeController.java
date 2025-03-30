@@ -50,7 +50,7 @@ public class BikeController {
     }
 
     @GetMapping("/bike")
-    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(authentication, #id))")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(#id))")
     public ModelAndView oneBike(@RequestParam("id") long id) {
         var mav = new ModelAndView();
         mav.setViewName("bike");
@@ -58,6 +58,7 @@ public class BikeController {
                 map(this::mapToBikeViewModel).orElseThrow());
         return mav;
     }
+
     @GetMapping("/bike-choice")
     public String TestBikes() {
         return "choose-bike-to-test";

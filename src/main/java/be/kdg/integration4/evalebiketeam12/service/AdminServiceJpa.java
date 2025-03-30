@@ -44,7 +44,7 @@ public class AdminServiceJpa implements AdminService {
         admin.setEmail(email);
         admin.setFirstName(firstName);
         admin.setLastName(lastName);
-        admin.setBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
+        admin.addBikeShop(bikeShopRepository.findById(bikeShopId).isEmpty() ? null : bikeShopRepository.findById(bikeShopId).get());
         adminRepository.save(admin);
         return true;
     }

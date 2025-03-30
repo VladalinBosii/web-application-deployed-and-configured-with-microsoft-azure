@@ -1,0 +1,11 @@
+package be.kdg.integration4.evalebiketeam12.presentation.api.dto;
+
+import java.time.LocalDateTime;
+
+public record ProfileRequestDto(
+        String firstName,
+        String lastName,
+        String email,
+        LocalDateTime date
+) {
+}

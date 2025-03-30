@@ -10,8 +10,13 @@ import java.util.List;
 import java.util.Optional;
 
 public interface TechnicianRepository extends JpaRepository<Technician, Long> {
-    @Query("select t from Technician t left join fetch t.bikeShop")
+    @Query("select t from Technician t right join fetch t.bikeShops")
     List<Technician> findAllWithBikeShop();
-    @Query("select t from Technician t left join fetch t.bikeShop bs join Admin a ON bs.id = a.bikeShop.id WHERE a.email = :email")
+    @Query("select t from Technician t right join fetch t.bikeShops bs join bs.profiles a ON TYPE(a) = Admin WHERE a.email = :email")
     List<Technician> findAllByAdminEmailWithBikeShop(String email);
+    @Query("SELECT COUNT(t) > 0 FROM Technician t " +
+            "JOIN t.bikeShops bs " +
+            "JOIN bs.profiles a ON TYPE(a) = Admin " +
+            "WHERE t.id = :technicianId AND a.email = :email")
+    boolean existsByIdAndEmployeeEmail(long technicianId, String email);
 }

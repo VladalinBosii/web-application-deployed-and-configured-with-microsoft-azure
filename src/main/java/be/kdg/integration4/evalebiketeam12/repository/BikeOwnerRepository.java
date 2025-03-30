@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.repository;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -10,18 +11,14 @@ import java.util.List;
 @Repository
 public interface BikeOwnerRepository extends JpaRepository<BikeOwner,Long> {
     @Query("SELECT bo from BikeOwner bo " +
-            "join Bike bi On bo.id=bi.owner.id " +
-            "join Test t on t.bike.id=bi.id " +
-            "join Technician te on te.id=t.technician.id " +
-            "where te.email = :email")
-    List<BikeOwner> findAllByTechnicianEmail(String email);
+            "JOIN bo.bikeShops bs " +
+            "join bs.profiles e ON TYPE(e) = Technician or TYPE(e) = Admin " +
+            "where e.email = :email")
+    List<BikeOwner> findAllByEmployeeEmail(String email);
 
-    @Query("Select bo from BikeOwner bo " +
-            "join Bike bi on bo.id=bi.owner.id " +
-            "join Test t on t.bike.id=bi.id " +
-            "join TestBench tb on tb.id=t.testBench.id " +
-            "join BikeShop bs on bs.id=tb.bikeShop.id " +
-            "join Admin a on a.bikeShop.id=bs.id " +
-            "where a.email = :email")
-    List<BikeOwner> findAllByAdminEmail(String email);
+    @Query("SELECT COUNT(bo) > 0 FROM BikeOwner bo " +
+            "JOIN bo.bikeShops bs " +
+            "JOIN bs.profiles e ON TYPE(e) = Admin or TYPE(e) = Technician " +
+            "WHERE bo.id = :bikeOwnerId AND e.email = :email")
+    boolean existsByIdAndEmployeeEmail(long bikeOwnerId, String email);
 }

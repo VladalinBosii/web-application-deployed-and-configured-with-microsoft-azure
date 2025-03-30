@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.LogDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.LogMapper;
 import be.kdg.integration4.evalebiketeam12.service.LogService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,6 +13,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/logs")
+@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
+
 public class LogsController {
 
     private final LogService logService;

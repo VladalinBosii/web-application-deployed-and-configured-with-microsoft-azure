@@ -16,12 +16,9 @@ public interface SoftwareErrorRepository extends JpaRepository<SoftwareError, Lo
     FROM SoftwareError se
     JOIN se.profile p
     JOIN Admin a ON a.id = p.id
-    JOIN a.bikeShop bs
+    JOIN a.bikeShops bs
     WHERE a.email = :adminEmail
 """)
     List<SoftwareError> findByAdminEmail(String adminEmail);
-
-
-
 }
 
