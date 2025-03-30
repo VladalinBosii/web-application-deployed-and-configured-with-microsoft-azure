@@ -8,6 +8,7 @@ import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
 import com.opencsv.exceptions.CsvException;
 import jakarta.transaction.Transactional;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayInputStream;
@@ -93,7 +94,11 @@ public class TestServiceImpl implements TestService {
 
     @Override
     public List<TestOverviewDto> getAllTests() {
-        return testRepository.findAllTestOverviews();
+        return switch(SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()){
+            case "ROLE_SUPERADMIN" -> testRepository.findAllTestOverviews();
+            case "ROLE_ADMIN","ROLE_TECHNICIAN" -> testRepository.findAllTestOverviewsByEmployeeEmail(SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_BIKEOWNER" -> testRepository.findAllTestOverviewsByOwnerEmail(SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next());
+        };
     }
-
 }
