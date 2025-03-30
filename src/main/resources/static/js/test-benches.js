@@ -15,19 +15,14 @@ async function fetchTestBenches() {
             testBenches.forEach((testBench, index) => {
                 const row = document.createElement('tr');
                 row.id = `test-bench-${testBench.id}`;
-
+                row.className = 'clickable-row';
                 row.innerHTML = `
                     <td>${index + 1}</td>
                     <td>${testBench.version}</td>
                     <td>${testBench.productionDate}</td>
                     <td>${testBench.bikeShopName}</td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm edit-test-bench-btn">
-                            <i class="bi bi-pencil-square"></i>
-                        </button>
-                    </td>
+                    <td></td> <!-- Empty cell for alignment -->
                 `;
-
                 testBenchBody.appendChild(row);
             });
 
@@ -41,12 +36,62 @@ async function fetchTestBenches() {
 }
 
 function attachEventListeners() {
-    const editButtons = document.querySelectorAll('.edit-test-bench-btn');
-    editButtons.forEach(editButton => {
-        editButton.addEventListener('click', updateTestBench);
+    // Handle row clicks for showing edit modal
+    testBenchBody.addEventListener('click', (event) => {
+        const row = event.target.closest('tr.clickable-row');
+        if (row) {
+            showEditModal(row);
+        }
     });
 
     document.getElementById('createTestBenchBtn').addEventListener('click', createTestBench);
+}
+
+function showEditModal(row) {
+    const testBenchId = parseInt(row.id.replace('test-bench-', ''));
+    const bikeShopName = row.querySelector('td:nth-child(4)').textContent;
+
+    const bikeShopSelect = document.getElementById('editBikeShop');
+    const options = Array.from(bikeShopSelect.options);
+    const selectedOption = options.find(opt => opt.text === bikeShopName);
+
+    if (selectedOption) {
+        bikeShopSelect.value = selectedOption.value;
+    } else {
+        console.error('Bike shop not found:', bikeShopName);
+        bikeShopSelect.value = '';
+    }
+
+    const editModal = new bootstrap.Modal(document.getElementById('editTestBenchModal'));
+    editModal.show();
+
+    // Update the event listener for the save button
+    document.getElementById('updateTestBenchBtn').onclick = async function() {
+        const updatedBikeShopId = document.getElementById('editBikeShop').value;
+
+        try {
+            const response = await fetch(`/api/test-benches/${testBenchId}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ bikeShopId: updatedBikeShopId })
+            });
+
+            if (response.ok) {
+                const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
+                row.querySelector('td:nth-child(4)').textContent = selectedBikeShop;
+                alert('Test bench updated successfully!');
+            } else {
+                const error = await response.json();
+                alert(`Error: ${error.message}`);
+            }
+        } catch (error) {
+            console.error('Error updating test bench:', error);
+            alert('An error occurred while updating the test bench');
+        }
+        editModal.hide();
+    };
 }
 
 async function createTestBench() {
@@ -75,21 +120,16 @@ async function createTestBench() {
 
             const newRow = document.createElement('tr');
             newRow.id = `test-bench-${createdTestBench.id}`;
-
+            newRow.className = 'clickable-row';
             newRow.innerHTML = `
                 <td>${testBenchBody.children.length + 1}</td>
                 <td>${createdTestBench.version}</td>
                 <td>${createdTestBench.productionDate}</td>
                 <td>${bikeShopName}</td>
-                <td>
-                    <button type="button" class="btn btn-primary btn-sm edit-test-bench-btn">
-                        <i class="bi bi-pencil-square"></i>
-                    </button>
-                </td>
+                <td></td>
             `;
 
             testBenchBody.appendChild(newRow);
-            newRow.querySelector('.edit-test-bench-btn').addEventListener('click', updateTestBench);
 
             const createModal = bootstrap.Modal.getInstance(document.getElementById('createTestBenchModal'));
             createModal.hide();
@@ -103,54 +143,6 @@ async function createTestBench() {
         console.error('Error creating test bench:', error);
         alert('An error occurred while creating the test bench');
     }
-}
-
-async function updateTestBench(event) {
-    const button = event.target.closest('button');
-    const row = button.closest('tr');
-    const testBenchId = parseInt(row.id.replace('test-bench-', ''));
-    const bikeShopName = row.querySelector('td:nth-child(4)').textContent;
-
-    const bikeShopSelect = document.getElementById('editBikeShop');
-    const options = Array.from(bikeShopSelect.options);
-    const selectedOption = options.find(opt => opt.text === bikeShopName);
-
-    if (selectedOption) {
-        bikeShopSelect.value = selectedOption.value;
-    } else {
-        console.error('Bike shop not found:', bikeShopName);
-        bikeShopSelect.value = '';
-    }
-
-    const editModal = new bootstrap.Modal(document.getElementById('editTestBenchModal'));
-    editModal.show();
-
-    document.getElementById('updateTestBenchBtn').addEventListener('click', async function () {
-        const updatedBikeShopId = document.getElementById('editBikeShop').value;
-
-        try {
-            const response = await fetch(`/api/test-benches/${testBenchId}`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ bikeShopId: updatedBikeShopId })
-            });
-
-            if (response.ok) {
-                const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
-                row.querySelector('td:nth-child(4)').textContent = selectedBikeShop;
-                alert('Test bench updated successfully!');
-            } else {
-                const error = await response.json();
-                alert(`Error: ${error.message}`);
-            }
-        } catch (error) {
-            console.error('Error updating test bench:', error);
-            alert('An error occurred while updating the test bench');
-        }
-        editModal.hide();
-    }, { once: true });
 }
 
 // Initial fetch

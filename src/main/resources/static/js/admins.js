@@ -15,26 +15,20 @@ async function fetchAdmins() {
             admins.forEach((admin, index) => {
                 const row = document.createElement('tr');
                 row.id = `admin-${admin.id}`;
-
+                row.className = 'clickable-row'; // Add clickable class
                 row.innerHTML = `
                     <td>${index + 1}</td>
                     <td>${admin.firstName}</td>
                     <td>${admin.lastName}</td>
                     <td>${admin.email}</td>
                     <td>${admin.bikeShopName}</td>
-                    <td>
-                    
-                        <button type="button" class="btn btn-primary btn-sm edit-admin-btn">
-                            <i class="bi bi-pencil-square"></i>
-                        </button>
-                       
-                    </td>
+                    <td></td> <!-- Empty cell for alignment -->
                 `;
 
                 adminsDiv.appendChild(row);
             });
 
-            // Attach event listeners after buttons are added to the DOM
+            // Attach event listeners after rows are added to the DOM
             attachEventListeners();
         } else {
             console.error("Failed to fetch admins", response.statusText);
@@ -45,30 +39,32 @@ async function fetchAdmins() {
 }
 
 function attachEventListeners() {
-
-    const editButtons = document.querySelectorAll(".edit-admin-btn");
-    editButtons.forEach(editButton => {
-        editButton.addEventListener('click', updateAdmin);
+    // Handle row clicks for showing edit modal
+    adminsDiv.addEventListener('click', (event) => {
+        const row = event.target.closest('tr.clickable-row');
+        if (row) {
+            showEditModal(row);
+        }
     });
 }
 
-
-async function updateAdmin(event) {
-    const button = event.target.closest('button');
-    const row = button.closest("tr");
+function showEditModal(row) {
     const adminId = parseInt(row.id.replace('admin-', ''));
     const firstName = row.querySelector("td:nth-child(2)").textContent;
     const lastName = row.querySelector("td:nth-child(3)").textContent;
     const email = row.querySelector("td:nth-child(4)").textContent;
     const bikeShopName = row.querySelector("td:nth-child(5)").textContent;
 
+    // Populate the modal form fields
     document.getElementById("email").value = email;
     document.getElementById("firstName").value = firstName;
     document.getElementById("lastName").value = lastName;
 
+    // Set the bike shop dropdown value
     const bikeShopSelect = document.getElementById("bikeShops");
     const options = Array.from(bikeShopSelect.options);
     const selectedOption = options.find(opt => opt.text === bikeShopName);
+
     if (selectedOption) {
         bikeShopSelect.value = selectedOption.value;
     } else {
@@ -76,10 +72,12 @@ async function updateAdmin(event) {
         bikeShopSelect.value = "";
     }
 
+    // Show the modal
     const editModal = new bootstrap.Modal(document.getElementById("editAdminModal"));
     editModal.show();
 
-    document.getElementById("updateAdminBtn").addEventListener("click", async function () {
+    // Handle the Update button click
+    document.getElementById("updateAdminBtn").onclick = async function() {
         const updatedEmail = document.getElementById("email").value;
         const updatedFirstName = document.getElementById("firstName").value;
         const updatedLastName = document.getElementById("lastName").value;
@@ -102,10 +100,12 @@ async function updateAdmin(event) {
             });
 
             if (response.ok) {
+                // Update the table row
                 row.querySelector("td:nth-child(2)").textContent = updatedFirstName;
                 row.querySelector("td:nth-child(3)").textContent = updatedLastName;
                 row.querySelector("td:nth-child(4)").textContent = updatedEmail;
 
+                // Update bike shop name
                 const selectedOption = bikeShopSelect.options[bikeShopSelect.selectedIndex];
                 row.querySelector("td:nth-child(5)").textContent = selectedOption.text;
 
@@ -120,7 +120,7 @@ async function updateAdmin(event) {
         }
 
         editModal.hide();
-    }, { once: true }); // Use { once: true } to prevent multiple listeners
+    };
 }
 
 // Fetch admins when the page loads

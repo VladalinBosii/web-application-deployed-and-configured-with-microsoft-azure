@@ -35,7 +35,7 @@ public class BikeOwnersController {
     }
 
     @PatchMapping("{id}")
-    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeOwnerServiceImpl.isAuthorized(#id))")
+    @PreAuthorize("(@bikeOwnerServiceImpl.isAuthorized(#id))")
     public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateBikeOwnerDto updateBikeOwnerDto){
         if(bikeOwnerService.changeBikeOwner(id,updateBikeOwnerDto.email(),updateBikeOwnerDto.firstName(),updateBikeOwnerDto.lastName())){
             return ResponseEntity.noContent().build();

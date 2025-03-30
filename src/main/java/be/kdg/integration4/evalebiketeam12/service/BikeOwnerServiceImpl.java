@@ -32,7 +32,7 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
         bikeOwner.setLastName(lastName);
         bikeOwner.setEmail(email);
         bikeOwner.setPassword(passwordEncoder.encode(PasswordGeneratorService.generateTempPassword()));
-        bikeOwner.addBikeShop(bikeShopRepository.findByTechnicianEmail(SecurityContextHolder.getContext().getAuthentication().getName()));
+        bikeOwner.addBikeShop(bikeShopRepository.findByEmployeeEmail(SecurityContextHolder.getContext().getAuthentication().getName()));
         return Optional.of(bikeOwnerRepository.save(bikeOwner));
     }
 

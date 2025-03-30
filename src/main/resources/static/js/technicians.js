@@ -1,6 +1,6 @@
 const technicianDiv = document.getElementById('technician-body');
 
-async function fetchTechnicians(){
+async function fetchTechnicians() {
     try {
         const response = await fetch("/api/technicians", {
             headers: {
@@ -15,24 +15,19 @@ async function fetchTechnicians(){
             technicians.forEach((technician, index) => {
                 const row = document.createElement('tr');
                 row.id = `technician-${technician.id}`;
-
+                row.className = 'clickable-row';  // Add clickable class
                 row.innerHTML = `
                     <td>${index + 1}</td>
                     <td>${technician.firstName}</td>
                     <td>${technician.lastName}</td>
                     <td>${technician.email}</td>
                     <td>${technician.bikeShopName}</td>
-                    <td>
-                        <button type="button" class="btn btn-primary btn-sm edit-technician-btn">
-                            <i class="bi bi-pencil-square"></i>
-                        </button>
-                    </td>
+                    <td></td> <!-- Empty cell for alignment -->
                 `;
-
                 technicianDiv.appendChild(row);
             });
 
-            // Attach event listeners after buttons are added to the DOM
+            // Attach event listeners after rows are added to the DOM
             attachEventListeners();
         } else {
             console.error("Failed to fetch technicians", response.statusText);
@@ -41,16 +36,18 @@ async function fetchTechnicians(){
         console.error("Error fetching technicians:", error);
     }
 }
-function attachEventListeners(){
-    const editButtons = document.querySelectorAll('.edit-technician-btn');
-    editButtons.forEach(editButton => {
-        editButton.addEventListener('click', updateTechnician);
+
+function attachEventListeners() {
+    // Handle row clicks for showing edit modal
+    technicianDiv.addEventListener('click', (event) => {
+        const row = event.target.closest('tr.clickable-row');
+        if (row) {
+            showEditModal(row);
+        }
     });
 }
 
-async function updateTechnician(event) {
-    const button = event.target.closest('button');
-    const row = button.closest('tr');
+function showEditModal(row) {
     const technicianId = parseInt(row.id.replace('technician-', ''));
     const firstName = row.querySelector('td:nth-child(2)').textContent;
     const lastName = row.querySelector('td:nth-child(3)').textContent;
@@ -79,7 +76,7 @@ async function updateTechnician(event) {
     editModal.show();
 
     // Handle the Update button click
-    document.getElementById('updateTechnicianBtn').addEventListener('click', async function () {
+    document.getElementById('updateTechnicianBtn').onclick = async function() {
         const updatedEmail = document.getElementById('email').value;
         const updatedFirstName = document.getElementById('firstName').value;
         const updatedLastName = document.getElementById('lastName').value;
@@ -123,7 +120,7 @@ async function updateTechnician(event) {
 
         // Close the modal
         editModal.hide();
-    }, { once: true }); // Use { once: true } to prevent multiple listeners
+    };
 }
 
-fetchTechnicians()
+fetchTechnicians();
