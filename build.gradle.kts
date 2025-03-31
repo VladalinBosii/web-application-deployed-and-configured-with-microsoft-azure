@@ -31,6 +31,7 @@ dependencies {
 
     // Lombok
     implementation("org.projectlombok:lombok:1.18.24")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
     annotationProcessor("org.projectlombok:lombok")
 
     // Apache POI for Excel handling

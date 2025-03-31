@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 const bikeOwnerDiv = document.getElementById('bike-owner-body');
 
 async function fetchBikeOwners() {
@@ -54,7 +55,8 @@ async function createBikeOwner() {
         const response = await fetch('/api/bikeOwners', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [header]: token
             },
             body: JSON.stringify(newBikeOwner)
         });

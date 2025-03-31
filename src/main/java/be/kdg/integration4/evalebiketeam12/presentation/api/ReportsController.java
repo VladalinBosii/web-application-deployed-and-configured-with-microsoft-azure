@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportDto;
@@ -13,6 +14,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportSummaryDto
 
 @RestController
 @RequestMapping("/api/reports")
+@PreAuthorize("hasRole('ROLE_TECHNICIAN')")
 public class ReportsController {
 
     private static final Logger logger = LoggerFactory.getLogger(ReportsController.class);
@@ -57,8 +59,8 @@ public class ReportsController {
 
     //  DB-based path => return complete ReportDto
     @GetMapping("/db")
-    public ReportDto getDbReport(@RequestParam String testId) {
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@reportServiceImpl.isAuthorized(#testId))")
+    public ReportDto getDbReport(@RequestParam("testId") String testId) {
         return reportService.loadReportFromDatabase(testId);
     }
-
 }

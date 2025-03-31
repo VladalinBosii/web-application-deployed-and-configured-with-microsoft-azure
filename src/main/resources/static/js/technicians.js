@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 const technicianDiv = document.getElementById('technician-body');
 
 async function fetchTechnicians() {
@@ -93,7 +94,7 @@ function showEditModal(row) {
             const response = await fetch(`/api/technicians/${technicianId}`, {
                 method: 'PATCH',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',[header]: token
                 },
                 body: JSON.stringify(updatedTechnician)
             });

@@ -1,4 +1,6 @@
-    const reportForm = document.getElementById("reportForm");
+import {token, header} from './util/csrf.js'
+
+const reportForm = document.getElementById("reportForm");
     reportForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const fileInput = document.getElementById("file");
@@ -12,6 +14,9 @@
         try {
             const uploadResponse = await fetch("/api/reports/visualize", {
                 method: "POST",
+                headers: {
+                    [header]:token
+                },
                 body: formData
             });
 

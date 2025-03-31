@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 const adminsDiv = document.getElementById('admin-body');
 
 async function fetchAdmins() {
@@ -94,7 +95,8 @@ function showEditModal(row) {
             const response = await fetch(`/api/admins/${adminId}`, {
                 method: "PATCH",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    [header]: token
                 },
                 body: JSON.stringify(updatedAdmin)
             });
