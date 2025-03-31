@@ -34,8 +34,10 @@ public abstract class Profile {
     private final ProfileRequest profileRequest;
 
     public void addBikeShop(BikeShop bikeShop) {
-        bikeShops.getFirst().getProfiles().remove(this);
-        bikeShops.removeFirst();
+        if(bikeShops.size() == 1) {
+            bikeShops.getFirst().getProfiles().remove(this);
+            bikeShops.removeFirst();
+        }
         bikeShops.add(bikeShop);
         bikeShop.getProfiles().add(this);
     }

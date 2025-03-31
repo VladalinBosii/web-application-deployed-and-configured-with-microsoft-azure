@@ -1,3 +1,5 @@
+import {token, header} from './util/csrf.js'
+
 export function initializeAdminRegistrationRequests() {
     const requestsModal = document.getElementById('adminRegistrationRequestsModal');
     const requestsList = document.getElementById('adminRequestsList');
@@ -104,6 +106,7 @@ export function initializeAdminRegistrationRequests() {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',
+                        [header]: token
                     }
                 });
 
@@ -127,6 +130,7 @@ export function initializeAdminRegistrationRequests() {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',
+                        [header]: token
                     }
                 });
 
@@ -146,6 +150,7 @@ export function initializeAdminRegistrationRequests() {
                     method: 'PATCH',
                     headers: {
                         'Content-Type': 'application/json',
+                        [header]: token
                     },
                     body: JSON.stringify(updateData)
                 });
