@@ -14,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/profile-requests")
+@PreAuthorize("hasRole('ROLE_SUPERADMIN')")
 public class RequestsController {
     private final ProfileRequestService profileRequestService;
     private final ProfileRequestMapper profileRequestMapper;
@@ -52,6 +53,16 @@ public class RequestsController {
             profileService.deleteProfile(profileId);
             return ResponseEntity.ok().build();
         } catch ( Exception e ) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+    }
+
+    @DeleteMapping("/{requestId}/approve")
+    public ResponseEntity<Void> acceptRequest(@PathVariable long requestId) {
+        try{
+            profileRequestService.acceptProfileRequest(requestId);
+            return ResponseEntity.ok().build();
+        } catch (Exception e){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }

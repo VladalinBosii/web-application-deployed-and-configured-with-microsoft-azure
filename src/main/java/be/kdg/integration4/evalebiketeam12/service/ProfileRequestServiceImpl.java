@@ -29,8 +29,7 @@ public class ProfileRequestServiceImpl implements ProfileRequestService {
     }
 
     @Override
-    public void rejectProfileRequest(Long id) {
+    public void acceptProfileRequest(Long id) {
         profileRequestRepository.deleteById(id);
-
     }
 }

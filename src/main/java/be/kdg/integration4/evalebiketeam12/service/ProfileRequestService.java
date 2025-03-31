@@ -7,5 +7,5 @@ import java.util.List;
 public interface ProfileRequestService {
     List<ProfileRequest> getProfileRequestsWithAdmin();
     List<ProfileRequest> getProfileRequestsWithTechnician();
-    void rejectProfileRequest(Long id);
+    void acceptProfileRequest(Long id);
 }
