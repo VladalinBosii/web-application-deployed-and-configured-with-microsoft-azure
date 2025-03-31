@@ -196,7 +196,8 @@ function showVisualizeButton(testId) {
         container = document.createElement('div');
         container.id = 'visualizeReportContainer';
         container.classList.add('text-center', 'mt-3');
-        document.body.appendChild(container);
+        // document.body.appendChild(container);
+        document.getElementById('buttons').appendChild(container)
     }
 
     container.innerHTML = `
@@ -205,7 +206,7 @@ function showVisualizeButton(testId) {
             Visualize Test Report (Manual CSV Upload)
         </button>
         <!--  auto approach -->
-        <button class="btn btn-primary" onclick="window.location.href='/auto-report?testId=${testId}'">
+        <button class="btn btn-primary-custom btn-lg text-white" onclick="window.location.href='/auto-report?testId=${testId}'">
             Automatically Generate Report
         </button>
     `;
