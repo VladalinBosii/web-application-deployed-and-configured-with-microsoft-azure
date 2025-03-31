@@ -44,4 +44,9 @@ public class ProfileServiceJpa implements ProfileService {
         profileRequestRepository.save(profileRequest);
         return Optional.of(profileRepository.save(profile));
     }
+
+    @Override
+    public void deleteProfile(Long id){
+        profileRepository.deleteById(id);
+    }
 }

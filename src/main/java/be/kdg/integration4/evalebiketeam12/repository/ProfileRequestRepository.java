@@ -23,4 +23,5 @@ public interface ProfileRequestRepository extends JpaRepository<ProfileRequest,L
         LEFT JOIN FETCH pr.profile p
         WHERE TYPE(p) = Admin""")
     List<ProfileRequest> findAllWithAdmin();
+
 }
