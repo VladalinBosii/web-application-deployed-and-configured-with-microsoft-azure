@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.service;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Log;
 import be.kdg.integration4.evalebiketeam12.repository.LogRepository;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,13 +23,18 @@ public class LogServiceImpl implements LogService {
     }
 
     @Override
+    @Transactional
     public Optional<Log> save(String email, String action, String entity, Long entity_id) {
         var profile = profileRepository.findByEmail(email);
         if (profile.isEmpty()) {
             return Optional.empty();
         }
-
-        String message = action + " " + entity + " with ID " + entity_id ;
+        String message;
+        if (action.equals("create")) {
+            message = action + "d " + entity;
+        } else {
+            message = action + " " + entity + " with ID " + entity_id ;
+        }
 
         var log = new Log();
         log.setProfile(profile.orElse(null));
