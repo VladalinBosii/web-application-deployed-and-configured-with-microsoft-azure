@@ -1,71 +1,261 @@
 import {token, header} from './util/csrf.js'
-// registration-requests.js
+
 export function initializeRegistrationRequests() {
     const requestsModal = document.getElementById('registrationRequestsModal');
+    const requestsList = document.getElementById('requestsList');
+    const requestsLoading = document.getElementById('requestsLoading');
 
-    if (requestsModal) {
-        requestsModal.addEventListener('show.bs.modal', async () => {
-            const loading = document.getElementById('requestsLoading');
-            const list = document.getElementById('requestsList');
+    async function fetchBikeShops() {
+        try {
+            const response = await fetch("/api/bike-shops/list", {
+                headers: { "Accept": "application/json" }
+            });
 
-            try {
-                loading.style.display = 'block';
-                list.style.display = 'none';
-
-                const response = await fetch('/api/registration-requests/pending');
-                const requests = await response.json();
-
-                list.innerHTML = requests.map(request => `
-                    <div class="list-group-item d-flex justify-content-between align-items-center" data-request-id="${request.id}">
-                        <div>
-                            <h6>${request.firstName} ${request.lastName}</h6>
-                            <small>Email: ${request.email}</small><br>
-                        </div>
-                        <div>
-                            <button class="btn btn-success btn-sm me-2 approve-btn">
-                                <i class="bi bi-check-circle"></i>
-                            </button>
-                            <button class="btn btn-danger btn-sm reject-btn">
-                                <i class="bi bi-x-circle"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-
-                loading.style.display = 'none';
-                list.style.display = 'block';
-            } catch (error) {
-                console.error('Error loading requests:', error);
-                loading.innerHTML = '<div class="text-danger">Error loading requests</div>';
+            if (!response.ok) {
+                throw new Error('Failed to fetch bike shops');
             }
-        });
 
-        // Handle approve/reject clicks using event delegation
-        document.getElementById('requestsList').addEventListener('click', async (event) => {
-            const listItem = event.target.closest('.list-group-item');
+            const data = await response.json();
+            return data;
+        } catch (error) {
+            console.error("Error fetching bike shops:", error);
+            throw new Error(`Failed to load bike shops: ${error.message}`);
+        }
+    }
+
+    let status_code
+
+    async function fetchRegistrationRequests() {
+        try {
+            const response = await fetch("/api/profile-requests/technician", {
+                headers: { "Accept": "application/json" }
+            });
+            status_code=response.status;
+
+            const responseText = await response.text();
+            if (!responseText) {
+                throw new Error('Server returned empty response');
+            }
+
+            const data = JSON.parse(responseText);
+
+            if (!Array.isArray(data)) {
+                throw new Error('Invalid data format: expected array');
+            }
+
+            return data;
+        } catch (error) {
+            if (status_code===204){
+                throw new Error('No requests pending!')
+            } else {
+                console.error("Fetch error:", error);
+                throw new Error(`Failed to load requests: ${error.message}`);
+            }
+        }
+    }
+
+    function renderRequestItem(request, bikeShops) {
+        return `
+            <div class="list-group-item" data-request-id="${request.id}" data-profile-id="${request.profileId}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div id="${request.profileId}">
+                        <h6>${request.firstName || ''} ${request.lastName || ''}</h6>
+                        <small>Email: ${request.email || 'N/A'}</small><br>
+                        <small>Request Date: ${
+            request.date ? new Date(request.date).toLocaleDateString() : 'Unknown date'
+        }</small>
+                    </div>
+                    <div>
+                        <button class="btn btn-success btn-sm me-2 approve-btn">
+                            <i class="bi bi-check-circle"></i> Approve
+                        </button>
+                        <button class="btn btn-danger btn-sm reject-btn">
+                            <i class="bi bi-x-circle"></i> Reject
+                        </button>
+                    </div>
+                </div>
+                <div class="bike-shop-selector mt-2">
+                    <label class="form-label">Assign to Bike Shop:</label>
+                    <select class="form-select form-select-sm bike-shop-dropdown">
+                        ${bikeShops.map(shop =>
+            `<option value="${shop.id}">${shop.name}</option>`
+        ).join('')}
+                    </select>
+                </div>
+            </div>
+        `;
+    }
+
+    async function handleRequestAction(requestId, profileId, action) {
+        try {
+            const listItem = document.querySelector(`[data-request-id="${requestId}"]`);
             if (!listItem) return;
 
-            const requestId = listItem.dataset.requestId;
-            const isApprove = event.target.closest('.approve-btn');
-            const isReject = event.target.closest('.reject-btn');
+            const buttons = listItem.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span>';
+                btn.disabled = true;
+            });
 
-            try {
-                if (isApprove || isReject) {
-                    const action = isApprove ? 'approve' : 'reject';
-                    const response = await fetch(`/api/registration-requests/${requestId}/${action}`, {
-                        method: 'POST',
-                        headers: {
-                            [header]: token
-                        }
-                    });
-
-                    if (response.ok) {
-                        listItem.remove();
+            if (action === 'reject') {
+                // Handle rejection (same as before)
+                const response = await fetch(`/api/profile-requests/${profileId}/reject`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        [header]: token
                     }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to reject request');
                 }
-            } catch (error) {
-                console.error('Error handling request:', error);
+
+                listItem.remove();
+                showAlert('Request rejected successfully!', 'warning');
+            } else {
+                // Handle approval with bike shop assignment
+                const dropdown = listItem.querySelector('.bike-shop-dropdown');
+                const bikeShopId = dropdown ? dropdown.value : null;
+
+                if (!bikeShopId) {
+                    throw new Error('Please select a bike shop');
+                }
+
+                // First approve the request
+                const approveResponse = await fetch(`/api/profile-requests/${requestId}/approve`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        [header]: token
+                    }
+                });
+
+                if (!approveResponse.ok) {
+                    throw new Error('Failed to approve request');
+                }
+
+                // Then update the technician with the bike shop
+                const updateData = {
+                    email: listItem.querySelector('small').textContent.replace('Email: ', ''),
+                    firstName: listItem.querySelector('h6').textContent.split(' ')[0],
+                    lastName: listItem.querySelector('h6').textContent.split(' ')[1] || '',
+                    bikeShopId: bikeShopId
+                };
+
+                const updateResponse = await fetch(`/api/technicians/${profileId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        [header]: token
+                    },
+                    body: JSON.stringify(updateData)
+                });
+
+                if (!updateResponse.ok) {
+                    throw new Error('Failed to assign bike shop');
+                }
+
+                listItem.remove();
+                showAlert('Technician approved and assigned to bike shop successfully!', 'success');
             }
-        });
+
+        } catch (error) {
+            console.error('Error handling request:', error);
+            showAlert(error.message, 'danger');
+
+            // Reset button state
+            const listItem = document.querySelector(`[data-request-id="${requestId}"]`);
+            if (listItem) {
+                const buttons = listItem.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.innerHTML = btn.classList.contains('approve-btn')
+                        ? '<i class="bi bi-check-circle"></i> Approve'
+                        : '<i class="bi bi-x-circle"></i> Reject';
+                    btn.disabled = false;
+                });
+            }
+        }
+    }
+
+    function showAlert(message, type) {
+        const alert = document.createElement('div');
+        alert.className = `alert alert-${type} alert-dismissible fade show mt-3`;
+        alert.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        requestsList.prepend(alert);
+
+        setTimeout(() => {
+            alert.remove();
+        }, 5000);
+    }
+
+    async function loadAndDisplayRequests() {
+        try {
+            requestsLoading.innerHTML = '<div class="spinner-border" role="status"></div>';
+            requestsLoading.style.display = 'block';
+            requestsList.style.display = 'none';
+
+            // Fetch both requests and bike shops in parallel
+            const [requests, bikeShops] = await Promise.all([
+                fetchRegistrationRequests(),
+                fetchBikeShops()
+            ]);
+
+            if (requests.length === 0) {
+                requestsList.innerHTML = `
+                    <div class="alert alert-info">
+                        No pending registration requests
+                    </div>
+                `;
+            } else {
+                requestsList.innerHTML = requests.map(request =>
+                    renderRequestItem(request, bikeShops)
+                ).join('');
+            }
+
+            requestsLoading.style.display = 'none';
+            requestsList.style.display = 'block';
+
+        } catch (error) {
+            console.error("Loading error:", error);
+            requestsLoading.innerHTML = `
+                <div class="alert alert-danger">
+                    ${error.message}<br>
+                    <small>Check server connection and try refreshing</small>
+                </div>
+            `;
+            requestsLoading.style.display = 'block';
+            requestsList.style.display = 'none';
+        }
+    }
+
+    function handleListClick(event) {
+        const button = event.target.closest('button');
+        if (!button) return;
+
+        const listItem = event.target.closest('.list-group-item');
+        if (!listItem) return;
+
+        const requestId = listItem.dataset.requestId;
+        const profileId = listItem.dataset.profileId;
+
+        const action = button.classList.contains('approve-btn') ? 'approve' : 'reject';
+        handleRequestAction(requestId, profileId, action);
+    }
+
+    // Initialize modal functionality
+    if (requestsModal) {
+        requestsModal.addEventListener('show.bs.modal', loadAndDisplayRequests);
+        requestsList.addEventListener('click', handleListClick);
+    }
+
+    // Initial load if modal is already open
+    if (requestsModal?.classList.contains('show')) {
+        loadAndDisplayRequests();
     }
 }
+
+document.addEventListener('DOMContentLoaded', initializeRegistrationRequests);

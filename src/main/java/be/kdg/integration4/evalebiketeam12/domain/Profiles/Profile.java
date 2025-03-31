@@ -13,7 +13,7 @@ import java.util.List;
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "profile_type", discriminatorType = DiscriminatorType.STRING)
-@NoArgsConstructor
+@NoArgsConstructor(force = true)
 @Data
 public abstract class Profile {
     @Id
@@ -30,9 +30,14 @@ public abstract class Profile {
     @ManyToMany(fetch= FetchType.LAZY, mappedBy = "profiles")
     private final List<BikeShop> bikeShops = new ArrayList<>();
 
+    @OneToOne(cascade = CascadeType.ALL, mappedBy = "profile")
+    private final ProfileRequest profileRequest;
+
     public void addBikeShop(BikeShop bikeShop) {
-        bikeShops.getFirst().getProfiles().remove(this);
-        bikeShops.removeFirst();
+        if(bikeShops.size() == 1) {
+            bikeShops.getFirst().getProfiles().remove(this);
+            bikeShops.removeFirst();
+        }
         bikeShops.add(bikeShop);
         bikeShop.getProfiles().add(this);
     }
