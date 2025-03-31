@@ -1,4 +1,4 @@
-    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+const checkboxes = document.querySelectorAll('input[type="checkbox"]');
     const proceedBtn = document.getElementById('proceedBtn');
 
     const urlParams = new URLSearchParams(window.location.search);

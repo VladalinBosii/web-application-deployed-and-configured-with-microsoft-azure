@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 const testBenchBody = document.getElementById('test-bench-body');
 
 async function fetchTestBenches() {
@@ -73,7 +74,8 @@ function showEditModal(row) {
             const response = await fetch(`/api/test-benches/${testBenchId}`, {
                 method: 'PATCH',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    [header]: token
                 },
                 body: JSON.stringify({ bikeShopId: updatedBikeShopId })
             });
@@ -110,7 +112,8 @@ async function createTestBench() {
         const response = await fetch('/api/test-benches', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [header]: token
             },
             body: JSON.stringify(newTestBench)
         });

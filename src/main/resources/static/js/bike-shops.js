@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 const bikeShopBody = document.getElementById('bike-shop-body');
 
 async function fetchBikeShops() {
@@ -69,7 +70,8 @@ function showEditModal(row) {
             const response = await fetch(`/api/bike-shops/${bikeShopId}`, {
                 method: 'PATCH',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    [header]: token
                 },
                 body: JSON.stringify(updatedBikeShop)
             });
@@ -103,7 +105,8 @@ async function createBikeShop() {
         const response = await fetch('/api/bike-shops', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                [header]: token
             },
             body: JSON.stringify(newBikeShop)
         });

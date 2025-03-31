@@ -1,3 +1,5 @@
+import {token, header} from './util/csrf.js'
+
 // DOM Elements
 const bikesDiv = document.getElementById('bikes');
 const bikeModelSelect = document.getElementById('bikeModel');
@@ -76,7 +78,7 @@ async function postBike(bikeData) {
     try {
         const response = await fetch(API_ENDPOINTS.BIKES, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json' , [header]: token},
             body: JSON.stringify(bikeData)
         });
 
