@@ -1,0 +1,137 @@
+:root {
+    --primary-color: rgb(61, 141, 122);
+    --secondary-color: rgb(179, 216, 168);
+    --light-color: rgb(251, 255, 228);
+    --accent-color: rgb(163, 209, 198);
+}
+
+body {
+    background-color: var(--light-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bike-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.bike-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.bike-card:hover {
+    transform: translateY(-5px);
+}
+
+.bike-card .card-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    padding: 1rem 1.5rem;
+}
+
+.bike-card .list-group-item {
+    padding: 1rem 1.5rem;
+    border-left: none;
+    border-right: none;
+    transition: background-color 0.2s ease;
+}
+
+.bike-card .list-group-item:hover {
+    background-color: var(--secondary-color);
+}
+
+.bike-card .list-group-item:nth-child(odd) {
+    background-color: rgba(163, 209, 198, 0.1);
+}
+
+.owner-card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background-color: white;
+}
+
+.owner-card .card-header {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    padding: 1rem 1.5rem;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.owner-card .card-body {
+    padding: 1.5rem;
+}
+
+.spec-badge {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.detail-label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.bike-image-placeholder {
+    background-color: var(--secondary-color);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.owner-avatar {
+    width: 60px;
+    height: 60px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-initials {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.contact-owner-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.contact-owner-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+}
+
+.progress {
+    height: 10px;
+}
+
+.progress-bar {
+    background-color: var(--primary-color);
+}

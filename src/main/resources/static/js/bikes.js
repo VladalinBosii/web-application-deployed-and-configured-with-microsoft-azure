@@ -23,8 +23,9 @@ function renderBikes(bikes) {
     if (bikes.length === 0) {
         bikesDiv.innerHTML = `
             <div class="col-12">
-                <div class="alert alert-info" role="alert">
-                    No bikes available.
+                <div class="alert alert-info text-center" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    No bikes available at the moment. Please check back later.
                 </div>
             </div>
         `;
@@ -32,17 +33,24 @@ function renderBikes(bikes) {
     }
 
     bikesDiv.innerHTML = bikes.map(bike => `
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
+        <div class="col-md-4">
+            <div class="card h-100 bike-card">
+                <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${bike.brand} ${bike.type}</h5>
                     <p class="card-text">
+                        <i class="bi bi-upc-scan bike-feature-icon"></i>
                         <strong>Chassis:</strong> ${bike.chassisNumber}<br>
+                        
+                        <i class="bi bi-calendar-date bike-feature-icon"></i>
                         <strong>Production Date:</strong> ${new Date(bike.productionDate).toLocaleDateString()}<br>
+                        
+                        <i class="bi bi-person bike-feature-icon"></i>
                         <strong>Owner:</strong> ${bike.ownerFirstName} ${bike.ownerLastName}
                     </p>
-                    <div class="mt-auto">
-                        <a href="/bike?id=${bike.id}" class="btn btn-primary">View Details</a>
+                    <div class="mt-auto text-center">
+                        <a href="/bike?id=${bike.id}" class="btn btn-primary">
+                            <i class="bi bi-arrow-right-circle me-2"></i>View Details
+                        </a>
                     </div>
                 </div>
             </div>
@@ -52,14 +60,22 @@ function renderBikes(bikes) {
 
 async function loadAndDisplayBikes() {
     try {
-        bikesDiv.innerHTML = '<div class="col-12 text-center"><div class="spinner-border" role="status"></div></div>';
+        bikesDiv.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3 text-muted">Loading bike collection...</p>
+            </div>
+        `;
         const bikes = await fetchBikes();
         renderBikes(bikes);
     } catch (error) {
         console.error("Error:", error);
         bikesDiv.innerHTML = `
             <div class="col-12">
-                <div class="alert alert-danger" role="alert">
+                <div class="alert alert-danger text-center" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
                     Failed to load bikes. Please try again later.
                 </div>
             </div>

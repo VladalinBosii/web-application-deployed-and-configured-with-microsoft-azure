@@ -7,46 +7,46 @@ window.onload = async function() {
         const container = document.getElementById("testTableContainer");
 
         if (tests.length === 0) {
-            container.innerHTML = "<p class='text-center'>No tests found.</p>";
+            container.innerHTML = `<p class='no-tests-message'><i class="bi bi-info-circle"></i> No tests found.</p>`;
             return;
         }
 
-        let html = `<table class="table table-bordered">
-            <thead class="table-dark">
-                <tr>
-                    <th>Test ID</th>
-                    <th>Technician</th>
-                    <th>Customer</th>
-                    <th>Bike Model</th>
-                    <th>Workshop</th>
-                    <th>Date</th>
-                    <th>See Report Details</th>
-                </tr>
+        let html = `<div class="data-dashboard-responsive-table">
+          <table class="table data-dashboard-table data-dashboard-table-hover">
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Technician</th>
+                <th>Customer</th>
+                <th>Bike Model</th>
+                <th>Workshop</th>
+                <th>Date</th>
+                <th class="action-cell">Actions</th>
+              </tr>
             </thead>
             <tbody>`;
 
         for (const test of tests) {
             html += `<tr>
-        <td>${test.testId}</td>
-        <td>${test.technicianName}</td>
-        <td>${test.customerName}</td>
-        <td>${test.bikeModel}</td>
-        <td>${test.workshop}</td>
-        <td>${test.savedAt.replace('T', ' ').substring(0, 19)}</td>
-        <td>
-            <a class="btn btn-sm btn-primary" href="/auto-report?testId=${test.testId}">
-                See Report
-            </a>
-        </td>
-    </tr>`;
+              <td data-label="Test ID">${test.testId}</td>
+              <td data-label="Technician">${test.technicianName}</td>
+              <td data-label="Customer">${test.customerName}</td>
+              <td data-label="Bike Model">${test.bikeModel}</td>
+              <td data-label="Workshop">${test.workshop}</td>
+              <td data-label="Date">${test.savedAt.replace('T', ' ').substring(0, 19)}</td>
+              <td class="action-cell">
+                <a class="data-dashboard-btn-primary data-dashboard-btn-table" href="/auto-report?testId=${test.testId}">
+                  <i class="bi bi-eye-fill"></i> View
+                </a>
+              </td>
+            </tr>`;
         }
 
-
-        html += "</tbody></table>";
+        html += "</tbody></table></div>";
         container.innerHTML = html;
     } catch (err) {
         console.error(err);
-        document.getElementById("testTableContainer").innerHTML = "<p class='text-danger'>Error loading tests.</p>";
+        document.getElementById("testTableContainer").innerHTML =
+            `<p class='error-message'><i class="bi bi-exclamation-triangle"></i> Error loading tests. Please try again later.</p>`;
     }
 };
-
