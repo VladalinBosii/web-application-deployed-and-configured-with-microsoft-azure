@@ -9,6 +9,8 @@
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.bundle.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}"/>
+    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
+
 </head>
 <body class="bg-light">
 
@@ -17,7 +19,7 @@
         <div class="col-md-6 col-lg-4">
             <div class="card shadow-lg">
                 <div class="card-body p-4">
-                    <h2 class="text-center mb-4">Login</h2>
+                    <h2 class="text-center mb-4 cool-title" >Login</h2>
 
                     <form th:action="@{/login}" method="post">
                         <div class="mb-3">
@@ -31,7 +33,10 @@
                         </div>
 
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary">Login</button>
+                            <button type="submit" class="green-button-btn-primary">Login</button>
+                        </div>
+                        <div class="d-grid">
+                            <a href="register" class="cta-btn d-inline-block">Register instead</a>
                         </div>
                     </form>
 

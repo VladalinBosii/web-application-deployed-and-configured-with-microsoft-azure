@@ -1,68 +1,94 @@
+/* eVALeBike Custom Navbar Styles */
 :root {
-    --primary: rgb(61, 141, 122);
-    --secondary: rgb(179, 216, 168);
-    --accent: rgb(251, 255, 228);
-    --dark: rgb(163, 209, 198);
+    --eval-nav-primary: rgb(61, 141, 122);
+    --eval-nav-secondary: rgb(179, 216, 168);
+    --eval-nav-light: rgb(251, 255, 228);
+    --eval-nav-accent: rgb(163, 209, 198);
+    --eval-nav-dark: rgb(40, 100, 85);
 }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background: var(--accent);
-    overflow-x: hidden;
+.eval-navbar {
+    background: linear-gradient(135deg, var(--eval-nav-primary) 0%, var(--eval-nav-dark) 100%);
+    /*border-radius: 0 0 16px 16px;*/
+    padding: 0.5rem 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: static !important; /* Ensures navbar doesn't follow scroll */
 }
 
-.dashboard-hero {
-    height: 40vh;
-    background: linear-gradient(45deg, var(--primary) 0%, var(--dark) 100%);
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
-    padding-top: 80px;
+.eval-navbar-brand {
+    font-weight: 700;
+    color: var(--eval-nav-light) !important;
+    font-size: 1.5rem;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.5rem;
 }
 
-.gradient-text {
-    background: linear-gradient(45deg, var(--accent), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.eval-navbar-brand i {
+    font-size: 1.8rem;
 }
 
-.feature-card {
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 20px;
-    padding: 30px;
-    transition: transform 0.3s ease;
-    backdrop-filter: blur(10px);
-    text-align: center;
+.eval-navbar-toggler {
+    border-color: var(--eval-nav-light) !important;
 }
 
-.feature-card:hover {
-    transform: translateY(-10px);
+.eval-navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28251, 255, 228, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
-.feature-icon {
-    font-size: 2.5rem;
-    color: var(--primary);
-    transition: transform 0.3s ease;
+.eval-navbar-nav {
+    gap: 0.5rem;
 }
 
-.feature-icon:hover {
-    transform: scale(1.2) rotate(10deg);
+.eval-nav-link {
+    color: var(--eval-nav-light) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
 }
 
-footer {
-    background: var(--primary);
-    color: var(--accent);
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
-    padding-top: 80px;
+.eval-nav-link:hover {
+    background-color: rgba(251, 255, 228, 0.2) !important;
+    color: var(--eval-nav-light) !important;
+    transform: translateY(-2px);
 }
 
-@media (max-width: 768px) {
-    .dashboard-hero {
-        clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+.eval-nav-link i {
+    font-size: 1.1rem;
+}
+
+.eval-logout-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+/* Active link styling */
+.eval-nav-link.active {
+    background-color: var(--eval-nav-accent) !important;
+    color: var(--eval-nav-dark) !important;
+    font-weight: 600;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 992px) {
+    .eval-navbar {
+        border-radius: 0;
+        padding: 0.5rem;
     }
 
-    .feature-card {
-        margin-bottom: 20px;
+    .eval-navbar-nav {
+        padding: 1rem 0;
+    }
+
+    .eval-nav-link {
+        padding: 0.75rem 1rem !important;
+        margin: 0.25rem 0;
     }
 }

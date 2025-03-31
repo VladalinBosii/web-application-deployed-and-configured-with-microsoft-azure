@@ -3,89 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <title>Navbar Fragment</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS (if any) -->
-    <link rel="stylesheet" href="../static/css/navbarStyle.css" th:href="@{/css/navbarStyle.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../static/css/eval-navbar.css" th:href="@{/css/eval-navbar.css}">
 </head>
 <body>
-<!-- Navbar Fragment -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark" th:fragment="navbar">
+<nav class="eval-navbar navbar navbar-expand-lg" th:fragment="navbar">
     <div class="container-fluid">
-        <!-- Brand/Logo -->
-        <a class="navbar-brand" href="/">eVALeBike</a>
+        <a class="eval-navbar-brand navbar-brand" th:href="@{/dashboard}">
+            <i class="bi bi-bicycle"></i> eVALeBike
+        </a>
 
-        <!-- Toggle Button for Mobile -->
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="eval-navbar-toggler navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#evalNavbarNav" aria-controls="evalNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Navbar Links -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <!-- Dashboard Link (Visible to all authenticated users) -->
-                <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/dashboard}">Dashboard</a>
-                </li>
+        <div class="collapse navbar-collapse" id="evalNavbarNav">
+            <ul class="eval-navbar-nav navbar-nav ms-auto">
 
-                <!-- Technicians Link (Visible to ADMIN and SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/technicians}">Technicians</a>
+                    <a class="eval-nav-link nav-link" th:href="@{/technicians}">
+                        <i class="bi bi-tools"></i> Technicians
+                    </a>
                 </li>
 
-                <!-- Bikes Link (Visible to all authenticated users) -->
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                    <a class="nav-link" th:href="@{/bikes}">Bikes</a>
+                    <a class="eval-nav-link nav-link" th:href="@{/bikes}">
+                        <i class="bi bi-bicycle"></i> Bikes
+                    </a>
                 </li>
 
-                <!-- Customers Link (Visible to ADMIN, SUPERADMIN, and TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN', 'TECHNICIAN')">
-                    <a class="nav-link" href="/bike-owners">Bike Owners</a>
+                    <a class="eval-nav-link nav-link" href="/bike-owners">
+                        <i class="bi bi-people"></i> Bike Owners
+                    </a>
                 </li>
 
-                <!-- Test-Benches Link (Visible to ADMIN, SUPERADMIN, and TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN', 'TECHNICIAN')">
-                    <a class="nav-link" href="/test-benches">Test-Benches</a>
+                    <a class="eval-nav-link nav-link" href="/test-benches">
+                        <i class="bi bi-clipboard2-check"></i> Test Benches
+                    </a>
                 </li>
 
-                <!-- Errors Link (Visible to ADMIN and SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN')">
-                    <a class="nav-link" href="/errors">Errors</a>
+                    <a class="eval-nav-link nav-link" href="/errors">
+                        <i class="bi bi-exclamation-triangle"></i> Errors
+                    </a>
                 </li>
 
-                <!-- Admins Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/admins}">Admins</a>
+                    <a class="eval-nav-link nav-link" th:href="@{/admins}">
+                        <i class="bi bi-shield-lock"></i> Admins
+                    </a>
                 </li>
 
-                <!-- Bike Shops Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" href="/bike-shops">Bike Shops</a>
+                    <a class="eval-nav-link nav-link" href="/bike-shops">
+                        <i class="bi bi-shop"></i> Bike Shops
+                    </a>
                 </li>
 
-                <!-- Logs Link (Visible only to SUPERADMIN) -->
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
-                    <a class="nav-link" th:href="@{/logs}">Logs</a>
+                    <a class="eval-nav-link nav-link" th:href="@{/logs}">
+                        <i class="bi bi-journal-text"></i> Logs
+                    </a>
                 </li>
 
-                <!-- New Test Link (Visible only to TECHNICIAN) -->
                 <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
-                    <a class="nav-link" href="/safety-check">New Test</a>
+                    <a class="eval-nav-link nav-link" href="/safety-check">
+                        <i class="bi bi-clipboard2-plus"></i> New Test
+                    </a>
                 </li>
 
-                <!-- Logout Link (Visible to all authenticated users) -->
+                <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
+                    <a class="eval-nav-link nav-link" href="/report">
+                        <i class="bi bi-arrow-bar-up"></i> Manual Test
+                    </a>
+                </li>
+
                 <li class="nav-item" sec:authorize="isAuthenticated()">
-                        <form th:action="@{/logout}" method="post">
-                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
-                            <button class= "nav-link" type="submit">Logout</button>
-                        </form>
+                    <form th:action="@{/logout}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <button class="eval-nav-link eval-logout-btn nav-link" type="submit">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
                 </li>
             </ul>
         </div>
     </div>
 </nav>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
