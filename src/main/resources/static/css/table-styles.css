@@ -12,7 +12,8 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, var(--light-color) 0%, var(--accent-color) 100%);
     min-height: 100vh;
-    padding: 20px;
+    /*padding: 20px;*/
+    overflow-x: hidden;
 }
 
 .data-dashboard-container {

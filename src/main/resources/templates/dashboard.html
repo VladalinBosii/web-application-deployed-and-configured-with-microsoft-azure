@@ -11,6 +11,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/dashboardStyle.css">
     <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
+
 </head>
 <body>
 <!-- Navbar Fragment -->
@@ -21,8 +23,8 @@
         <div class="row align-items-center">
             <!-- Hero Section for TECHNICIAN -->
             <div class="col-md-12 text-center" sec:authorize="hasRole('TECHNICIAN')">
-                <h1 class="display-4 mb-3 gradient-text">Hello, <span th:text="${technicianName}">Technician</span></h1>
-                <h2 class="lead mb-4">Current Bench: <span th:text="${benchId}"></span></h2>
+                <h1 class="display-4 mb-3 gradient-text">Technician Dashboard</h1>
+<!--                <h2 class="lead mb-4">Current Bench: <span th:text="${benchId}"></span></h2>-->
             </div>
             <!-- Hero Section for BIKEOWNER -->
             <div class="col-md-12 text-center" sec:authorize="hasRole('BIKEOWNER')">
