@@ -31,6 +31,8 @@ public abstract class Profile {
     private final List<BikeShop> bikeShops = new ArrayList<>();
 
     public void addBikeShop(BikeShop bikeShop) {
+        bikeShops.getFirst().getProfiles().remove(this);
+        bikeShops.removeFirst();
         bikeShops.add(bikeShop);
         bikeShop.getProfiles().add(this);
     }

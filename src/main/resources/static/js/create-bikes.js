@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("bikeForm");
     const messageDiv = document.getElementById("message");
@@ -22,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const response = await fetch("/api/bikes", {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json", [header]: token
                 },
                 body: JSON.stringify(bikeData)
             });

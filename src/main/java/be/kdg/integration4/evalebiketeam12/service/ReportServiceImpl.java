@@ -1,7 +1,9 @@
 package be.kdg.integration4.evalebiketeam12.service;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.*;
+import be.kdg.integration4.evalebiketeam12.repository.TestRepository;
 import be.kdg.integration4.evalebiketeam12.repository.TestResultRepository;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.BufferedReader;
@@ -17,9 +19,11 @@ import java.util.function.ToDoubleFunction;
 public class ReportServiceImpl implements ReportService {
     private final TestResultRepository testResultRepository;
     private List<TestMeasurementDto> cachedMeasurements;
+    private final TestRepository testRepository;
 
-    public ReportServiceImpl(TestResultRepository testResultRepository) {
+    public ReportServiceImpl(TestResultRepository testResultRepository, TestRepository testRepository) {
         this.testResultRepository = testResultRepository;
+        this.testRepository = testRepository;
     }
 
     //  manual upload (CSV)
@@ -81,6 +85,16 @@ public class ReportServiceImpl implements ReportService {
         ReportSummaryDto summary = buildSummary(dtos);
         TestResultSummaryDto generalInfo = convertSummaryToGeneral(summary);
         return new ReportDto(generalInfo, dtos);
+    }
+
+    @Override
+    public boolean isAuthorized(String testId) {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()){
+            case "ROLE_SUPERADMIN" -> true;
+            case "ROLE_ADMIN","ROLE_TECHNICIAN" -> testRepository.existsByIdAndEmployeeEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_BIKEOWNER" -> testRepository.existsByIdAndBikeOwnerEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> false;
+        };
     }
 
     // Shared logic

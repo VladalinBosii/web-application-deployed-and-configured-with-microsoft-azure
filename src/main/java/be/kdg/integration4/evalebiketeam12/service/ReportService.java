@@ -9,6 +9,7 @@ public interface ReportService {
     ReportDto getCachedReport();
     ReportSummaryDto generateSummaryReport();
     ReportDto loadReportFromDatabase(String testId);
+    boolean isAuthorized(String testId);
 }
 
 

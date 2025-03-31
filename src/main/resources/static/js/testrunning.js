@@ -1,3 +1,5 @@
+import {token, header} from './util/csrf.js'
+
 const urlParams = new URLSearchParams(window.location.search);
 const bikeId = urlParams.get('bikeId');
 
@@ -99,7 +101,7 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
     try {
         const response = await fetch('/api/tests', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json' , [header]: token},
             body: JSON.stringify(formData)
         });
 

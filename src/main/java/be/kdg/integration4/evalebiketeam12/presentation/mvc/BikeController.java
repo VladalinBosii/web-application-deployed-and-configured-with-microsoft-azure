@@ -60,6 +60,7 @@ public class BikeController {
     }
 
     @GetMapping("/bike-choice")
+    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public String TestBikes() {
         return "choose-bike-to-test";
     }}

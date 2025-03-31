@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 // registration-requests.js
 export function initializeRegistrationRequests() {
     const requestsModal = document.getElementById('registrationRequestsModal');
@@ -52,7 +53,10 @@ export function initializeRegistrationRequests() {
                 if (isApprove || isReject) {
                     const action = isApprove ? 'approve' : 'reject';
                     const response = await fetch(`/api/registration-requests/${requestId}/${action}`, {
-                        method: 'POST'
+                        method: 'POST',
+                        headers: {
+                            [header]: token
+                        }
                     });
 
                     if (response.ok) {
