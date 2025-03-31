@@ -6,4 +6,5 @@ import java.util.Optional;
 
 public interface ProfileService {
     Optional<Profile> addBikeShopEmployee(String email, String firstName, String lastName, String password, String role);
+    void deleteProfile(Long id);
 }

@@ -11,6 +11,7 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 
 public interface ProfileRequestMapper {
+    @Mapping(source = "profile.id", target = "profileId")
     @Mapping(source = "profile.email", target = "email")
     @Mapping(source = "profile.firstName", target = "firstName")
     @Mapping(source = "profile.lastName", target = "lastName")
