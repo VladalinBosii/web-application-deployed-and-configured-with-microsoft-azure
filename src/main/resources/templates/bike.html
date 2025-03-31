@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <title><!DOCTYPE html>
@@ -9,53 +9,125 @@
         <title>Bike Details</title>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/bike-details.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
+
 </head>
 <body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
-<div class="container mt-4">
-    <h2 class="text-center mb-4">Bike Details</h2>
+<div class="container py-4">
+    <div class="bike-header text-center">
+        <h1 class="display-4 fw-bold mb-3" th:text="${bike.brand} + ' ' + ${bike.type}"></h1>
+        <div class="d-flex justify-content-center gap-3">
+            <span class="spec-badge" th:text="${bike.engineType}"></span>
+            <span class="spec-badge" th:text="${bike.powertrain}"></span>
+            <span class="spec-badge" th:text="${bike.enginePowerMax} + 'W Max'"></span>
+        </div>
+    </div>
+
     <div class="row">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title text-primary" th:text="${bike.brand} + ' ' + ${bike.type}"></h4>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Chassis Number:</strong> <span th:text="${bike.chassisNumber}"></span></li>
-                        <li class="list-group-item"><strong>Production Date:</strong> <span th:text="${bike.productionDate}"></span></li>
-                        <li class="list-group-item"><strong>Mileage:</strong> <span th:text="${bike.mileage} + ' km'"></span></li>
-                        <li class="list-group-item"><strong>Accu Capacity:</strong> <span th:text="${bike.accuCapacity} + ' Ah'"></span></li>
-                        <li class="list-group-item"><strong>Bike Size:</strong> <span th:text="${bike.bikeSize}"></span></li>
-                        <li class="list-group-item"><strong>Gear Type:</strong> <span th:text="${bike.gearType}"></span></li>
-                        <li class="list-group-item"><strong>Engine Type:</strong> <span th:text="${bike.engineType}"></span></li>
-                        <li class="list-group-item"><strong>Powertrain:</strong> <span th:text="${bike.powertrain}"></span></li>
-                        <li class="list-group-item"><strong>Max Support:</strong> <span th:text="${bike.maxSupport} + ' %'"></span></li>
-                        <li class="list-group-item"><strong>Engine Power (Max):</strong> <span th:text="${bike.enginePowerMax} + ' W'"></span></li>
-                        <li class="list-group-item"><strong>Engine Power (Nominal):</strong> <span th:text="${bike.enginePowerNominal} + ' W'"></span></li>
-                        <li class="list-group-item"><strong>Engine Torque:</strong> <span th:text="${bike.engineTorque} + ' Nm'"></span></li>
-                    </ul>
+        <div class="col-lg-8">
+            <div class="bike-card mb-4">
+                <div class="card-header">Technical Specifications</div>
+                <div class="card-body p-0">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <span class="detail-label">Chassis Number:</span>
+                                    <span class="float-end" th:text="${bike.chassisNumber}"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Production Date:</span>
+                                    <span class="float-end" th:text="${bike.productionDate}"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Mileage:</span>
+                                    <span class="float-end" th:text="${bike.mileage} + ' km'"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Accu Capacity:</span>
+                                    <span class="float-end" th:text="${bike.accuCapacity} + ' Ah'"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Bike Size:</span>
+                                    <span class="float-end" th:text="${bike.bikeSize}"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Gear Type:</span>
+                                    <span class="float-end" th:text="${bike.gearType}"></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+
+                                <li class="list-group-item">
+                                    <span class="detail-label">Engine Type:</span>
+                                    <span class="float-end" th:text="${bike.engineType}"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Powertrain:</span>
+                                    <span class="float-end" th:text="${bike.powertrain}"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Max Support:</span>
+                                    <span class="float-end" th:text="${bike.maxSupport} + ' %'"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Engine Power (Max):</span>
+                                    <span class="float-end" th:text="${bike.enginePowerMax} + ' W'"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Engine Power (Nominal):</span>
+                                    <span class="float-end" th:text="${bike.enginePowerNominal} + ' W'"></span>
+                                </li>
+                                <li class="list-group-item">
+                                    <span class="detail-label">Engine Torque:</span>
+                                    <span class="float-end" th:text="${bike.engineTorque} + ' Nm'"></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="card border-primary">
-                <div class="card-header bg-primary text-white">Owner Information</div>
+
+        <div class="col-lg-4">
+            <div class="owner-card mb-4">
+                <div class="card-header">Owner Information</div>
                 <div class="card-body">
-                    <p class="card-text"><strong>Name:</strong> <span th:text="${bike.ownerFirstName} + ' ' + ${bike.ownerLastName}"></span></p>
-                    <p class="card-text"><strong>Email:</strong> <span th:text="${bike.email}"></span></p>
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="owner-avatar">
+                            <span class="avatar-initials" th:text="${bike.ownerFirstName.substring(0,1)} + ${bike.ownerLastName.substring(0,1)}"></span>
+                        </div>
+                        <div class="ms-3">
+                            <h5 class="mb-0" th:text="${bike.ownerFirstName} + ' ' + ${bike.ownerLastName}"></h5>
+                            <small class="text-muted">Bike Owner</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6 class="detail-label mb-2">Contact Information</h6>
+                        <p class="mb-1">
+                            <i class="bi bi-envelope me-2"></i>
+                            <span th:text="${bike.email}"></span>
+                        </p>
+                    </div>
+
+                    <div class="mt-4" sec:authorize="hasAnyRole('TECHNICIAN')">
+                        <button class="btn contact-owner-btn w-100">Contact Owner</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
     <div class="text-center mt-4">
 <!--        ADD GO BACK BUTTON LATER-->
     </div>
-</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html></title>
-</head>
-<body>
-
-</body>
-</html>

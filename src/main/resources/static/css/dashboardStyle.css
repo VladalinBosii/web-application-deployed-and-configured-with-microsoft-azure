@@ -3,11 +3,12 @@
     --secondary: rgb(179, 216, 168);
     --accent: rgb(251, 255, 228);
     --dark: rgb(163, 209, 198);
+
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--dark) 100%);
     overflow-x: hidden;
 }
 
@@ -18,7 +19,7 @@ body {
 }
 
 .dashboard-hero {
-    height: 50vh;
+    height: 30vh;
     background: linear-gradient(45deg, var(--primary) 0%, var(--dark) 100%);
     clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
     padding-top: 80px;
@@ -82,6 +83,77 @@ footer {
 .btn-primary-custom:hover {
     background: var(--dark);
 }
+/* Add these new styles without modifying existing ones */
+.bike-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.bike-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.bike-card .card-body {
+    padding: 1.5rem;
+}
+
+.bike-card .card-title {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 0.5rem;
+}
+
+.bike-card .card-text {
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.bike-card .btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+}
+
+.bike-card .btn-primary:hover {
+    background-color: var(--dark);
+    border-color: var(--dark);
+}
+
+.page-header {
+    color: var(--primary);
+    position: relative;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.page-header:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+}
+
+.bike-feature-icon {
+    color: var(--primary);
+    margin-right: 0.5rem;
+}
+
+/*for reports-overview page*/
+
 
 @media (max-width: 768px) {
     .dashboard-hero {
