@@ -27,6 +27,8 @@ public class Test {
     private TestBench testBench;
     @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
+    @Embedded
+    private BikeCondition bikeCondition;
 
 }
 
