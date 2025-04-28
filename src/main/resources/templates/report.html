@@ -3,33 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <thymeleaf th:replace="~{fragments/csrf :: csrf}"></thymeleaf>
-    <title>Test Report Visualization</title>
+    <title>Auto-Generated Test Report</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/js/report.js" defer type="module"></script>
+    <script src="/js/report.js" defer></script>
     <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
-    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
-
 
 </head>
-<body class="asdf">
+<body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
-
 <div class="container mt-4">
-    <h2>Visualize Test Report</h2>
-    <form id="reportForm" action="#" method="post" enctype="multipart/form-data">
-        <div class="mb-3">
-            <label for="file" class="form-label">Upload CSV Report</label>
-            <input type="file" id="file" name="file" class="form-control" accept=".csv" required>
-        </div>
-        <button type="submit" class="green-button-btn-primary">Visualize Report</button>
-    </form>
-    <div id="reportVisualization" class="mt-4"></div>
+    <h2>Auto-Generated Test Report</h2>
+    <p class="text-muted">This report is generated automatically from data in the DB.</p>
+    <div id="autoReportVisualization" class="mt-4"></div>
 </div>
-<div th:replace="~{fragments/footer :: footer}"></div>
-
 </body>
 </html>
-
-

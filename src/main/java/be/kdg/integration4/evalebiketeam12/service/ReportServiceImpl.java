@@ -14,7 +14,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
-
+// TODO use actual class instead of dto
 @Service
 public class ReportServiceImpl implements ReportService {
     private final TestResultRepository testResultRepository;
@@ -50,7 +50,7 @@ public class ReportServiceImpl implements ReportService {
     @Override
     public ReportDto loadReportFromDatabase(String testId) {
         //  Query results from DB
-        List<TestResult> dbResults = testResultRepository.findByTest_TestId(testId);
+        List<TestResult> dbResults = testResultRepository.findByTestId(testId);
         if (dbResults.isEmpty()) {
             throw new RuntimeException("No test results found for test ID: " + testId);
         }

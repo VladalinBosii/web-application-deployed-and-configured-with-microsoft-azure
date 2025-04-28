@@ -1,6 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
-import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -19,8 +18,6 @@ public class Test {
     private LocalDateTime savedAt;
     @OneToMany(mappedBy = "test", cascade = CascadeType.REMOVE, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<TestResult> results = new ArrayList<>();
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "test")
-    private final List<TestBenchError> errors = new ArrayList<>();
     @ManyToOne(fetch = FetchType.LAZY)
     private Bike bike;
     @ManyToOne(fetch = FetchType.LAZY)
