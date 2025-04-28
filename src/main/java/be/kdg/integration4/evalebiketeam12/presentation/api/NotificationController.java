@@ -2,23 +2,20 @@ package be.kdg.integration4.evalebiketeam12.presentation.api;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.service.BikeService;
-import be.kdg.integration4.evalebiketeam12.service.EmailNotificationServiceImpl;
-import jakarta.validation.constraints.Email;
+import be.kdg.integration4.evalebiketeam12.service.EmailNotificationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Optional;
-
 @RestController
 @RequestMapping("/api/notifyUser")
 public class NotificationController {
 
-    private final EmailNotificationServiceImpl emailService;
+    private final EmailNotificationService emailService;
     private final BikeService bikeService;
 
-    public NotificationController(EmailNotificationServiceImpl emailService, BikeService bikeService) {
+    public NotificationController(EmailNotificationService emailService, BikeService bikeService) {
         this.emailService = emailService;
         this.bikeService = bikeService;
     }

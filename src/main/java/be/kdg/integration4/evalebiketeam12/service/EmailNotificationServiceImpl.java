@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class EmailNotificationServiceImpl {
+public class EmailNotificationServiceImpl implements EmailNotificationService {
 
     private final JavaMailSender mailSender;
 
@@ -14,6 +14,7 @@ public class EmailNotificationServiceImpl {
         this.mailSender = mailSender;
     }
 
+    @Override
     public void sendReportMail(String userEmail, String userName, String testId) {
 
         SimpleMailMessage msg = new SimpleMailMessage();

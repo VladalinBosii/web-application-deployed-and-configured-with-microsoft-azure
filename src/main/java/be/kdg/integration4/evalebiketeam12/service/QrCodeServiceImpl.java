@@ -12,8 +12,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 @Service
-public class QrCodeServiceImpl {
+public class QrCodeServiceImpl implements QrCodeService {
 
+    @Override
     public byte[] generateQRCodeImage(String text, int width, int height)
             throws WriterException, IOException {
         BitMatrix matrix = new MultiFormatWriter()

@@ -1,5 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.presentation.mvc;
-import be.kdg.integration4.evalebiketeam12.service.QrCodeServiceImpl;
+import be.kdg.integration4.evalebiketeam12.service.QrCodeService;
 import com.google.zxing.WriterException;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,10 +17,10 @@ import java.nio.charset.StandardCharsets;
 @Controller
 public class QrController {
 
-    private final QrCodeServiceImpl qrService;
+    private final QrCodeService qrService;
 
     @Autowired
-    public QrController(QrCodeServiceImpl qrService) {
+    public QrController(QrCodeService qrService) {
         this.qrService = qrService;
     }
 
