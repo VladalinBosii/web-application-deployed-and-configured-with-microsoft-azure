@@ -12,7 +12,7 @@ const reportForm = document.getElementById("reportForm");
         const formData = new FormData(reportForm);
 
         try {
-            const uploadResponse = await fetch("/api/reports/visualize", {
+            const uploadResponse = await fetch("/api/csv-reports", {
                 method: "POST",
                 headers: {
                     [header]:token
@@ -24,7 +24,7 @@ const reportForm = document.getElementById("reportForm");
                 throw new Error(`Upload failed with status ${uploadResponse.status}`);
             }
 
-            const summaryResponse = await fetch("/api/reports/current");
+            const summaryResponse = await fetch("/api/csv-reports");
             if (!summaryResponse.ok) {
                 throw new Error("Failed to fetch report summary.");
             }

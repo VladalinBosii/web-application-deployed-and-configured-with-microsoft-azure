@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         //  Fetch the DB-based ReportDto for this testId
-        const response = await fetch(`/api/reports/db?testId=${testId}`);
+        const response = await fetch(`/api/reports?testId=${testId}`);
         if (!response.ok) {
             throw new Error(`Error loading auto-report: ${response.status}`);
         }

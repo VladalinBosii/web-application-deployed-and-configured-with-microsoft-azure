@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
-
 public class TestController {
     @GetMapping("/safety-check")
     @PreAuthorize("hasRole('ROLE_TECHNICIAN') and (@bikeServiceJpa.isAuthorized(#bikeId))")

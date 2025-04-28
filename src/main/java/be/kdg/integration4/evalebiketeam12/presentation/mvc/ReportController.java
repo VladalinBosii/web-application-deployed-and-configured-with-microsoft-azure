@@ -20,8 +20,8 @@ public class ReportController {
     }
 
     @GetMapping("/reports")
-    public String reportsOverviewPage() {
-        return "reports-overview";
+    public String showReports() {
+        return "reports";
     }
 
 }

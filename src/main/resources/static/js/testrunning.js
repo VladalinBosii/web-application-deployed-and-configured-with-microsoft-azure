@@ -99,7 +99,7 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
     };
 
     try {
-        const response = await fetch('/api/tests', {
+        const response = await fetch('/api/tests-api', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' , [header]: token},
             body: JSON.stringify(formData)
@@ -139,7 +139,7 @@ async function startPolling(testId) {
 
     const timerInterval = setInterval(async () => {
         try {
-            const response = await fetch(`/api/tests/${testId}`);
+            const response = await fetch(`/api/tests-api/${testId}`);
             if (!response.ok) {
                 throw new Error(`Failed to fetch test status: ${response.status}`);
             }
@@ -163,7 +163,11 @@ async function startPolling(testId) {
 
 async function downloadReport(testId) {
     try {
-        const response = await fetch(`/api/tests/${testId}/report`);
+        const save = await fetch(`/api/tests-api/${testId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' , [header]: token}
+        });
+        const response = await fetch(`/api/csvs/${testId}`);
         if (!response.ok) {
             throw new Error('Failed to download report');
         }
@@ -206,7 +210,7 @@ function showVisualizeButton(testId) {
             Visualize Test Report (Manual CSV Upload)
         </button>
         <!--  auto approach -->
-        <button class="btn btn-primary-custom btn-lg text-white" onclick="window.location.href='/auto-report?testId=${testId}'">
+        <button class="btn btn-primary-custom btn-lg text-white" onclick="window.location.href='/report?testId=${testId}'">
             Automatically Generate Report
         </button>
     `;
