@@ -10,7 +10,7 @@ import java.util.List;
 public interface TestResultRepository extends JpaRepository<TestResult, Long> {
 
     @Query("SELECT r FROM TestResult r WHERE r.test.testId = :testId ORDER BY r.timestamp ASC")
-    List<TestResult> findByTest_TestId(@Param("testId") String testId);
+    List<TestResult> findByTestId(@Param("testId") String testId);
 
 }
 
