@@ -1,3 +1,4 @@
+import {token, header} from './util/csrf.js'
 window.onload = async function() {
     try {
         const response = await fetch("/api/test-overview");
@@ -37,13 +38,62 @@ window.onload = async function() {
               <td class="action-cell">
                 <a class="data-dashboard-btn-primary data-dashboard-btn-table" href="/report?testId=${test.testId}">
                   <i class="bi bi-eye-fill"></i> View
-                </a>
+                </a>  
+                                
+                <button
+                  class="data-dashboard-btn-primary data-dashboard-btn-table notify-btn"
+                  data-test-id="${test.testId}">
+                  <i class="bi bi-envelope-fill"></i> Notify
+                </button>   
               </td>
             </tr>`;
         }
 
         html += "</tbody></table></div>";
         container.innerHTML = html;
+
+        container.addEventListener('click', async e => {
+            const btn = e.target.closest('.notify-btn');
+            if (!btn) return;
+
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = `Notifying <span class="spinner-border spinner-border-sm"></span>`;
+
+            // now these will be defined
+            const testId = "123";
+            const userMail = "ivanivko852@gmail.com";
+            const userName = "ivan";
+
+            try {
+                const resp = await fetch(
+                    // `/api/notifyUser/${encodeURIComponent(testId)}`,
+                    `/api/notifyUser/${encodeURIComponent(userMail)}/${encodeURIComponent(userName)}/${encodeURIComponent(testId)}`,
+                    {
+                        method: 'POST',
+                        headers: {
+                            "Content-Type": "application/json", [header]: token
+                        }
+                    }
+                );
+
+                if (resp.ok) {
+                    btn.innerHTML = '✅ Notified';
+                } else if (resp.status === 429) {
+                    const msg = await resp.text();
+                    alert('⏱ Too many requests:\n' + msg);
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="bi bi-envelope-fill"></i> Notify`;
+                } else {
+                    throw new Error(`Status ${resp.status}`);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('❌ Error sending email.');
+                btn.disabled = false;
+                btn.innerHTML = `<i class="bi bi-envelope-fill"></i> Notify`;
+            }
+        })
     } catch (err) {
         console.error(err);
         document.getElementById("testTableContainer").innerHTML =

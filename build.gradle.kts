@@ -60,6 +60,10 @@ dependencies {
     implementation("org.reflections:reflections:0.10.2")
     implementation ("com.opencsv:opencsv:5.7.1")
 
+    //emailing
+    implementation("org.springframework.boot:spring-boot-starter-mail")
+
+
 }
 
 tasks.withType<Test> {
