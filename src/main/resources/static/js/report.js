@@ -159,4 +159,10 @@ function createRidePerformanceBarChart(canvasId, summary) {
             }
         }
     });
+    document
+        .getElementById('generateQr')
+        .addEventListener('click', () => {
+            const current = encodeURIComponent(window.location.href);
+            window.open(`/print-qrcode?url=${current}`, '_blank');
+        });
 }

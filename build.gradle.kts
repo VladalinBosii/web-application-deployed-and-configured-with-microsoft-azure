@@ -63,6 +63,10 @@ dependencies {
     //emailing
     implementation("org.springframework.boot:spring-boot-starter-mail")
 
+    //QR-generation
+    implementation ("com.google.zxing:core:3.5.1")
+    implementation ("com.google.zxing:javase:3.5.1")
+
 
 }
 
