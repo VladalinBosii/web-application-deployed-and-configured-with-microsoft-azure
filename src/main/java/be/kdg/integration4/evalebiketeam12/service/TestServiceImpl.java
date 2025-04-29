@@ -17,6 +17,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Transactional
 @Service
@@ -99,5 +100,20 @@ public class TestServiceImpl implements TestService {
             case "ROLE_BIKEOWNER" -> testRepository.findAllTestOverviewsByOwnerEmail(SecurityContextHolder.getContext().getAuthentication().getName());
             default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next());
         };
+    }
+
+    @Override
+    public boolean isAuthorized(String testId) {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()){
+            case "ROLE_SUPERADMIN" -> true;
+            case "ROLE_ADMIN","ROLE_TECHNICIAN" -> testRepository.existsByIdAndEmployeeEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_BIKEOWNER" -> testRepository.existsByIdAndBikeOwnerEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> false;
+        };
+    }
+
+    @Override
+    public Optional<Test> getTest(String testId) {
+        return testRepository.findById(testId);
     }
 }
