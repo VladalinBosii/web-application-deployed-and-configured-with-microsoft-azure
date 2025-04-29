@@ -27,5 +27,45 @@ public class Test {
     @Embedded
     private BikeCondition bikeCondition;
 
+    public Double maxEnginePower() {
+        return results.stream()
+                .mapToDouble(TestResult::getEnginePowerWatt)
+                .max()
+                .orElse(0.0);
+    }
+
+    public Double maxRollTorque(){
+        return results.stream()
+                .mapToDouble(TestResult::getRollTorque)
+                .max()
+                .orElse(0.0);
+    }
+    public Double maxSupport(){
+        double maxPowerMeasured = results.stream()
+                .mapToDouble(TestResult::getEnginePowerWatt)
+                .max()
+                .orElse(0.0);
+        return bike.getBikeModel().getMaxSupport() - (bike.getBikeModel().getMaxSupport()/maxPowerMeasured);
+    }
+
+    public Double maxWheelPower(){
+        return results.stream()
+                .mapToDouble(TestResult::getWheelPowerWatt)
+                .max()
+                .orElse(0.0);
+    }
+
+    public int getScoreTestProcedures(){
+        //engine power dev
+        double enginePowerDeviation = Math.abs((maxEnginePower()-bike.getBikeModel().getEnginePowerMax())/bike.getBikeModel().getEnginePowerMax())*100;
+        //roll Torque dev
+        double rollTorqueDeviation = Math.abs((maxRollTorque()-bike.getBikeModel().getEngineTorque())/bike.getBikeModel().getEngineTorque())*100;
+        //max support dev
+        double maxSupportDeviation =  Math.abs((maxSupport()-bike.getBikeModel().getMaxSupport())/bike.getBikeModel().getMaxSupport())*100;
+        //max wheel power dev
+        //double maxWheelPowerDeviation =  Math.abs((maxWheelPower()-bike.getBikeModel().get)/bike.getBikeModel().getEngineTorque())*100;
+        return 0;
+    }
+
 }
 

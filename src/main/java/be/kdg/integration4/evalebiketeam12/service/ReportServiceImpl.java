@@ -1,4 +1,5 @@
 package be.kdg.integration4.evalebiketeam12.service;
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.*;
 import be.kdg.integration4.evalebiketeam12.repository.TestRepository;
@@ -18,7 +19,7 @@ import java.util.function.ToDoubleFunction;
 @Service
 public class ReportServiceImpl implements ReportService {
     private final TestResultRepository testResultRepository;
-    private List<TestMeasurementDto> cachedMeasurements;
+    private List<TestResult> cachedMeasurements;
     private final TestRepository testRepository;
 
     public ReportServiceImpl(TestResultRepository testResultRepository, TestRepository testRepository) {
@@ -33,13 +34,15 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
-    public ReportDto getCachedReport() {
+    public Test getCachedReport() {
         // Return a raw report with generalInfo = null
-        return new ReportDto(null, cachedMeasurements);
+        Test test = new Test();
+        test.setResults(cachedMeasurements);
+        return test;
     }
 
     @Override
-    public ReportSummaryDto generateSummaryReport() {
+    public Test generateSummaryReport() {
         if (cachedMeasurements == null || cachedMeasurements.isEmpty()) {
             throw new IllegalStateException("No cached report available.");
         }
@@ -48,7 +51,7 @@ public class ReportServiceImpl implements ReportService {
 
     // Automatic generation (DB)
     @Override
-    public ReportDto loadReportFromDatabase(String testId) {
+    public Test loadReportFromDatabase(String testId) {
         //  Query results from DB
         List<TestResult> dbResults = testResultRepository.findByTestId(testId);
         if (dbResults.isEmpty()) {
@@ -158,8 +161,8 @@ public class ReportServiceImpl implements ReportService {
         return (voltageScore * 0.4 + tempScore * 0.3 + currentScore * 0.3) * 100;
     }
 
-    private List<TestMeasurementDto> parseCsvMeasurements(MultipartFile file) throws Exception {
-        List<TestMeasurementDto> measurements = new ArrayList<>();
+    private List<TestResult> parseCsvMeasurements(MultipartFile file) throws Exception {
+        List<TestResult> measurements = new ArrayList<>();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS");
 
         try (InputStream is = file.getInputStream();
@@ -182,29 +185,29 @@ public class ReportServiceImpl implements ReportService {
                     String timestampText = values[0].trim().replace("\"", "");
                     LocalDateTime timestamp = LocalDateTime.parse(timestampText, formatter);
 
-                    TestMeasurementDto tm = new TestMeasurementDto(
-                            timestamp,
-                            Double.parseDouble(values[1].trim()),
-                            Double.parseDouble(values[2].trim()),
-                            Double.parseDouble(values[3].trim()),
-                            Double.parseDouble(values[4].trim()),
-                            Boolean.parseBoolean(values[5].trim()),
-                            Integer.parseInt(values[6].trim()),
-                            Double.parseDouble(values[7].trim()),
-                            Double.parseDouble(values[8].trim()),
-                            Integer.parseInt(values[9].trim()),
-                            Integer.parseInt(values[10].trim()),
-                            Double.parseDouble(values[11].trim()),
-                            Double.parseDouble(values[12].trim()),
-                            Double.parseDouble(values[13].trim()),
-                            Double.parseDouble(values[14].trim()),
-                            Double.parseDouble(values[15].trim()),
-                            Double.parseDouble(values[16].trim()),
-                            Double.parseDouble(values[17].trim()),
-                            Integer.parseInt(values[18].trim()),
-                            Boolean.parseBoolean(values[19].trim())
-                    );
-                    measurements.add(tm);
+                    TestResult ts = new TestResult();
+                    ts.setTimestamp(timestamp);
+                    ts.setBatteryVoltage(Double.parseDouble(values[1].trim()));
+                    ts.setBatteryCurrent(Double.parseDouble(values[2].trim()));
+                    ts.setBatteryCapacity(Double.parseDouble(values[3].trim()));
+                    ts.setBatteryTemperatureCelsius(Double.parseDouble(values[4].trim()));
+                    ts.setChargeStatus(Boolean.parseBoolean(values[5].trim()));
+                    ts.setAssistanceLevel(Integer.parseInt(values[6].trim()));
+                    ts.setTorqueCrankNm(Double.parseDouble(values[7].trim()));
+                    ts.setBikeWheelSpeedKmh(Double.parseDouble(values[8].trim()));
+                    ts.setCadanceRpm(Integer.parseInt(values[9].trim()));
+                    ts.setEngineRpm(Integer.parseInt(values[10].trim()));
+                    ts.setEnginePowerWatt(Double.parseDouble(values[11].trim()));
+                    ts.setWheelPowerWatt(Double.parseDouble(values[12].trim()));
+                    ts.setRollTorque(Double.parseDouble(values[13].trim()));
+                    ts.setLoadcellN(Double.parseDouble(values[14].trim()));
+                    ts.setRolHz(Double.parseDouble(values[15].trim()));
+                    ts.setHorizontalInclination(Double.parseDouble(values[16].trim()));
+                    ts.setVerticalInclination(Double.parseDouble(values[17].trim()));
+                    ts.setLoadPower(Integer.parseInt(values[18].trim()));
+                    ts.setStatusPlug(Boolean.parseBoolean(values[19].trim()));
+
+                    measurements.add(ts);
 
                 } catch (Exception e) {
                     e.printStackTrace();
