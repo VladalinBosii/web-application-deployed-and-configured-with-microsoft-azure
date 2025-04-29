@@ -45,4 +45,6 @@ public class BikeCondition {
     private FunctionalCondition headLights;
     private FunctionalCondition frontBreak;
     private FunctionalCondition saddleSuspension;
+
+    private String comment;
 }

@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.domain.Bikemanagement;
 
+import be.kdg.integration4.evalebiketeam12.domain.Errors.TestBenchError;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
