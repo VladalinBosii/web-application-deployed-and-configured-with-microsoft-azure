@@ -45,12 +45,6 @@
                     </a>
                 </li>
 
-                <li class="nav-item" sec:authorize="hasAnyRole('ADMIN', 'SUPERADMIN')">
-                    <a class="eval-nav-link nav-link" href="/errors">
-                        <i class="bi bi-exclamation-triangle"></i> Errors
-                    </a>
-                </li>
-
                 <li class="nav-item" sec:authorize="hasRole('SUPERADMIN')">
                     <a class="eval-nav-link nav-link" th:href="@{/admins}">
                         <i class="bi bi-shield-lock"></i> Admins
@@ -70,13 +64,13 @@
                 </li>
 
                 <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
-                    <a class="eval-nav-link nav-link" href="/safety-check">
+                    <a class="eval-nav-link nav-link" href="/bike-choice">
                         <i class="bi bi-clipboard2-plus"></i> New Test
                     </a>
                 </li>
 
                 <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
-                    <a class="eval-nav-link nav-link" href="/report">
+                    <a class="eval-nav-link nav-link" href="/csv-report">
                         <i class="bi bi-arrow-bar-up"></i> Manual Test
                     </a>
                 </li>

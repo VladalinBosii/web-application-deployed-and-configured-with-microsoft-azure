@@ -1,51 +1,54 @@
-document.addEventListener("DOMContentLoaded", async () => {
-    //  Extract testId from the query string
-    const urlParams = new URLSearchParams(window.location.search);
-    const testId = urlParams.get("testId");
+import {token, header} from './util/csrf.js'
 
-    if (!testId) {
-        alert("No testId provided!");
-        return;
-    }
-
-    try {
-        //  Fetch the DB-based ReportDto for this testId
-        const response = await fetch(`/api/reports/db?testId=${testId}`);
-        if (!response.ok) {
-            throw new Error(`Error loading auto-report: ${response.status}`);
+const reportForm = document.getElementById("reportForm");
+    reportForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fileInput = document.getElementById("file");
+        if (!fileInput.files[0]) {
+            alert("Please select a file first!");
+            return;
         }
-        const reportDto = await response.json();
-        displayAutoReport(reportDto);
-    } catch (err) {
-        console.error(err);
-        alert("Failed to load auto-generated report. Check console.");
-    }
-});
 
-function displayAutoReport(reportDto) {
-    const container = document.getElementById("autoReportVisualization");
-    const summary = reportDto.generalInfo;
-    const measurements = reportDto.measurements;
-    if (!summary || !measurements) {
-        container.innerHTML = `<p>Incomplete data returned from server.</p>`;
-        return;
-    }
+        const formData = new FormData(reportForm);
+
+        try {
+            const uploadResponse = await fetch("/api/csv-reports", {
+                method: "POST",
+                headers: {
+                    [header]:token
+                },
+                body: formData
+            });
+
+            if (!uploadResponse.ok) {
+                throw new Error(`Upload failed with status ${uploadResponse.status}`);
+            }
+
+            const summaryResponse = await fetch("/api/csv-reports");
+            if (!summaryResponse.ok) {
+                throw new Error("Failed to fetch report summary.");
+            }
+            const summary = await summaryResponse.json();
+
+            displayReport(summary);
+        } catch (error) {
+            alert("An error occurred. See console for details.");
+        }
+});
+function displayReport(data) {
+    const container = document.getElementById("reportVisualization");
     container.innerHTML = `
         <div class="mt-4">
-          <h5>Auto-Generated Report (DB-based)</h5>
-          <p><strong>Bike Health Score:</strong> 
-             <span id="bikeHealthScore">${Number(summary.bikeHealthScore ?? 0).toFixed(0)}</span>%</p>
-          <p><strong>Battery Health Score:</strong> 
-             <span id="batteryHealthScore">${Number(summary.batteryHealthScore ?? 0).toFixed(0)}</span>%</p>
+          <h5>Report Metrics</h5>
+          <p>Bike Health Score: <span id="bikeHealthScore">${Number(data.bikeHealthScore ?? 0).toFixed(0)}</span>%</p>
+          <p>Battery Health Score: <span id="batteryHealthScore">${Number(data.batteryHealthScore ?? 0).toFixed(0)}</span>%</p>
           <hr>
           <h5>Average Measurements</h5>
-          <p>Avg Battery Voltage: <span id="avgBatteryVoltage">${Number(summary.avgBatteryVoltage ?? 0).toFixed(2)}</span> V</p>
-          <p>Avg Battery Current: <span id="avgBatteryCurrent">${Number(summary.avgBatteryCurrent ?? 0).toFixed(2)}</span> A</p>
-          <p>Avg Battery Temperature: <span id="avgBatteryTemperature">${Number(summary.avgBatteryTemperature ?? 0).toFixed(2)}</span> °C</p>
-          <p>Avg Engine Power: <span id="avgEnginePower">${Number(summary.avgEnginePower ?? 0).toFixed(2)}</span> W</p>
+          <p>Average Battery Voltage: <span id="avgBatteryVoltage">${Number(data.avgBatteryVoltage ?? 0).toFixed(2)}</span> V</p>
+          <p>Average Battery Current: <span id="avgBatteryCurrent">${Number(data.avgBatteryCurrent ?? 0).toFixed(2)}</span> A</p>
+          <p>Average Battery Temperature: <span id="avgBatteryTemperature">${Number(data.avgBatteryTemperature ?? 0).toFixed(2)}</span> °C</p>
+          <p>Average Engine Power: <span id="avgEnginePower">${Number(data.avgEnginePower ?? 0).toFixed(2)}</span> W</p>
         </div>
-
-        <!-- Gauges -->
         <div class="row mt-4">
           <div class="col-md-6 text-center">
             <canvas id="batteryGauge"></canvas>
@@ -60,16 +63,16 @@ function displayAutoReport(reportDto) {
           </div>
         </div>
     `;
-    createSegmentedGaugeChart("batteryGauge", summary.batteryHealthScore, "Battery Health");
-    createSegmentedGaugeChart("bikeGauge", summary.bikeHealthScore, "Bike Health");
+    createSegmentedGaugeChart("batteryGauge", data.batteryHealthScore, "Battery Health");
+    createSegmentedGaugeChart("bikeGauge", data.bikeHealthScore, "Bike Health");
+
     createRidePerformanceBarChart("rideBarChart", {
-        avgBikeWheelSpeed: summary.avgBikeWheelSpeed ?? 0,
-        avgWheelPower: summary.avgWheelPower ?? 0
+        avgBikeWheelSpeed: data.avgBikeWheelSpeed ?? 0,
+        avgWheelPower: data.avgWheelPower ?? 0
     });
 }
 function createSegmentedGaugeChart(canvasId, value, chartTitle) {
     const ctx = document.getElementById(canvasId).getContext("2d");
-
     const totalSegments = 10;
     const dataValues = new Array(totalSegments).fill(1);
     const filledSegments = Math.floor((value / 100) * totalSegments);
@@ -107,29 +110,26 @@ function createSegmentedGaugeChart(canvasId, value, chartTitle) {
 
     new Chart(ctx, config);
 }
-
 function centerTextPlugin(gaugeValue) {
+    const valueToDisplay = typeof gaugeValue !== "undefined" ? gaugeValue : 0;
     return {
         id: "centerTextPlugin",
         afterDraw(chart) {
             const { ctx, chartArea } = chart;
             const centerX = (chartArea.left + chartArea.right) / 2;
             const centerY = (chartArea.top + chartArea.bottom) / 2;
-
             ctx.save();
             ctx.fillStyle = "#333";
             ctx.font = "bold 40px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(gaugeValue.toFixed(0), centerX, centerY);
+            ctx.fillText(valueToDisplay.toFixed(0), centerX, centerY);
             ctx.restore();
         }
     };
 }
-
 function createRidePerformanceBarChart(canvasId, summary) {
     const ctx = document.getElementById(canvasId).getContext("2d");
-
     const labels = ["Wheel Speed (km/h)", "Wheel Power (W)"];
     const values = [summary.avgBikeWheelSpeed, summary.avgWheelPower];
 

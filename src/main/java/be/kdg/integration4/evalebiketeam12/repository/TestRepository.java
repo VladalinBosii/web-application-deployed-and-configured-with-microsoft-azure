@@ -8,14 +8,13 @@ import java.util.List;
 
 public interface TestRepository extends JpaRepository<Test, String> {
     @Query("""
-            SELECT new be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto(
+       SELECT
            t.testId,
            CONCAT(tech.firstName, ' ', tech.lastName),
            CONCAT(owner.firstName, ' ', owner.lastName),
            CONCAT(model.brand, ' ', model.type),
            shop.name,
            t.savedAt
-       )
        FROM Test t
        JOIN t.technician tech
        JOIN t.bike b
@@ -25,17 +24,16 @@ public interface TestRepository extends JpaRepository<Test, String> {
        JOIN bench.bikeShop shop
        ORDER BY t.savedAt DESC
     """)
-    List<TestOverviewDto> findAllTestOverviews();
+    List<Test> findAllTestOverviews();
 
     @Query("""
-            SELECT new be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto(
+       SELECT
            t.testId,
            CONCAT(tech.firstName, ' ', tech.lastName),
            CONCAT(owner.firstName, ' ', owner.lastName),
            CONCAT(model.brand, ' ', model.type),
            shop.name,
            t.savedAt
-       )
        FROM Test t
        JOIN t.technician tech
        JOIN t.bike b
@@ -47,17 +45,16 @@ public interface TestRepository extends JpaRepository<Test, String> {
                WHERE p.email = :email
        ORDER BY t.savedAt DESC
     """)
-    List<TestOverviewDto> findAllTestOverviewsByEmployeeEmail(String email);
+    List<Test> findAllTestOverviewsByEmployeeEmail(String email);
 
     @Query("""
-            SELECT new be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto(
+       SELECT
            t.testId,
            CONCAT(tech.firstName, ' ', tech.lastName),
            CONCAT(owner.firstName, ' ', owner.lastName),
            CONCAT(model.brand, ' ', model.type),
            shop.name,
            t.savedAt
-       )
        FROM Test t
        JOIN t.technician tech
        JOIN t.bike b
@@ -68,7 +65,7 @@ public interface TestRepository extends JpaRepository<Test, String> {
        WHERE owner.email = :email
        ORDER BY t.savedAt DESC
     """)
-    List<TestOverviewDto> findAllTestOverviewsByOwnerEmail(String email);
+    List<Test> findAllTestOverviewsByOwnerEmail(String email);
 
     @Query("""
     SELECT count(t)>0 FROM Test t

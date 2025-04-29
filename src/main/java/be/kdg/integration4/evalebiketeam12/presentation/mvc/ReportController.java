@@ -8,20 +8,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class ReportController {
-    @GetMapping("/report")
+    @GetMapping("/csv-report")
     @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
-    public String report() {
+    public String showCsvReport() {
+        return "csv-report";
+    }
+
+    @GetMapping("/report")
+    public String showReport() {
         return "report";
     }
 
-    @GetMapping("/auto-report")
-    public String showAutoReportPage() {
-        return "auto-report";
-    }
-
-    @GetMapping("/reports-overview")
-    public String reportsOverviewPage() {
-        return "reports-overview";
+    @GetMapping("/reports")
+    public String showReports() {
+        return "reports";
     }
 
 }

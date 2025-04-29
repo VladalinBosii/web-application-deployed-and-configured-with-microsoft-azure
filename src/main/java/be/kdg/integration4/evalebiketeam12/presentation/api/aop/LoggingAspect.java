@@ -83,8 +83,13 @@ public class LoggingAspect {
             Parameter parameter = parameters[i];
             PathVariable pathVariable = parameter.getAnnotation(PathVariable.class);
             if (pathVariable != null) {
-                long id = args[i] == null ? 0 : Long.parseLong(args[i].toString());
-                return id;
+                if (args[i] instanceof Long) {
+                    return (Long) args[i];
+                } else if (args[i] instanceof String) {
+                    return null;
+                } else {
+                    return args[i] == null ? 0 : Long.parseLong(args[i].toString());
+                }
             }
         }
         return null;

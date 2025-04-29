@@ -16,9 +16,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
 @RestController
-@RequestMapping("/api/tests")
+@RequestMapping("/api/tests-api")
 @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
-public class ApiController {
+public class TestsApiController {
 
     @Value("${api.key}")
     private String apiKey;
@@ -29,7 +29,7 @@ public class ApiController {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public ApiController(BikeService bikeService, TechnicianService technicianService, TestService testService) {
+    public TestsApiController(BikeService bikeService, TechnicianService technicianService, TestService testService) {
         this.bikeService = bikeService;
         this.technicianService = technicianService;
 
@@ -97,12 +97,10 @@ public class ApiController {
         return ResponseEntity.ok(response.getBody());
     }
 
-    @GetMapping("/{testId}/report")
-    public ResponseEntity<Resource> getReport(@PathVariable String testId) {
+    @PostMapping("/{testId}")
+    public ResponseEntity<Void> saveReport(@PathVariable String testId) {
         HttpHeaders headers = new HttpHeaders();
         headers.set("X-Api-Key", apiKey);
-
-
         byte[] csv = restTemplate.exchange(
                 "https://testbench.raoul.dev/api/test/" + testId + "/report",
                 HttpMethod.GET,
@@ -110,13 +108,7 @@ public class ApiController {
                 byte[].class
         ).getBody();
         testService.saveTestResultsFromCsv(testId, csv);
-        ByteArrayResource resource = new ByteArrayResource(csv);
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=report.csv")
-                .contentType(MediaType.parseMediaType("text/csv"))
-                .body(resource);
-
+        return ResponseEntity.noContent().build();
     }
-
 
 }

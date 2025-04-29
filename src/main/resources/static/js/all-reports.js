@@ -35,7 +35,7 @@ window.onload = async function() {
               <td data-label="Workshop">${test.workshop}</td>
               <td data-label="Date">${test.savedAt.replace('T', ' ').substring(0, 19)}</td>
               <td class="action-cell">
-                <a class="data-dashboard-btn-primary data-dashboard-btn-table" href="/auto-report?testId=${test.testId}">
+                <a class="data-dashboard-btn-primary data-dashboard-btn-table" href="/report?testId=${test.testId}">
                   <i class="bi bi-eye-fill"></i> View
                 </a>
               </td>
