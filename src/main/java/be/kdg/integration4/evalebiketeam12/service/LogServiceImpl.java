@@ -24,22 +24,25 @@ public class LogServiceImpl implements LogService {
 
     @Override
     @Transactional
-    public Optional<Log> save(String email, String action, String entity, Long entity_id) {
+    public Optional<Log> save(String email, String action, String entity, Long entityId, Integer statusCode) {
         var profile = profileRepository.findByEmail(email);
         if (profile.isEmpty()) {
             return Optional.empty();
         }
         String message;
-        if (action.equals("create")) {
+        if ("create".equals(action)) {
             message = action + "d " + entity;
+        } else if ("error".equals(action)) {
+            message = action + " " + entity;
         } else {
-            message = action + " " + entity + " with ID " + entity_id ;
+            message = action + " " + entity + " with ID " + entityId;
         }
 
         var log = new Log();
         log.setProfile(profile.orElse(null));
         log.setMessage(message);
         log.setTimestamp(LocalDateTime.now());
+        log.setStatusCode(statusCode);
         return Optional.of(logRepository.save(log));
     }
 

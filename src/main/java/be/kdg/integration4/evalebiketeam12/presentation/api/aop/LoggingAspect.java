@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
 
@@ -44,7 +43,22 @@ public class LoggingAspect {
 
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        logService.save(username, action, entityName, entityId);
+        logService.save(username, action, entityName, entityId, responseEntity.getStatusCodeValue());
+    }
+
+    @AfterReturning(
+            pointcut = "within(be.kdg.integration4.evalebiketeam12.presentation.api.*Controller)",
+            returning = "responseEntity"
+    )
+    public void logFailedRequests(JoinPoint joinPoint, ResponseEntity<?> responseEntity) {
+        if (responseEntity.getStatusCode().is2xxSuccessful()) {
+            return;
+        }
+
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        String entityName = extractEntityName(joinPoint);
+
+        logService.save(username, "error", entityName, null, responseEntity.getStatusCodeValue());
     }
 
     private String determineAction(JoinPoint joinPoint) {
@@ -61,12 +75,10 @@ public class LoggingAspect {
         Class<?> controllerClass = joinPoint.getTarget().getClass();
         String className = controllerClass.getSimpleName();
 
-        // Remove 'Controller' suffix
         if (className.endsWith("Controller")) {
             className = className.substring(0, className.length() - "Controller".length());
         }
 
-        // Singularize by removing trailing 's' if present
         if (className.endsWith("s")) {
             className = className.substring(0, className.length() - 1);
         }

@@ -6,6 +6,7 @@ public record LogDto (
         long id,
         String email,
         String message,
-        LocalDateTime timestamp
+        LocalDateTime timestamp,
+        Integer statusCode
 ){
 }

@@ -17,6 +17,7 @@ async function fetchLogs() {
             <td>${log.id}</td>
             <td>${log.email}</td>
             <td>${log.message}</td>
+            <td>${log.statusCode ?? ''}</td>
             <td>${new Date(log.timestamp).toLocaleString()}</td>
           `;
             tableBody.appendChild(row);
