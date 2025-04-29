@@ -36,9 +36,9 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-12 text-center">
-                <h1 class="display-4 mb-3 gradient-text"><i class="fas fa-clipboard-check me-2"></i>Visual Bike
+                <h1 class="display-4 mb-3 gradient-text"><i class="fas fa-clipboard-check me-2"></i>Visual and Functional Bike
                     Inspection</h1>
-                <p class="lead">Evaluate the visual condition of each bike part</p>
+                <p class="lead">Evaluate the condition of each bike part</p>
             </div>
         </div>
     </div>
@@ -48,6 +48,7 @@
     <div class="container">
         <div class="checklist-card">
             <form th:action="@{/save-bike-condition}" th:object="${bikeCondition}" method="post">
+                <h3 class="text-center my-4">Visual Components Inspection</h3>
                 <table class="table table-hover text-center align-middle">
                     <thead class="table-light">
                     <tr>
@@ -71,27 +72,45 @@
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('pedals')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('reflectors')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakPads')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakLevers')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakCables')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakDisks')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('gearCables')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakLevers')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakCables')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('breakDisks')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('gearCables')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('mudguards')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('stem')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('rearGear')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('frontGear')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('rimsAndSpokes')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('rearSuspension')}"></th:block>
-                    <th:block
-                            th:replace="~{fragments/visual-inspection-field :: bikePartRow('frontSuspension')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('rimsAndSpokes')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('rearSuspension')}"></th:block>
+                    <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('frontSuspension')}"></th:block>
                     <th:block th:replace="~{fragments/visual-inspection-field :: bikePartRow('saddle')}"></th:block>
                     </tbody>
                 </table>
+
+                <h3 class="text-center my-4">Functional Components Inspection</h3>
+
+                <table class="table table-hover text-center align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Component</th>
+                        <th>+ (Working)</th>
+                        <th>- (Broken)</th>
+                        <th>n.v.t (Not Applicable)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('rearLights')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('rearBreak')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('derailleurGears')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('display')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('gsmHolder')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('hubGear')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('headLights')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('frontBreak')}"></th:block>
+                    <th:block th:replace="~{fragments/functional-inspection-field :: bikeFunctionRow('saddleSuspension')}"></th:block>
+                    </tbody>
+                </table>
+
 
                 <div class="button-container text-center mt-4">
                     <button type="button" class="btn btn-custom btn-back" onclick="history.back()">
