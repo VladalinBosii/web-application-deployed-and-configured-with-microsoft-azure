@@ -17,4 +17,4 @@ job-build:
 job-test:
   stage: test
   script:
-    - ls /build/libs/
+    - ls build/libs/
