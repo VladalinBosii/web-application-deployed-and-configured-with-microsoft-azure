@@ -8,6 +8,8 @@ stages:
 
 job-build:
   stage: build
+  services:
+    g- docker:dind
   script:
     - chmod +x ./scripts/build.sh
     - ./scripts/build.sh
