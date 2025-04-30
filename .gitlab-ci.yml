@@ -13,7 +13,7 @@ job-build:
     - ./scripts/build.sh
   artifacts:
     paths:
-      - /build/libs/*.jar
+      - build/libs/*.jar
 job-test:
   stage: test
   script:
