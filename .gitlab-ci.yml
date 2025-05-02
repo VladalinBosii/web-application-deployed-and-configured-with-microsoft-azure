@@ -8,15 +8,9 @@ stages:
 
 job-build:
   stage: build
-  services:
-    - docker:dind
   script:
     - chmod +x ./scripts/build.sh
     - ./scripts/build.sh
   artifacts:
     paths:
       - build/libs/*.jar
-job-test:
-  stage: test
-  script:
-    - ls build/libs/

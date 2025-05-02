@@ -18,3 +18,4 @@ else
     az group create -l westeurope -n "$RESOURCE_GROUP" --tags "ContactEmail=$AZURE_CONTACT_EMAIL" -o table
     echo "Created resource group"
 fi
+
