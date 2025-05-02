@@ -14,3 +14,7 @@ job-build:
   artifacts:
     paths:
       - build/libs/*.jar
+job-test:
+  stage: test
+  script:
+    - ./gradlew bootRun
