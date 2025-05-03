@@ -1,5 +1,5 @@
 #!/bin/bash
 echo "Starting to build"
 chmod +x gradlew
-./gradlew build
+./gradlew compile
 echo "Finished the build"

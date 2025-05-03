@@ -25,4 +25,5 @@ job-test:
     POSTGRES_PASSWORD: "spring"
     SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres_boardgames_db:5432/evalebikeDB"
   script:
-    - ./gradlew bootRun
+    - chmod +x ./scripts/test.sh
+    - ./scripts/test.sh
