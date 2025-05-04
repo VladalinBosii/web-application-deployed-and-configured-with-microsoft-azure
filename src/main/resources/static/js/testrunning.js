@@ -2,7 +2,7 @@ import {token, header} from './util/csrf.js'
 
 const urlParams = new URLSearchParams(window.location.search);
 const bikeId = urlParams.get('bikeId');
-
+const bikeCondition = JSON.parse(localStorage.getItem('bikeCondition'));
 // Redirect back if no bike selected
 if (!bikeId) {
     alert("No bike selected. Please choose a bike first.");
@@ -95,8 +95,10 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
     const formData = {
         bikeId: parseInt(document.getElementById("bikeId").value),
         testType: document.getElementById("testType").value,
-        testBench: document.getElementById("testBench").value
+        testBench: document.getElementById("testBench").value,
+        bikeCondition: bikeCondition
     };
+    console.log("Bike condition from localStorage:", JSON.parse(localStorage.getItem("bikeCondition")));
 
     try {
         const response = await fetch('/api/tests-api', {
@@ -153,6 +155,7 @@ async function startPolling(testId) {
                 console.log("Test completed! Downloading report...");
                 downloadReport(testId);
                 showVisualizeButton(testId);
+                localStorage.removeItem("bikeCondition");
             }
         } catch (error) {
             clearInterval(timerInterval);

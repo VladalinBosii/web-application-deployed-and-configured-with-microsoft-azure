@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.presentation.api;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestDetailsDTO;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestRequestDTO;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestResponseDTO;
+import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeConditionMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeService;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
 import be.kdg.integration4.evalebiketeam12.service.TestService;
@@ -25,15 +26,16 @@ public class TestsApiController {
     private final BikeService bikeService;
     private final TechnicianService technicianService;
     private final TestService testService;
-
+    private final BikeConditionMapper bikeConditionMapper;
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    public TestsApiController(BikeService bikeService, TechnicianService technicianService, TestService testService) {
+    public TestsApiController(BikeService bikeService, TechnicianService technicianService, TestService testService, BikeConditionMapper bikeConditionMapper) {
         this.bikeService = bikeService;
         this.technicianService = technicianService;
 
         this.testService = testService;
+        this.bikeConditionMapper = bikeConditionMapper;
     }
 
     @PostMapping
@@ -46,6 +48,7 @@ public class TestsApiController {
 
         var bike = optionalBike.get();
         var model = bike.getBikeModel();
+        var bikeCondition = bikeConditionMapper.toBikeCondition(request.bikeCondition());
         Long testbench_id = Long.parseLong(request.testBench());
         System.out.println("bench id is "+testbench_id);
         Long technician_id = technicianService.getIdByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
@@ -73,7 +76,7 @@ public class TestsApiController {
         if (responseBody == null || responseBody.id() == null) {
             return ResponseEntity.badRequest().build();
         }
-        testService.saveTest(response.getBody().id(), bike.getId(), testbench_id, technician_id);
+        testService.saveTest(response.getBody().id(), bike.getId(), testbench_id, technician_id, bikeCondition);
         return ResponseEntity.ok(responseBody);
 
     }

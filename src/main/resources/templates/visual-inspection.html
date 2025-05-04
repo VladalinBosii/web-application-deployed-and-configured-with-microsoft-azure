@@ -28,6 +28,30 @@
         }
 
     </style>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const bikeId = urlParams.get("bikeId");
+
+        if (!bikeId) {
+            alert("Bike not selected. Returning to selection.");
+            window.location.href = "/bike-choice";
+        }
+        document.querySelector(".btn-proceed").addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const form = document.querySelector("form");
+            const formData = new FormData(form);
+            const inspectionData = {};
+
+            formData.forEach((value, key) => {
+                inspectionData[key] = value;
+            });
+
+            localStorage.setItem("bikeCondition", JSON.stringify(inspectionData));
+            window.location.href = `/test-run?bikeId=${bikeId}`; //
+        });
+    </script>
+
 
 </head>
 <body>
@@ -47,7 +71,7 @@
 <div class="checklist-container py-5">
     <div class="container">
         <div class="checklist-card">
-            <form th:action="@{/save-bike-condition}" th:object="${bikeCondition}" method="post">
+            <form th:object="${bikeCondition}">
                 <h3 class="text-center my-4">Visual Components Inspection</h3>
                 <table class="table table-hover text-center align-middle">
                     <thead class="table-light">
@@ -118,7 +142,7 @@
                     </button>
 
                     <button type="submit" class="btn btn-custom btn-proceed">
-                        Save<i class="fas fa-save ms-2"></i>
+                        Proceed<i class="fas fa-save ms-2"></i>
                     </button>
                 </div>
             </form>
@@ -128,5 +152,62 @@
 
 <!--Footer-->
 <div th:replace="~{fragments/footer :: footer}"></div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+        const bikeId = new URLSearchParams(window.location.search).get("bikeId");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            if (!bikeId) {
+                alert("No bike ID found. Please restart the process.");
+                window.location.href = "/bike-choice";
+                return;
+            }
+
+            const formData = new FormData(form);
+            const bikeCondition = {};
+
+            // Collect visual component ratings
+            const visualComponents = [
+                "tires", "bell", "cranks", "elWiring", "frame", "handles", "chain", "pedals", "reflectors", "breakPads",
+                "breakLevers", "breakCables", "breakDisks", "gearCables", "mudguards", "stem", "rearGear", "frontGear",
+                "rimsAndSpokes", "rearSuspension", "frontSuspension", "saddle"
+            ];
+
+            const functionalComponents = [
+                "rearLights", "rearBreak", "derailleurGears", "display", "gsmHolder",
+                "hubGear", "headLights", "frontBreak", "saddleSuspension"
+            ];
+
+            let allSelected = true;
+
+            visualComponents.forEach(part => {
+                const value = formData.get(part);
+                if (!value) allSelected = false;
+                bikeCondition[part] = value;
+            });
+
+            functionalComponents.forEach(part => {
+                const value = formData.get(part);
+                if (!value) allSelected = false;
+                bikeCondition[part] = value;
+            });
+
+            if (!allSelected) {
+                alert("Please inspect and select a condition for every component.");
+                return;
+            }
+
+            // Save to sessionStorage (or send to backend via fetch)
+            localStorage.setItem("bikeCondition", JSON.stringify(bikeCondition));
+
+            // Go to the next step
+            window.location.href = `/test-run?bikeId=${bikeId}`;
+        });
+    });
+</script>
+
 </body>
 </html>

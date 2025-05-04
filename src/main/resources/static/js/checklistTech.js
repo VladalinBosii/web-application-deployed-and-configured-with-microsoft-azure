@@ -23,7 +23,7 @@ const checkboxes = document.querySelectorAll('input[type="checkbox"]');
         }
 
         if (Array.from(checkboxes).every(checkbox => checkbox.checked)) {
-            window.location.href = `/test-run?bikeId=${bikeId}`;
+            window.location.href = `/inspection?bikeId=${bikeId}`;
         } else {
             alert("Please confirm all safety checks.");
         }

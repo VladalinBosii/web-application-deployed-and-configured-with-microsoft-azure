@@ -17,7 +17,7 @@ public class TestsController {
         this.testService = testService;
     }
 
-    @GetMapping
+    @GetMapping("/all")
     public List<TestOverviewDto> getAllTests() {
         return null;
     }

@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.BikeCondition;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
 import be.kdg.integration4.evalebiketeam12.repository.*;
@@ -81,7 +82,7 @@ public class TestServiceImpl implements TestService {
     }
 
     @Override
-    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId) {
+    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId, BikeCondition condition) {
         var test = new Test();
         test.setTestId(testId);
         test.setSavedAt(LocalDateTime.now());
@@ -89,6 +90,7 @@ public class TestServiceImpl implements TestService {
         test.setBike(bikeRepository.findById(bikeId).orElseThrow(() -> new RuntimeException("Bike not found")));
         test.setTestBench(testBenchRepository.findById(testBenchId).orElseThrow(() -> new RuntimeException("Bench not found"))) ;
         test.setTechnician(technicianRepository.findById(technicianId).orElseThrow(() -> new RuntimeException("Technician not found")));
+        test.setBikeCondition(condition);
         testRepository.save(test);
     }
 

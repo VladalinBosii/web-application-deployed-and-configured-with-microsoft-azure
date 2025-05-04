@@ -35,8 +35,6 @@ public record BikeConditionDto(
         FunctionalCondition hubGear,
         FunctionalCondition headLights,
         FunctionalCondition frontBreak,
-        FunctionalCondition saddleSuspension,
-
-        String comment
+        FunctionalCondition saddleSuspension
 ) {
 }
