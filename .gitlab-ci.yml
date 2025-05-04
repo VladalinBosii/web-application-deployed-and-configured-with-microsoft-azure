@@ -5,6 +5,7 @@ stages:
   - test
   - deploy
   - destroy
+  - provision
 
 job-build:
   stage: build
