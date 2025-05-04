@@ -3,8 +3,8 @@
 set -euo pipefail
 
 echo "Loading environment variables..."
-if [ -f "../.env" ]; then
-  source ../.env
+if [ -f ".env" ]; then
+  source .env
 else
   echo ".env file not found!"
   exit 1
@@ -57,8 +57,10 @@ if [ "$LOCAL_HASH" != "$REMOTE_HASH" ]; then
   ssh "$SSH_USER@$VM_IP" bash <<EOF
     echo "Installing new systemd service..."
     sudo mv /tmp/$APP_NAME.service /etc/systemd/system/$APP_NAME.service
+    sudo chcon -t systemd_unit_file_t /etc/systemd/system/$APP_NAME.service
+    sudo chown root:root /etc/systemd/system/$APP_NAME.service
     sudo systemctl daemon-reload
-    sudo systemctl enable "$APP_NAME"
+    sudo systemctl enable '$APP_NAME.service'
 EOF
 else
   echo "Service file unchanged. Skipping systemd update."
@@ -71,8 +73,9 @@ ssh "$SSH_USER@$VM_IP" bash <<EOF
   echo "Deploying new JAR..."
   sudo mv /tmp/$ARTIFACT_NAME "$APP_DIR/app.jar"
   sudo chown -R "$SSH_USER:$SSH_USER" "$APP_DIR"
+  sudo chmod +x "$APP_DIR/app.jar"
   echo "Restarting the application..."
-  sudo systemctl restart "$APP_NAME"
+  sudo systemctl restart "$APP_NAME.service"
   echo "Deployment complete."
 EOF
 

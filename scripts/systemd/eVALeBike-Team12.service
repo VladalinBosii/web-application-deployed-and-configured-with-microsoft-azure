@@ -1,5 +1,5 @@
 [Unit]
-Description=eValeBike-Team12
+Description=eVALeBike-Team12
 After=network.target
 [Service]
 User={{SSH_USER}}

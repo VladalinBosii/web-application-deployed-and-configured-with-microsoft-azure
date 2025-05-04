@@ -1,8 +1,8 @@
 #!/bin/bash
 
 echo "Loading .env file"
-if [ -f "../.env" ]; then
-  source ../.env
+if [ -f ".env" ]; then
+  source .env
 else
   echo ".env file not found"
   exit 1
@@ -36,7 +36,7 @@ then
     echo "No VM was found. We will create one now"
     az vm create --name $VM_NAME \
     --resource-group "$RESOURCE_GROUP" \
-    --size Standard_B1ls \
+    --size Standard_B1s \
     --accept-term \
     --image 'almalinux:almalinux-x86_64:9-gen2:latest' \
     --admin-username $SSH_USER \
