@@ -47,7 +47,7 @@ job-deploy:
         echo "✅ DOTENV_CONTENT path: $DOTENV_CONTENT"
         ls -l "$DOTENV_CONTENT"
       fi
-    - cp "$DOTENV_CONTENT" scripts/.env
+    - cp "$DOTENV_CONTENT" .env
     - chmod +x ./scripts/deploy.sh
     - ./scripts/deploy.sh
   needs:
