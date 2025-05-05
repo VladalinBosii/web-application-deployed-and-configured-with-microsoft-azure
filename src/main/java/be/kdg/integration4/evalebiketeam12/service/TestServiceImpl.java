@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
@@ -18,6 +19,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Transactional
 @Service
@@ -100,5 +102,11 @@ public class TestServiceImpl implements TestService {
             case "ROLE_BIKEOWNER" -> testRepository.findAllTestOverviewsByOwnerEmail(SecurityContextHolder.getContext().getAuthentication().getName());
             default -> throw new IllegalStateException("Unexpected role: " + SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next());
         };
+    }
+    @Override
+    @Transactional
+    public Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId) {
+        return testRepository.findByTestIdWithBikeModelAndOwner(testId);
+
     }
 }

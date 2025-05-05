@@ -39,7 +39,7 @@ window.onload = async function() {
                 <a class="data-dashboard-btn-primary data-dashboard-btn-table" href="/report?testId=${test.testId}">
                   <i class="bi bi-eye-fill"></i> View
                 </a>  
-                                
+                         
                 <button
                   class="data-dashboard-btn-primary data-dashboard-btn-table notify-btn"
                   data-test-id="${test.testId}">
@@ -57,18 +57,15 @@ window.onload = async function() {
             if (!btn) return;
 
             e.preventDefault();
+            const testId = btn.dataset.testId;
             btn.disabled = true;
             btn.innerHTML = `Notifying <span class="spinner-border spinner-border-sm"></span>`;
 
-            // now these will be defined
-            const testId = "123";
-            const userMail = "ivanivko852@gmail.com";
-            const userName = "ivan";
 
             try {
                 const resp = await fetch(
-                    // `/api/notifyUser/${encodeURIComponent(testId)}`,
-                    `/api/notifyUser/${encodeURIComponent(userMail)}/${encodeURIComponent(userName)}/${encodeURIComponent(testId)}`,
+                    `/api/notifyUser/${encodeURIComponent(testId)}`,
+                    // `/api/notifyUser/${encodeURIComponent(userMail)}/${encodeURIComponent(userName)}/${encodeURIComponent(testId)}`,
                     {
                         method: 'POST',
                         headers: {

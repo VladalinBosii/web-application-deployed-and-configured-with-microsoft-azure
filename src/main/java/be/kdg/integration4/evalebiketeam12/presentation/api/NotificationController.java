@@ -3,8 +3,11 @@ package be.kdg.integration4.evalebiketeam12.presentation.api;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.service.BikeService;
 import be.kdg.integration4.evalebiketeam12.service.EmailNotificationService;
+import be.kdg.integration4.evalebiketeam12.service.TestService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.mail.MailException;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -13,38 +16,39 @@ import org.springframework.web.server.ResponseStatusException;
 public class NotificationController {
 
     private final EmailNotificationService emailService;
-    private final BikeService bikeService;
+    private final TestService testService;
 
-    public NotificationController(EmailNotificationService emailService, BikeService bikeService) {
+    public NotificationController(EmailNotificationService emailService, TestService testService) {
         this.emailService = emailService;
-        this.bikeService = bikeService;
+        this.testService = testService;
     }
     @PostMapping("/{testId}")
+    @PreAuthorize("hasAnyRole('TECHNICIAN','ADMIN')")
     public ResponseEntity<?> sendReportDoneEmail(
-            @PathVariable Long bikeId,
             @PathVariable String testId) {
-
-        Bike bike = bikeService
-                .getBikeWithBikeModelAndOwner(bikeId)
+        Bike bike = testService
+                .getBikeWithModelAndOwnerByTestId(testId)
                 .orElseThrow(() ->
                         new ResponseStatusException(
                                 HttpStatus.NOT_FOUND,
-                                "Bike not found with id " + bikeId
+                                "No test or bike found for ID " + testId
                         )
                 );
 
-        String userEmail = bike.getOwner().getEmail();
-        String userName = String.format("%s %s",
-                bike.getOwner().getFirstName(),
-                bike.getOwner().getLastName());
         try {
-            emailService.sendReportMail(userEmail, userName, testId);
+            // 2) Delegate everything to the EmailService
+            emailService.sendReportMail(
+                    bike.getOwner().getEmail(),
+                    bike.getOwner().getFirstName() + " " + bike.getOwner().getLastName(),
+                    testId
+            );
             return ResponseEntity.ok("Email sent!");
-        } catch (Exception ex) {
+        } catch (MailException me) {
             return ResponseEntity
-                    .status(429)
-                    .body("Error: " + ex.getMessage());
+                    .status(HttpStatus.BAD_GATEWAY)
+                    .body("Unable to send email at this time");
         }
+
     }
     @PostMapping("/{userEmail}/{userName}/{testId}")
     public ResponseEntity<?> sendDummyReportDoneEmail(            @PathVariable String userEmail,

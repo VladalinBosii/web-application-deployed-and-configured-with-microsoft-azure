@@ -1,9 +1,11 @@
 package be.kdg.integration4.evalebiketeam12.repository;
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import java.util.List;
+import java.util.Optional;
 
 
 public interface TestRepository extends JpaRepository<Test, String> {
@@ -84,4 +86,14 @@ public interface TestRepository extends JpaRepository<Test, String> {
             JOIN b.owner owner
                 where owner.email = :email AND t.testId = :testId""")
     boolean existsByIdAndBikeOwnerEmail(String testId, String email);
+
+    @Query("""
+        select b
+          from Test t
+          join t.bike b
+          left join fetch b.bikeModel
+          left join fetch b.owner
+         where t.testId = :testId
+        """)
+    Optional<Bike> findByTestIdWithBikeModelAndOwner(String testId);
 }
