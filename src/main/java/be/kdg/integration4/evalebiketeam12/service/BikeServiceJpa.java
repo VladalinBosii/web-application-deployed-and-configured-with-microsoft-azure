@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
 import be.kdg.integration4.evalebiketeam12.repository.BikeModelRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeOwnerRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -85,4 +86,10 @@ public class BikeServiceJpa implements BikeService {
         bike.setOwner(bikeOwner.get());
         return Optional.of(bikeRepository.save(bike));
     }
+//    @Override
+//    @Transactional
+//    public Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId) {
+//       return bikeRepository.findByTestIdWithBikeModelAndOwner(testId);
+//
+//    }
 }
