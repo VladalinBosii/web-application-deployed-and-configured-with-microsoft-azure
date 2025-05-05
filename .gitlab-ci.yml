@@ -39,7 +39,14 @@ job-deploy:
   before_script:
     - apk add --no-cache openssh bash coreutils
   script:
+    # Debugging - confirm if the variable was injected
+    - echo "DOTENV_CONTENT path: $DOTENV_CONTENT"
+    - if [ ! -f "$DOTENV_CONTENT" ]; then echo "DOTENV_CONTENT file not found!"; exit 1; fi
+
+    # Copy to expected path for deploy.sh
     - cp "$DOTENV_CONTENT" scripts/.env
+
+    # Run deployment script
     - chmod +x ./scripts/deploy.sh
     - ./scripts/deploy.sh
   needs:
