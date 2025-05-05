@@ -21,11 +21,6 @@ job-test:
   services:
     - name: postgres:17.2-alpine
       alias: postgres_boardgames_db
-  variables:
-    POSTGRES_DB: "evalebikeDB"
-    POSTGRES_USER: "spring"
-    POSTGRES_PASSWORD: "spring"
-    SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres_boardgames_db:5432/evalebikeDB"
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
