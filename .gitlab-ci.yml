@@ -15,6 +15,7 @@ job-build:
   artifacts:
     paths:
       - build/libs/*.jar
+
 job-test:
   stage: test
   services:
@@ -28,3 +29,18 @@ job-test:
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
+
+job-deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh bash coreutils
+  script:
+    - echo "$DOTENV_CONTENT" > scripts/.env
+    - chmod +x ./scripts/deploy.sh
+    - ./scripts/deploy.sh
+  needs:
+    - job: job-build
+      artifacts: true
+  only:
+    - main
