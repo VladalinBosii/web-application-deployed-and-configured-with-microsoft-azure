@@ -16,15 +16,13 @@ job-build:
     paths:
       - build/libs/*.jar
 
-
 job-test:
   stage: test
   services:
     - name: postgres:17.2-alpine
       alias: postgres_boardgames_db
-  before_script:
-  - cp "$DOTENV_CONTENT" .env
-  - export $(grep -v '^#' .env | xargs)
+  variables:
+    SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_boardgames_db:5432/${POSTGRES_DB}
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
