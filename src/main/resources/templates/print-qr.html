@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Print QR Code</title>
+</head>
+<body style="text-align:center; padding-top:2em;">
+<img
+        th:src="@{/qrcode-image(url=${url})}"
+        alt="QR Code"
+        style="width:50%; height:50%;"
+/>
+
+<script>
+    window.onload = () => {
+        window.print();
+        window.onfocus = () => window.close();
+    };
+</script>
+</body>
+</html>

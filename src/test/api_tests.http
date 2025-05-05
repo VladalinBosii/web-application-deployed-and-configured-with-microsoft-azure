@@ -31,3 +31,6 @@ Content-Type: application/json
     "lastName": "r",
     "email": "r"
 }
+
+###
+POST http://localhost:8080/api/ivanivko852@gmail.com/vankoedno/123
