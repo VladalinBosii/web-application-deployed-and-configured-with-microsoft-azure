@@ -1,5 +1,7 @@
 #!/bin/bash
 
+
+#This does not work yet
 # ====== USER CONFIGURATION ======
 source .env
 
