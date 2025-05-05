@@ -24,7 +24,7 @@ job-test:
   variables:
     POSTGRES_DB: $POSTGRES_DB
     POSTGRES_USER: $POSTGRES_USER
-    POSTGRES_PASSWORD: $POSTGRES_PASSWORD  # 👈 necessary for Postgres to start
+    POSTGRES_PASSWORD: $POSTGRES_PASSWORD
     SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_boardgames_db:5432/${POSTGRES_DB}
   script:
     - chmod +x ./scripts/test.sh
