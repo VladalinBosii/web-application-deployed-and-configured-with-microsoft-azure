@@ -86,11 +86,12 @@ public class TestServiceImpl implements TestService {
         var test = new Test();
         test.setTestId(testId);
         test.setSavedAt(LocalDateTime.now());
-        System.out.println("bench id sent to the savetest:"+ testBenchId);;
+        System.out.println("bench id sent to the save test:"+ testBenchId);;
         test.setBike(bikeRepository.findById(bikeId).orElseThrow(() -> new RuntimeException("Bike not found")));
         test.setTestBench(testBenchRepository.findById(testBenchId).orElseThrow(() -> new RuntimeException("Bench not found"))) ;
         test.setTechnician(technicianRepository.findById(technicianId).orElseThrow(() -> new RuntimeException("Technician not found")));
         test.setBikeCondition(condition);
+        System.out.println(test.getBikeCondition().getBell());
         testRepository.save(test);
     }
 
@@ -116,6 +117,6 @@ public class TestServiceImpl implements TestService {
 
     @Override
     public Optional<Test> getTest(String testId) {
-        return testRepository.findById(testId);
+        return testRepository.findByIdWithBike(testId);
     }
 }

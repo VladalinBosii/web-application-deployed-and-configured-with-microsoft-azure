@@ -24,14 +24,14 @@ public class TestController {
         mav.setViewName("test-portal");
         return mav;
     }
-    @GetMapping("/inspection")
-    @PreAuthorize("hasRole('ROLE_TECHNICIAN') and (@bikeServiceJpa.isAuthorized(#bikeId))")
-    public ModelAndView inspection(@RequestParam("bikeId") long bikeId) {
-        var mav = new ModelAndView();
-        mav.setViewName("visual-inspection");
-        mav.addObject("visualConditions", VisualCondition.values());
-        mav.addObject("bikeCondition", new BikeCondition());
-        return mav;
-    }
+  //  @GetMapping("/inspection")
+  //  @PreAuthorize("hasRole('ROLE_TECHNICIAN') and (@bikeServiceJpa.isAuthorized(#bikeId))")
+  //  public ModelAndView inspection(@RequestParam("bikeId") long bikeId) {
+  //      var mav = new ModelAndView();
+  //      mav.setViewName("visual-inspection");
+  //      mav.addObject("visualConditions", VisualCondition.values());
+  //      mav.addObject("bikeCondition", new BikeCondition());
+  //      return mav;
+  //  }
 
 }

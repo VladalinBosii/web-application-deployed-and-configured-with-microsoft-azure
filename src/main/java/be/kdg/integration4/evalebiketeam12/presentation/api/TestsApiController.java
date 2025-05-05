@@ -50,9 +50,7 @@ public class TestsApiController {
         var model = bike.getBikeModel();
         var bikeCondition = bikeConditionMapper.toBikeCondition(request.bikeCondition());
         Long testbench_id = Long.parseLong(request.testBench());
-        System.out.println("bench id is "+testbench_id);
         Long technician_id = technicianService.getIdByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
-        System.out.println("tech id is "+ technician_id);
         var externalRequest = new TestRequestDTO(
                 request.testType(),
                 (int)bike.getAccuCapacity(),

@@ -4,6 +4,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import java.util.List;
+import java.util.Optional;
 
 
 public interface TestRepository extends JpaRepository<Test, String> {
@@ -76,9 +77,18 @@ public interface TestRepository extends JpaRepository<Test, String> {
     boolean existsByIdAndEmployeeEmail(String testId, String email);
 
     @Query("""
-    SELECT count(t)>0 FROM Test t 
+    SELECT count(t)>0 FROM Test t
         JOIN t.bike b
             JOIN b.owner owner
                 where owner.email = :email AND t.testId = :testId""")
     boolean existsByIdAndBikeOwnerEmail(String testId, String email);
+
+    @Query("""
+    SELECT test FROM Test test
+        LEFT JOIN FETCH test.bike b
+        LEFT JOIN FETCH b.bikeModel m
+        LEFT JOIN FETCH b.owner owner
+        LEFT JOIN FETCH test.results r
+        WHERE test.testId = :testId""")
+    Optional<Test> findByIdWithBike(String testId);
 }

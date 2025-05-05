@@ -27,20 +27,30 @@ public class Test {
     @Embedded
     private BikeCondition bikeCondition;
 
-    public Double maxEnginePower() {
+    public Double getEnginePowerMaxMeasured() {
         return results.stream()
                 .mapToDouble(TestResult::getEnginePowerWatt)
                 .max()
                 .orElse(0.0);
     }
 
-    public Double maxRollTorque(){
+    public Double getEnginePowerMaxPercentage() {
+        return (Math.abs(getEnginePowerMaxMeasured()-bike.getBikeModel().getEnginePowerMax())/bike.getBikeModel().getEnginePowerMax())*100;
+    }
+
+    public Double getEngineTorqueMaxMeasured() {
         return results.stream()
                 .mapToDouble(TestResult::getRollTorque)
                 .max()
                 .orElse(0.0);
     }
-    public Double maxSupport(){
+
+    public Double getEngineTorqueMaxPercentage() {
+
+        return Math.abs((getEngineTorqueMaxMeasured()-bike.getBikeModel().getEngineTorque())/bike.getBikeModel().getEngineTorque())*100;
+    }
+
+    public Double getMaxSupportMeasured() {
         double maxPowerMeasured = results.stream()
                 .mapToDouble(TestResult::getEnginePowerWatt)
                 .max()
@@ -48,22 +58,67 @@ public class Test {
         return bike.getBikeModel().getMaxSupport() - (bike.getBikeModel().getMaxSupport()/maxPowerMeasured);
     }
 
-    public Double maxWheelPower(){
+    public Double getMaxSupportPercentage() {
+
+        return Math.abs((getMaxSupportMeasured()-bike.getBikeModel().getMaxSupport())/bike.getBikeModel().getMaxSupport())*100;
+    }
+
+    public Double getMaxWheelPowerMeasured(){
         return results.stream()
                 .mapToDouble(TestResult::getWheelPowerWatt)
                 .max()
                 .orElse(0.0);
     }
 
+    public Double getMaxWheelPowerPercentage() {
+
+        return 0.0;
+       // return Math.abs((getMaxWheelPower()-bike.getBikeModel().get)/bike.getBikeModel().getEngineTorque())*100;
+    }
+
     public int getScoreTestProcedures(){
-        //engine power dev
-        double enginePowerDeviation = Math.abs((maxEnginePower()-bike.getBikeModel().getEnginePowerMax())/bike.getBikeModel().getEnginePowerMax())*100;
-        //roll Torque dev
-        double rollTorqueDeviation = Math.abs((maxRollTorque()-bike.getBikeModel().getEngineTorque())/bike.getBikeModel().getEngineTorque())*100;
-        //max support dev
-        double maxSupportDeviation =  Math.abs((maxSupport()-bike.getBikeModel().getMaxSupport())/bike.getBikeModel().getMaxSupport())*100;
-        //max wheel power dev
-        //double maxWheelPowerDeviation =  Math.abs((maxWheelPower()-bike.getBikeModel().get)/bike.getBikeModel().getEngineTorque())*100;
+        return (int) Math.round(100-((getEnginePowerMaxPercentage()+getEngineTorqueMaxPercentage()+getMaxSupportPercentage()+getMaxWheelPowerPercentage())/4));
+    }
+
+    public Double getContinuousLoad(){
+
+        return results.stream()
+                .mapToDouble(TestResult::getEnginePowerWatt)
+                .max()
+                .orElse(0.0);
+    }
+
+    public Double getTemperatureRise(){
+        Double maxT=results.stream().mapToDouble(TestResult::getBatteryTemperatureCelsius).max().orElse(0.0);
+        Double minT=results.stream().mapToDouble(TestResult::getBatteryTemperatureCelsius).min().orElse(0.0);
+        return maxT-minT;
+    }
+
+    public int getLoadScore(){
+        return 0;
+    }
+
+    public Double getAvailableCapacity(){
+        return 0.0;
+    }
+
+    public Double getBatteryHealth(){
+        return 0.0;
+    }
+
+    public int getBatteryScore(){
+        return 0;
+    }
+
+    public String getAxles(){
+        return "";
+    }
+
+    public String getTrapsas(){
+        return "";
+    }
+
+    public int getBearingsHealthScore(){
         return 0;
     }
 
