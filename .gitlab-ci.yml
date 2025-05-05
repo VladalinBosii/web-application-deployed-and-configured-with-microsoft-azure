@@ -22,6 +22,9 @@ job-test:
     - name: postgres:17.2-alpine
       alias: postgres_boardgames_db
   variables:
+    POSTGRES_DB: $POSTGRES_DB
+    POSTGRES_USER: $POSTGRES_USER
+    POSTGRES_PASSWORD: $POSTGRES_PASSWORD  # 👈 necessary for Postgres to start
     SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_boardgames_db:5432/${POSTGRES_DB}
   script:
     - chmod +x ./scripts/test.sh
