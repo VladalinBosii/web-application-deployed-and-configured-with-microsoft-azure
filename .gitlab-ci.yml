@@ -27,6 +27,7 @@ job-test:
     POSTGRES_USER: $POSTGRES_USER
     POSTGRES_PASSWORD: $POSTGRES_PASSWORD
     SPRING_DATASOURCE_URL: $SPRING_DATASOURCE_URL
+    POSTGRES_HOST_AUTH_METHOD: trust
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
