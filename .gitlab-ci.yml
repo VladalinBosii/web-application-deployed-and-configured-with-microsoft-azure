@@ -42,5 +42,4 @@ job-deploy:
   needs:
     - job: job-build
       artifacts: true
-  only:
-    - main
+
