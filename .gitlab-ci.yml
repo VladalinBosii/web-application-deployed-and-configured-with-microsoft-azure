@@ -16,11 +16,17 @@ job-build:
     paths:
       - build/libs/*.jar
 
+
 job-test:
   stage: test
   services:
     - name: postgres:17.2-alpine
       alias: postgres_boardgames_db
+  variables:
+    POSTGRES_DB: $POSTGRES_DB
+    POSTGRES_USER: $POSTGRES_USER
+    POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+    SPRING_DATASOURCE_URL: $SPRING_DATASOURCE_URL
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
@@ -39,7 +45,7 @@ job-deploy:
         echo "❌ DOTENV_CONTENT is not set or empty!"
         exit 1
       else
-        echo "✅ DOTENV_CONTENT path: $DOTENV_CONTENT"
+        echo "DOTENV_CONTENT path: $DOTENV_CONTENT"
         ls -l "$DOTENV_CONTENT"
       fi
     - cp "$DOTENV_CONTENT" .env
@@ -49,6 +55,4 @@ job-deploy:
     - job: job-build
       artifacts: true
     - job: job-test
-  only:
-    - main
-    - infrastructure
+
