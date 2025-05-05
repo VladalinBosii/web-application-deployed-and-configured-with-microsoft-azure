@@ -1,9 +1,9 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.BikeCondition;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.TestResult;
-import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
 import be.kdg.integration4.evalebiketeam12.repository.*;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
@@ -83,19 +83,21 @@ public class TestServiceImpl implements TestService {
     }
 
     @Override
-    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId) {
+    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId, BikeCondition condition) {
         var test = new Test();
         test.setTestId(testId);
         test.setSavedAt(LocalDateTime.now());
-        System.out.println("bench id sent to the savetest:"+ testBenchId);;
+        System.out.println("bench id sent to the save test:"+ testBenchId);;
         test.setBike(bikeRepository.findById(bikeId).orElseThrow(() -> new RuntimeException("Bike not found")));
         test.setTestBench(testBenchRepository.findById(testBenchId).orElseThrow(() -> new RuntimeException("Bench not found"))) ;
         test.setTechnician(technicianRepository.findById(technicianId).orElseThrow(() -> new RuntimeException("Technician not found")));
+        test.setBikeCondition(condition);
+        System.out.println(test.getBikeCondition().getBell());
         testRepository.save(test);
     }
 
     @Override
-    public List<TestOverviewDto> getAllTests() {
+    public List<Test> getAllTests() {
         return switch(SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()){
             case "ROLE_SUPERADMIN" -> testRepository.findAllTestOverviews();
             case "ROLE_ADMIN","ROLE_TECHNICIAN" -> testRepository.findAllTestOverviewsByEmployeeEmail(SecurityContextHolder.getContext().getAuthentication().getName());
@@ -109,4 +111,20 @@ public class TestServiceImpl implements TestService {
         return testRepository.findByTestIdWithBikeModelAndOwner(testId);
 
     }
+
+    @Override
+    public boolean isAuthorized(String testId) {
+        return switch (SecurityContextHolder.getContext().getAuthentication().getAuthorities().iterator().next().getAuthority()){
+            case "ROLE_SUPERADMIN" -> true;
+            case "ROLE_ADMIN","ROLE_TECHNICIAN" -> testRepository.existsByIdAndEmployeeEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            case "ROLE_BIKEOWNER" -> testRepository.existsByIdAndBikeOwnerEmail(testId, SecurityContextHolder.getContext().getAuthentication().getName());
+            default -> false;
+        };
+    }
+
+    @Override
+    public Optional<Test> getTest(String testId) {
+        return testRepository.findByIdWithBike(testId);
+    }
+
 }

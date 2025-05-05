@@ -2,7 +2,6 @@ import {token, header} from './util/csrf.js'
 
 const urlParams = new URLSearchParams(window.location.search);
 const bikeId = urlParams.get('bikeId');
-
 // Redirect back if no bike selected
 if (!bikeId) {
     alert("No bike selected. Please choose a bike first.");
@@ -92,10 +91,50 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
     startButton.disabled = true;
     startButton.innerHTML = 'Starting Test <span class="spinner-border spinner-border-sm"></span>';
 
+    const bikeCondition = {
+        // Visual inspection components
+        tires: document.querySelector('input[name="tires"]:checked')?.value,
+        bell: document.querySelector('input[name="bell"]:checked')?.value,
+        cranks: document.querySelector('input[name="cranks"]:checked')?.value,
+        elWiring: document.querySelector('input[name="elWiring"]:checked')?.value,
+        frame: document.querySelector('input[name="frame"]:checked')?.value,
+        handles: document.querySelector('input[name="handles"]:checked')?.value,
+        chain: document.querySelector('input[name="chain"]:checked')?.value,
+        pedals: document.querySelector('input[name="pedals"]:checked')?.value,
+        reflectors: document.querySelector('input[name="reflectors"]:checked')?.value,
+        breakPads: document.querySelector('input[name="breakPads"]:checked')?.value,
+        breakLevers: document.querySelector('input[name="breakLevers"]:checked')?.value,
+        breakCables: document.querySelector('input[name="breakCables"]:checked')?.value,
+        breakDisks: document.querySelector('input[name="breakDisks"]:checked')?.value,
+        gearCables: document.querySelector('input[name="gearCables"]:checked')?.value,
+        mudguards: document.querySelector('input[name="mudguards"]:checked')?.value,
+        stem: document.querySelector('input[name="stem"]:checked')?.value,
+        rearGear: document.querySelector('input[name="rearGear"]:checked')?.value,
+        frontGear: document.querySelector('input[name="frontGear"]:checked')?.value,
+        rimsAndSpokes: document.querySelector('input[name="rimsAndSpokes"]:checked')?.value,
+        rearSuspension: document.querySelector('input[name="rearSuspension"]:checked')?.value,
+        frontSuspension: document.querySelector('input[name="frontSuspension"]:checked')?.value,
+        saddle: document.querySelector('input[name="saddle"]:checked')?.value,
+
+        // Functional check components
+        rearLights: document.querySelector('input[name="rearLights"]:checked')?.value,
+        rearBreak: document.querySelector('input[name="rearBreak"]:checked')?.value,
+        derailleurGears: document.querySelector('input[name="derailleurGears"]:checked')?.value,
+        display: document.querySelector('input[name="display"]:checked')?.value,
+        gsmHolder: document.querySelector('input[name="gsmHolder"]:checked')?.value,
+        hubGear: document.querySelector('input[name="hubGear"]:checked')?.value,
+        headLights: document.querySelector('input[name="headLights"]:checked')?.value,
+        frontBreak: document.querySelector('input[name="frontBreak"]:checked')?.value,
+        saddleSuspension: document.querySelector('input[name="saddleSuspension"]:checked')?.value,
+
+        comment: document.getElementById("comment").value
+    };
+
     const formData = {
         bikeId: parseInt(document.getElementById("bikeId").value),
         testType: document.getElementById("testType").value,
-        testBench: document.getElementById("testBench").value
+        testBench: document.getElementById("testBench").value,
+        bikeCondition: bikeCondition
     };
 
     try {
