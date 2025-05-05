@@ -41,7 +41,6 @@ public class QrController {
 
     @GetMapping("/print-qrcode")
     public String printQr(@RequestParam("url") String url, Model model) {
-        // pass through raw (still URL-encoded) so Thymeleaf can build the image src
         model.addAttribute("url", url);
         return "print-qr";
     }
