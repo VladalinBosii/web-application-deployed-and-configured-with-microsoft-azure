@@ -29,6 +29,9 @@ job-test:
   script:
     - chmod +x ./scripts/test.sh
     - ./scripts/test.sh
+  needs:
+    - job: job-build
+      artifacts: true
 
 job-deploy:
   stage: deploy
@@ -36,10 +39,9 @@ job-deploy:
   before_script:
     - apk add --no-cache openssh bash coreutils
   script:
-    - echo "$DOTENV_CONTENT" > scripts/.env
+    - cp "$DOTENV_CONTENT" scripts/.env
     - chmod +x ./scripts/deploy.sh
     - ./scripts/deploy.sh
   needs:
-    - job: job-build
+    - job: job-test
       artifacts: true
-
