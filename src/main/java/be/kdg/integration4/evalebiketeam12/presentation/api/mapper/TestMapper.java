@@ -1,7 +1,11 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api.mapper;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.BikeModel;
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Test;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.ReportDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TestOverviewDto;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
@@ -60,4 +64,27 @@ public interface TestMapper {
     @Mapping(source = "bikeCondition.comment", target = "comment")
     ReportDto toReportDto(Test test);
     List<ReportDto> toReportDtoList(List<Test> tests);
+
+    @Mapping(target = "testId", source = "testId")
+    @Mapping(target = "technicianName", expression = "java(getTechnicianFullName(test.getTechnician()))")
+    @Mapping(target = "customerName", expression = "java(getOwnerFullName(test.getBike().getOwner()))")
+    @Mapping(target = "bikeModel", expression = "java(getBikeModelName(test.getBike().getBikeModel()))")
+    @Mapping(target = "workshop", source = "testBench.bikeShop.name")
+    @Mapping(target = "savedAt", source = "savedAt")
+    TestOverviewDto toTestOverviewDto(Test test);
+    List<TestOverviewDto> toTestOverviewDtoList(List<Test> tests);
+
+
+    default String getTechnicianFullName(Technician technician) {
+        return technician.getFirstName() + " " + technician.getLastName();
+    }
+
+    default String getOwnerFullName(BikeOwner owner) {
+        return owner.getFirstName() + " " + owner.getLastName();
+    }
+
+    default String getBikeModelName(BikeModel bikeModel) {
+        return bikeModel.getBrand() + " " + bikeModel.getType();
+    }
+
 }

@@ -5,8 +5,10 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Entity
@@ -72,8 +74,7 @@ public class Test {
 
     public Double getMaxWheelPowerPercentage() {
 
-        return 0.0;
-       // return Math.abs((getMaxWheelPower()-bike.getBikeModel().get)/bike.getBikeModel().getEngineTorque())*100;
+        return Math.abs((getMaxWheelPowerMeasured()-bike.getBikeModel().getEnginePowerMax())/bike.getBikeModel().getEnginePowerMax())*100;
     }
 
     public int getScoreTestProcedures(){
@@ -99,15 +100,60 @@ public class Test {
     }
 
     public Double getAvailableCapacity(){
-        return 0.0;
+        List<TestResult> sortedResults = results.stream()
+                .sorted(Comparator.comparing(TestResult::getTimestamp))
+                .toList();
+        double initialSOC = sortedResults.getFirst().getBatteryCapacity();
+        double finalSOC = sortedResults.getLast().getBatteryCapacity();
+
+        if (initialSOC == 100.0 && finalSOC == 0.0) {
+            long durationHours = Duration.between(
+                    sortedResults.getFirst().getTimestamp(),
+                    sortedResults.getLast().getTimestamp()
+            ).toHours();
+
+            double averagePower = sortedResults.stream()
+                    .mapToDouble(tr -> tr.getBatteryVoltage() * tr.getBatteryCurrent())
+                    .average()
+                    .orElse(0.0);
+
+            return averagePower * durationHours;
+        }
+
+        double totalEnergy = 0.0;
+
+        for (int i = 1; i < sortedResults.size(); i++) {
+            TestResult prev = sortedResults.get(i - 1);
+            TestResult curr = sortedResults.get(i);
+
+            // Convert current from mA to A if necessary
+            double currentPrev = prev.getBatteryCurrent();
+            double currentCurr = curr.getBatteryCurrent();
+
+            // Calculate time difference in HOURS
+            double deltaHours = Duration.between(prev.getTimestamp(), curr.getTimestamp()).toSeconds() / 3600.0;
+
+            // Calculate power (W = V * A)
+            double powerPrev = prev.getBatteryVoltage() * currentPrev;
+            double powerCurr = curr.getBatteryVoltage() * currentCurr;
+
+            // Only consider discharge periods (negative power)
+            if (powerPrev < 0 && powerCurr < 0) {
+                double avgPower = (Math.abs(powerPrev) + Math.abs(powerCurr)) / 2.0;
+                totalEnergy += avgPower * deltaHours;
+            }
+        }
+            return totalEnergy;
     }
 
     public Double getBatteryHealth(){
-        return 0.0;
+
+        return getAvailableCapacity()/bike.getAccuCapacity();
     }
 
     public int getBatteryScore(){
-        return 0;
+
+        return (int) Math.round(getBatteryHealth());
     }
 
     public String getAxles(){

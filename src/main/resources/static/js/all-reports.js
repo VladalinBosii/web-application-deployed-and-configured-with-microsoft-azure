@@ -1,6 +1,6 @@
 window.onload = async function() {
     try {
-        const response = await fetch("/api/test-overview");
+        const response = await fetch("/api/tests/all");
         if (!response.ok) throw new Error("Failed to fetch test data");
 
         const tests = await response.json();

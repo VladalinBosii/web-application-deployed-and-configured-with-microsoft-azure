@@ -9,39 +9,27 @@ import java.util.Optional;
 
 public interface TestRepository extends JpaRepository<Test, String> {
     @Query("""
-       SELECT
-           t.testId,
-           CONCAT(tech.firstName, ' ', tech.lastName),
-           CONCAT(owner.firstName, ' ', owner.lastName),
-           CONCAT(model.brand, ' ', model.type),
-           shop.name,
-           t.savedAt
-       FROM Test t
-       JOIN t.technician tech
-       JOIN t.bike b
-       JOIN b.owner owner
-       JOIN b.bikeModel model
-       JOIN t.testBench bench
-       JOIN bench.bikeShop shop
-       ORDER BY t.savedAt DESC
+        SELECT t
+        FROM Test t
+        JOIN FETCH t.technician tech
+        JOIN FETCH t.bike b
+        JOIN FETCH b.owner owner
+        JOIN FETCH b.bikeModel model
+        JOIN FETCH t.testBench bench
+        JOIN FETCH bench.bikeShop shop
+        ORDER BY t.savedAt DESC
     """)
     List<Test> findAllTestOverviews();
 
     @Query("""
-       SELECT
-           t.testId,
-           CONCAT(tech.firstName, ' ', tech.lastName),
-           CONCAT(owner.firstName, ' ', owner.lastName),
-           CONCAT(model.brand, ' ', model.type),
-           shop.name,
-           t.savedAt
-       FROM Test t
-       JOIN t.technician tech
-       JOIN t.bike b
-       JOIN b.owner owner
-       JOIN b.bikeModel model
-       JOIN t.testBench bench
-       JOIN bench.bikeShop shop
+       SELECT t
+        FROM Test t
+        JOIN FETCH t.technician tech
+        JOIN FETCH t.bike b
+        JOIN FETCH b.owner owner
+        JOIN FETCH b.bikeModel model
+        JOIN FETCH t.testBench bench
+        JOIN FETCH bench.bikeShop shop
            JOIN shop.profiles p ON TYPE(p) = Technician or TYPE(p) = Admin
                WHERE p.email = :email
        ORDER BY t.savedAt DESC
@@ -49,20 +37,14 @@ public interface TestRepository extends JpaRepository<Test, String> {
     List<Test> findAllTestOverviewsByEmployeeEmail(String email);
 
     @Query("""
-       SELECT
-           t.testId,
-           CONCAT(tech.firstName, ' ', tech.lastName),
-           CONCAT(owner.firstName, ' ', owner.lastName),
-           CONCAT(model.brand, ' ', model.type),
-           shop.name,
-           t.savedAt
-       FROM Test t
-       JOIN t.technician tech
-       JOIN t.bike b
-       JOIN b.owner owner
-       JOIN b.bikeModel model
-       JOIN t.testBench bench
-       JOIN bench.bikeShop shop
+       SELECT t
+        FROM Test t
+        JOIN FETCH t.technician tech
+        JOIN FETCH t.bike b
+        JOIN FETCH b.owner owner
+        JOIN FETCH b.bikeModel model
+        JOIN FETCH t.testBench bench
+        JOIN FETCH bench.bikeShop shop
        WHERE owner.email = :email
        ORDER BY t.savedAt DESC
     """)
@@ -91,4 +73,12 @@ public interface TestRepository extends JpaRepository<Test, String> {
         LEFT JOIN FETCH test.results r
         WHERE test.testId = :testId""")
     Optional<Test> findByIdWithBike(String testId);
+
+    @Query("""
+    SELECT test FROM Test test
+        LEFT JOIN FETCH test.bike b
+        LEFT JOIN FETCH b.bikeModel m
+        LEFT JOIN FETCH b.owner owner
+        LEFT JOIN FETCH test.results r""")
+    List<Test> findAllTestsWithBikes();
 }

@@ -22,8 +22,12 @@ public class TestsController {
     }
 
     @GetMapping("/all")
-    public List<TestOverviewDto> getAllTests() {
-        return null;
+    public ResponseEntity<List<TestOverviewDto>> getAllTests() {
+        var tests = testService.getAllTests();
+        if (tests.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(testMapper.toTestOverviewDtoList(tests));
     }
 
     @GetMapping("/{testId}")
