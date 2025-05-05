@@ -1,0 +1,15 @@
+[Unit]
+Description=eVALeBike-Team12
+After=network.target
+[Service]
+User={{SSH_USER}}
+WorkingDirectory={{APP_DIR}}
+ExecStart=/usr/bin/java -jar {{APP_DIR}}/app.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
