@@ -51,8 +51,9 @@ job-deploy:
     - chmod +x ./scripts/deploy.sh
     - ./scripts/deploy.sh
   needs:
-    - job: job-test
+    - job: job-build
       artifacts: true
+    - job: job-test
   only:
     - main
     - infrastructure
