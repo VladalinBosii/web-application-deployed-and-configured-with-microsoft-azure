@@ -45,24 +45,25 @@ public class TestsController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/{testId}/report")
+    @GetMapping("/{testId}/visuals")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@testServiceImpl.isAuthorized(#testId))")
     public  ResponseEntity<List<TimeSeriesDto>> getVisualReport(
             @PathVariable String testId,
             @RequestParam List<String> metrics,
             @RequestParam(defaultValue = "raw") String mode,
-            @RequestParam(defaultValue = "1min") String interval
+            @RequestParam(defaultValue = "1min") int interval
     ) {
         Duration duration = parseInterval(interval);
         List<TimeSeriesDto> results = visualReportService.getTimeSeriesData(testId,metrics,mode,duration);
         return ResponseEntity.ok(results);
     }
 
-    private Duration parseInterval(String interval) {
+    private Duration parseInterval(int interval) {
         return switch (interval) {
-            case "1s" -> Duration.ofSeconds(1);
-            case "10s" -> Duration.ofSeconds(10);
-            case "1min" -> Duration.ofMinutes(1);
-            case "5min" -> Duration.ofMinutes(5);
+            case 1 -> Duration.ofSeconds(1);
+            case 10 -> Duration.ofSeconds(10);
+            case 60 -> Duration.ofMinutes(1);
+            case 300 -> Duration.ofMinutes(5);
             default -> throw new IllegalArgumentException("Invalid interval: " + interval);
         };
     }

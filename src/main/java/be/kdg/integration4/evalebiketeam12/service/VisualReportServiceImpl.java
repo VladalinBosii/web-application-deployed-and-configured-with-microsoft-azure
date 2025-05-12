@@ -8,10 +8,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,27 +22,34 @@ public class VisualReportServiceImpl implements VisualReportService {
 
     @Override
     public List<TimeSeriesDto> getTimeSeriesData(String testId, List<String> metrics, String mode, Duration interval) {
+        if (metrics == null || metrics.isEmpty()){
+            throw new IllegalArgumentException("At least one metric must be specified");
+        }
+
+        if (!Arrays.asList("raw","normalized").contains(mode.toLowerCase())){
+            throw new IllegalArgumentException("Mode must be one of 'raw' or 'normalized'");
+        }
         List<TestResult> rawResults = testResultRepository.findByTestId(testId);
 
-        Map<LocalDateTime, List<TestResult>> groupedResults = new HashMap<>();
+        Map<LocalDateTime, List<TestResult>> groupedResults = groupByInterval(rawResults,interval);
 
         List<TimeSeriesDto> results = new ArrayList<>();
 
         for (Map.Entry<LocalDateTime, List<TestResult>> entry : groupedResults.entrySet()) {
-            LocalDateTime roundedTimestamp = entry.getKey();
-            List<TestResult> group = entry.getValue();
-            Map<String, Double> valueMap = new HashMap<>();
+            Map<String,Double> valueMap = new HashMap<>();
+
             for (String metric : metrics) {
-                double avg = computeAverage(group, metric); // e.g. "enginePowerWatt"
-                valueMap.put(metric, avg);
+            double avg = computeAverage(entry.getValue(), metric);
+            valueMap.put(metric, avg);
             }
 
             if ("normalized".equalsIgnoreCase(mode)) {
                 valueMap = normalize(valueMap);
             }
 
-            results.add(new TimeSeriesDto(roundedTimestamp, valueMap));
+            results.add(new TimeSeriesDto(entry.getKey(), valueMap));
         }
+        results.sort(Comparator.comparing(TimeSeriesDto::timestamp));
 
         return results;
     }
@@ -74,7 +78,16 @@ public class VisualReportServiceImpl implements VisualReportService {
             case "batteryCurrent" -> result.getBatteryCurrent();
             case "enginePowerWatt" -> result.getEnginePowerWatt();
             case "wheelPowerWatt" -> result.getWheelPowerWatt();
-            // Add more cases as needed
+            case "batteryTemperatureCelsius" -> result.getBatteryTemperatureCelsius();
+            case "torqueCrankNm" -> result.getTorqueCrankNm();
+            case "batteryCapacity" -> result.getBatteryCapacity();
+            case "bikeWheelSpeedKmh" -> result.getBikeWheelSpeedKmh();
+            case "cadanceRpm" -> result.getCadanceRpm();
+            case "engineRpm" -> result.getEngineRpm();
+            case "rolHz" -> result.getRolHz();
+            case "horizontalInclination" -> result.getHorizontalInclination();
+            case "verticalInclination" -> result.getVerticalInclination();
+
             default -> throw new IllegalArgumentException("Unknown metric: " + metric);
         };
     }
@@ -84,7 +97,6 @@ public class VisualReportServiceImpl implements VisualReportService {
         double max = values.values().stream().mapToDouble(Double::doubleValue).max().orElse(1);
         double min = values.values().stream().mapToDouble(Double::doubleValue).min().orElse(0);
         double range = max - min == 0 ? 1 : max - min;
-
         return values.entrySet().stream()
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,

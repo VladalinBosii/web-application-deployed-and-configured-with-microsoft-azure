@@ -24,4 +24,7 @@ public class ReportController {
         return "reports";
     }
 
+    @GetMapping("/visual-report")
+    public String showVisualReport() {return "visual-report";}
+
 }

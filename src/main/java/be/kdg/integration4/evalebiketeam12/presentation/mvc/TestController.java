@@ -24,13 +24,5 @@ public class TestController {
         mav.setViewName("test-portal");
         return mav;
     }
-    @GetMapping("/visual-report")
-    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
-    public ModelAndView inspection() {
-        var mav = new ModelAndView();
-        mav.setViewName("visual-report");
-        return mav;
-    }
-
 
 }
