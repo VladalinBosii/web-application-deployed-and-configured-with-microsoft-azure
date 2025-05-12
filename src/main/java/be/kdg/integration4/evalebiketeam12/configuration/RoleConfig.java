@@ -1,7 +1,7 @@
 package be.kdg.integration4.evalebiketeam12.configuration;
 
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.Profile;
-import be.kdg.integration4.evalebiketeam12.domain.Profiles.Requestable;
+import be.kdg.integration4.evalebiketeam12.domain.Profiles.Registerable;
 import org.reflections.Reflections;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,10 +13,10 @@ public class RoleConfig {
     private static final String PROFILE_PACKAGE = "be.kdg.integration4.evalebiketeam12.domain.Profiles";
 
     @Bean
-    public List<Class<? extends Profile>> requestableRoles() {
+    public List<Class<? extends Profile>> roleOptions() {
         Reflections reflections = new Reflections(PROFILE_PACKAGE);
         return reflections.getSubTypesOf(Profile.class).stream()
-                .filter(clazz -> clazz.isAnnotationPresent(Requestable.class))
+                .filter(clazz -> clazz.isAnnotationPresent(Registerable.class))
                 .collect(Collectors.toList());
     }
 }

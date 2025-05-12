@@ -16,6 +16,7 @@ import java.util.List;
 @DiscriminatorValue("BIKEOWNER")
 @NoArgsConstructor
 @Data
+@Registerable
 public class BikeOwner extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
     private final List<Bike> bikes = new ArrayList<>();

@@ -1,5 +1,6 @@
 package be.kdg.integration4.evalebiketeam12.service;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -9,6 +10,9 @@ import org.springframework.stereotype.Service;
 public class EmailNotificationServiceImpl implements EmailNotificationService {
 
     private final JavaMailSender mailSender;
+
+    @Value("${base-url}")
+    private String baseUrl;
 
     public EmailNotificationServiceImpl(JavaMailSender mailSender) {
         this.mailSender = mailSender;
