@@ -56,4 +56,14 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
             "JOIN bs.profiles e ON TYPE(e) = Admin or TYPE(e) = Technician " +
             "WHERE b.id = :bikeId AND e.email = :email")
     boolean existsByIdAndEmployeeEmail(@Param("bikeId") long bikeId, String email);
+
+//    @Query("""
+//        select b
+//          from Test t
+//          join t.bike b
+//          left join fetch b.bikeModel
+//          left join fetch b.owner
+//         where t.testId = :testId
+//        """)
+//    Optional<Bike> findByTestIdWithBikeModelAndOwner(String testId);
 }

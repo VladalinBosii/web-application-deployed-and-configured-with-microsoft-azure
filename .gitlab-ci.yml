@@ -1,0 +1,57 @@
+image: gradle:8.12.1-jdk21
+
+stages:
+  - build
+  - test
+  - deploy
+  - destroy
+  - provision
+
+job-build:
+  stage: build
+  script:
+    - chmod +x ./scripts/build.sh
+    - ./scripts/build.sh
+  artifacts:
+    paths:
+      - build/libs/*.jar
+
+job-test:
+  stage: test
+  services:
+    - name: postgres:17.2-alpine
+      alias: postgres_boardgames_db
+  variables:
+    POSTGRES_DB: $POSTGRES_DB
+    POSTGRES_USER: $POSTGRES_USER
+    POSTGRES_PASSWORD: $POSTGRES_PASSWORD
+    SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_boardgames_db:5432/${POSTGRES_DB}
+  script:
+    - chmod +x ./scripts/test.sh
+    - ./scripts/test.sh
+  needs:
+    - job: job-build
+      artifacts: true
+
+job-deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh bash coreutils
+  script:
+    - |
+      if [ -z "${DOTENV_CONTENT:-}" ]; then
+        echo "❌ DOTENV_CONTENT is not set or empty!"
+        exit 1
+      else
+        echo "DOTENV_CONTENT path: $DOTENV_CONTENT"
+        ls -l "$DOTENV_CONTENT"
+      fi
+    - cp "$DOTENV_CONTENT" .env
+    - chmod +x ./scripts/deploy.sh
+    - ./scripts/deploy.sh
+  needs:
+    - job: job-build
+      artifacts: true
+    - job: job-test
+
