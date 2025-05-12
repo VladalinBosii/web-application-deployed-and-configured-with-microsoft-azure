@@ -38,6 +38,10 @@ window.onload = async function() {
              href="/report?testId=${encodeURIComponent(test.testId)}">
             <i class="bi bi-eye-fill"></i> View
           </a>
+          <a class="data-dashboard-btn-primary data-dashboard-btn-table"
+             href="/visual-report?testId=${encodeURIComponent(test.testId)}">
+            <i class="bi bi-graph-down"></i> Visual
+          </a>
         </td>
       </tr>`;
         }
