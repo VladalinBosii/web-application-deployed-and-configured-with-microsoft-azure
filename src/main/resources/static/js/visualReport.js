@@ -221,7 +221,14 @@ document.addEventListener('DOMContentLoaded', function() {
             batteryTemperatureCelsius: 'Battery Temperature',
             enginePowerWatt: 'Engine Power',
             wheelPowerWatt: 'Wheel Power',
-            torqueCrankNm: 'Crank Torque'
+            torqueCrankNm: 'Crank Torque',
+            batteryCapacity: 'Battery Capacity',
+            bikeWheelSpeedKmh: 'Wheel Speed ',
+            cadanceRpm: 'Cadence',
+            engineRpm: 'Engine',
+            rolHz: 'Rol',
+            horizontalInclination: 'Horizontal Inclination',
+            verticalInclination: 'Vertical inclination'
         };
         return labels[metric] || metric;
     }
@@ -233,7 +240,14 @@ document.addEventListener('DOMContentLoaded', function() {
             batteryTemperatureCelsius: '°C',
             enginePowerWatt: 'Watts (W)',
             wheelPowerWatt: 'Watts (W)',
-            torqueCrankNm: 'Newton-meters (Nm)'
+            torqueCrankNm: 'Newton-meters (Nm)',
+            batteryCapacity: 'Percentage (%)',
+            bikeWheelSpeedKmh: 'Kilometer/h (Kmh)',
+            cadanceRpm: 'Revolutions Per Minute (Rpm)',
+            engineRpm: 'Revolutions Per Minute (Rpm)',
+            rolHz: 'Hertz (Hz)',
+            horizontalInclination: 'Angle Degree (°)',
+            verticalInclination: 'Angle Degree (°)'
         };
         return units[metric] || '';
     }

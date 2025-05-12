@@ -37,6 +37,7 @@ public class BikeModelsController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public ResponseEntity<BikeModelDto> createBikeModel (@RequestBody @Valid NewBikeModelDto newBikeModelDto) {
         var bikeModelOptional = bikeModelService.addBikeModel(
                 newBikeModelDto.brand(), newBikeModelDto.type(), newBikeModelDto.bikeSize()
