@@ -29,8 +29,8 @@ public class Test {
     @Embedded
     private BikeCondition bikeCondition;
 
-    private double horizontalRange = 3.0; // default value
-    private double verticalRange = 3.0; // default value
+    private double horizontalRange;
+    private double verticalRange;
 
     public Double getEnginePowerMaxMeasured() {
         return results.stream()

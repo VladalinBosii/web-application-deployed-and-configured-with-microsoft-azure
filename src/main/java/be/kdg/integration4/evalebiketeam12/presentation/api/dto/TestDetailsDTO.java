@@ -4,5 +4,7 @@ package be.kdg.integration4.evalebiketeam12.presentation.api.dto;
             long bikeId,
             String testType,
             String testBench,
-            BikeConditionDto bikeCondition
+            BikeConditionDto bikeCondition,
+            double horizontalRange,
+            double verticalRange
     ) {}

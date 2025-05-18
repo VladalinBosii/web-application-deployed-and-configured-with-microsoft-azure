@@ -127,14 +127,19 @@ document.getElementById('testForm').addEventListener('submit', async (e) => {
         frontBreak: document.querySelector('input[name="frontBreak"]:checked')?.value,
         saddleSuspension: document.querySelector('input[name="saddleSuspension"]:checked')?.value,
 
+
         comment: document.getElementById("comment").value
+
     };
 
     const formData = {
         bikeId: parseInt(document.getElementById("bikeId").value),
         testType: document.getElementById("testType").value,
         testBench: document.getElementById("testBench").value,
-        bikeCondition: bikeCondition
+        bikeCondition: bikeCondition,
+        horizontalRange: parseFloat(document.getElementById("horizontalMin")?.value || 3.0),
+        verticalRange: parseFloat(document.getElementById("verticalMin")?.value || 3.0)
+
     };
 
     try {
