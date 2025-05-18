@@ -29,6 +29,9 @@ public class Test {
     @Embedded
     private BikeCondition bikeCondition;
 
+    private double horizontalRange = 3.0; // default value
+    private double verticalRange = 3.0; // default value
+
     public Double getEnginePowerMaxMeasured() {
         return results.stream()
                 .mapToDouble(TestResult::getEnginePowerWatt)
@@ -103,47 +106,21 @@ public class Test {
         List<TestResult> sortedResults = results.stream()
                 .sorted(Comparator.comparing(TestResult::getTimestamp))
                 .toList();
-        double initialSOC = sortedResults.getFirst().getBatteryCapacity();
-        double finalSOC = sortedResults.getLast().getBatteryCapacity();
 
-        if (initialSOC == 100.0 && finalSOC == 0.0) {
-            long durationHours = Duration.between(
-                    sortedResults.getFirst().getTimestamp(),
-                    sortedResults.getLast().getTimestamp()
-            ).toHours();
-
-            double averagePower = sortedResults.stream()
-                    .mapToDouble(tr -> tr.getBatteryVoltage() * tr.getBatteryCurrent())
-                    .average()
-                    .orElse(0.0);
-
-            return averagePower * durationHours;
-        }
-
-        double totalEnergy = 0.0;
-
+        double availableCapacity = 0.0;
         for (int i = 1; i < sortedResults.size(); i++) {
-            TestResult prev = sortedResults.get(i - 1);
-            TestResult curr = sortedResults.get(i);
+            var prev = sortedResults.get(i - 1);
+            var curr = sortedResults.get(i);
 
-            // Convert current from mA to A if necessary
-            double currentPrev = prev.getBatteryCurrent();
-            double currentCurr = curr.getBatteryCurrent();
+            double avgPower = (prev.getBatteryVoltage() * prev.getBatteryCurrent() +
+                    curr.getBatteryVoltage() * curr.getBatteryCurrent()) / 2.0;
 
-            // Calculate time difference in HOURS
-            double deltaHours = Duration.between(prev.getTimestamp(), curr.getTimestamp()).toSeconds() / 3600.0;
-
-            // Calculate power (W = V * A)
-            double powerPrev = prev.getBatteryVoltage() * currentPrev;
-            double powerCurr = curr.getBatteryVoltage() * currentCurr;
-
-            // Only consider discharge periods (negative power)
-            if (powerPrev < 0 && powerCurr < 0) {
-                double avgPower = (Math.abs(powerPrev) + Math.abs(powerCurr)) / 2.0;
-                totalEnergy += avgPower * deltaHours;
-            }
+            Duration duration = Duration.between(prev.getTimestamp(), curr.getTimestamp());
+            double durationHours = duration.toMillis() / 3600000.0;
+            availableCapacity += avgPower * durationHours;
         }
-            return totalEnergy;
+
+        return availableCapacity;
     }
 
     public Double getBatteryHealth(){
@@ -157,11 +134,37 @@ public class Test {
     }
 
     public String getAxles(){
-        return "";
+        double maxHorizontalInclination = results.stream()
+                .mapToDouble(TestResult::getHorizontalInclination)
+                .max()
+                .orElse(0.0);
+
+        double minHorizontalInclination = results.stream()
+                .mapToDouble(TestResult::getHorizontalInclination)
+                .min()
+                .orElse(0.0);
+
+        if((maxHorizontalInclination-minHorizontalInclination)>horizontalRange){
+            return "Bad";
+        }
+        else return "Good";
     }
 
     public String getTrapsas(){
-        return "";
+        double maxVerticalInclination = results.stream()
+                .mapToDouble(TestResult::getVerticalInclination)
+                .max()
+                .orElse(0.0);
+
+        double minVerticalInclination = results.stream()
+                .mapToDouble(TestResult::getVerticalInclination)
+                .min()
+                .orElse(0.0);
+
+        if((maxVerticalInclination-minVerticalInclination)>verticalRange){
+            return "Bad";
+        }
+        else return "Good";
     }
 
     public int getBearingsHealthScore(){

@@ -255,4 +255,28 @@ function showVisualizeButton(testId) {
     `;
 }
 
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle Visual Inspection toggle
+    const visualCollapse = document.getElementById('visualInspection');
+    const visualChevron = document.querySelector('[data-bs-target="#visualInspection"] svg');
+
+    visualCollapse.addEventListener('show.bs.collapse', function() {
+        visualChevron.classList.replace('bi-chevron-down', 'bi-chevron-up');
+    });
+    visualCollapse.addEventListener('hide.bs.collapse', function() {
+        visualChevron.classList.replace('bi-chevron-up', 'bi-chevron-down');
+    });
+
+    // Handle Functional Check toggle
+    const functionalCollapse = document.getElementById('functionalCheck');
+    const functionalChevron = document.querySelector('[data-bs-target="#functionalCheck"] svg');
+
+    functionalCollapse.addEventListener('show.bs.collapse', function() {
+        functionalChevron.classList.replace('bi-chevron-down', 'bi-chevron-up');
+    });
+    functionalCollapse.addEventListener('hide.bs.collapse', function() {
+        functionalChevron.classList.replace('bi-chevron-up', 'bi-chevron-down');
+    });
+});
+
 

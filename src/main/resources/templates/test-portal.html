@@ -30,6 +30,22 @@
         <form id="testForm">
           <input type="hidden" id="bikeId" name="bikeId" />
 
+          <div class="mb-3">
+            <button
+                    type="button"
+                    class="btn btn-outline-secondary w-100"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#visualInspection"
+                    aria-expanded="false"
+                    aria-controls="visualInspection"
+            >
+              Visual Inspection Checklist
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+              </svg>
+            </button>
+          </div>
+          <div class="collapse" id="visualInspection">
           <div class="mb-4 p-3 bg-white rounded shadow-sm border">
             <h5 class="fw-bold mb-3">Visual Inspection Checklist</h5>
             <div class="table-responsive">
@@ -52,161 +68,178 @@
                   <td><input type="radio" name="tires" value="NEUTRAL"></td>
                   <td><input type="radio" name="tires" value="GOOD"></td>
                   <td><input type="radio" name="tires" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="tires" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="tires" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Bell</td>
                   <td><input type="radio" name="bell" value="VERY_BAD" required></td>
                   <td><input type="radio" name="bell" value="BAD"></td>
                   <td><input type="radio" name="bell" value="NEUTRAL"></td>
                   <td><input type="radio" name="bell" value="GOOD"></td>
                   <td><input type="radio" name="bell" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="bell" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="bell" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Cranks</td>
                   <td><input type="radio" name="cranks" value="VERY_BAD" required></td>
                   <td><input type="radio" name="cranks" value="BAD"></td>
                   <td><input type="radio" name="cranks" value="NEUTRAL"></td>
                   <td><input type="radio" name="cranks" value="GOOD"></td>
                   <td><input type="radio" name="cranks" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="cranks" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="cranks" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Electrical Wiring</td>
                   <td><input type="radio" name="elWiring" value="VERY_BAD" required></td>
                   <td><input type="radio" name="elWiring" value="BAD"></td>
                   <td><input type="radio" name="elWiring" value="NEUTRAL"></td>
                   <td><input type="radio" name="elWiring" value="GOOD"></td>
                   <td><input type="radio" name="elWiring" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="elWiring" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="elWiring" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Frame</td>
                   <td><input type="radio" name="frame" value="VERY_BAD" required></td>
                   <td><input type="radio" name="frame" value="BAD"></td>
                   <td><input type="radio" name="frame" value="NEUTRAL"></td>
                   <td><input type="radio" name="frame" value="GOOD"></td>
                   <td><input type="radio" name="frame" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="frame" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="frame" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Handles</td>
                   <td><input type="radio" name="handles" value="VERY_BAD" required></td>
                   <td><input type="radio" name="handles" value="BAD"></td>
                   <td><input type="radio" name="handles" value="NEUTRAL"></td>
                   <td><input type="radio" name="handles" value="GOOD"></td>
                   <td><input type="radio" name="handles" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="handles" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="handles" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Chain</td>
                   <td><input type="radio" name="chain" value="VERY_BAD" required></td>
                   <td><input type="radio" name="chain" value="BAD"></td>
                   <td><input type="radio" name="chain" value="NEUTRAL"></td>
                   <td><input type="radio" name="chain" value="GOOD"></td>
                   <td><input type="radio" name="chain" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="chain" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="chain" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Pedals</td>
                   <td><input type="radio" name="pedals" value="VERY_BAD" required></td>
                   <td><input type="radio" name="pedals" value="BAD"></td>
                   <td><input type="radio" name="pedals" value="NEUTRAL"></td>
                   <td><input type="radio" name="pedals" value="GOOD"></td>
                   <td><input type="radio" name="pedals" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="pedals" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="pedals" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Reflectors</td>
                   <td><input type="radio" name="reflectors" value="VERY_BAD" required></td>
                   <td><input type="radio" name="reflectors" value="BAD"></td>
                   <td><input type="radio" name="reflectors" value="NEUTRAL"></td>
                   <td><input type="radio" name="reflectors" value="GOOD"></td>
                   <td><input type="radio" name="reflectors" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="reflectors" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="reflectors" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Brake Pads</td>
                   <td><input type="radio" name="breakPads" value="VERY_BAD" required></td>
                   <td><input type="radio" name="breakPads" value="BAD"></td>
                   <td><input type="radio" name="breakPads" value="NEUTRAL"></td>
                   <td><input type="radio" name="breakPads" value="GOOD"></td>
                   <td><input type="radio" name="breakPads" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="breakPads" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="breakPads" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Brake Levers</td>
                   <td><input type="radio" name="breakLevers" value="VERY_BAD" required></td>
                   <td><input type="radio" name="breakLevers" value="BAD"></td>
                   <td><input type="radio" name="breakLevers" value="NEUTRAL"></td>
                   <td><input type="radio" name="breakLevers" value="GOOD"></td>
                   <td><input type="radio" name="breakLevers" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="breakLevers" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="breakLevers" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Brake Cables</td>
                   <td><input type="radio" name="breakCables" value="VERY_BAD" required></td>
                   <td><input type="radio" name="breakCables" value="BAD"></td>
                   <td><input type="radio" name="breakCables" value="NEUTRAL"></td>
                   <td><input type="radio" name="breakCables" value="GOOD"></td>
                   <td><input type="radio" name="breakCables" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="breakCables" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="breakCables" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Brake Disks</td>
                   <td><input type="radio" name="breakDisks" value="VERY_BAD" required></td>
                   <td><input type="radio" name="breakDisks" value="BAD"></td>
                   <td><input type="radio" name="breakDisks" value="NEUTRAL"></td>
                   <td><input type="radio" name="breakDisks" value="GOOD"></td>
                   <td><input type="radio" name="breakDisks" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="breakDisks" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="breakDisks" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Gear Cables</td>
                   <td><input type="radio" name="gearCables" value="VERY_BAD" required></td>
                   <td><input type="radio" name="gearCables" value="BAD"></td>
                   <td><input type="radio" name="gearCables" value="NEUTRAL"></td>
                   <td><input type="radio" name="gearCables" value="GOOD"></td>
                   <td><input type="radio" name="gearCables" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="gearCables" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="gearCables" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Mudguards</td>
                   <td><input type="radio" name="mudguards" value="VERY_BAD" required></td>
                   <td><input type="radio" name="mudguards" value="BAD"></td>
                   <td><input type="radio" name="mudguards" value="NEUTRAL"></td>
                   <td><input type="radio" name="mudguards" value="GOOD"></td>
                   <td><input type="radio" name="mudguards" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="mudguards" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="mudguards" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Stem</td>
                   <td><input type="radio" name="stem" value="VERY_BAD" required></td>
                   <td><input type="radio" name="stem" value="BAD"></td>
                   <td><input type="radio" name="stem" value="NEUTRAL"></td>
                   <td><input type="radio" name="stem" value="GOOD"></td>
                   <td><input type="radio" name="stem" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="stem" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="stem" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Rear Gear</td>
                   <td><input type="radio" name="rearGear" value="VERY_BAD" required></td>
                   <td><input type="radio" name="rearGear" value="BAD"></td>
                   <td><input type="radio" name="rearGear" value="NEUTRAL"></td>
                   <td><input type="radio" name="rearGear" value="GOOD"></td>
                   <td><input type="radio" name="rearGear" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="rearGear" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="rearGear" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Front Gear</td>
                   <td><input type="radio" name="frontGear" value="VERY_BAD" required></td>
                   <td><input type="radio" name="frontGear" value="BAD"></td>
                   <td><input type="radio" name="frontGear" value="NEUTRAL"></td>
                   <td><input type="radio" name="frontGear" value="GOOD"></td>
                   <td><input type="radio" name="frontGear" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="frontGear" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="frontGear" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Rims & Spokes</td>
                   <td><input type="radio" name="rimsAndSpokes" value="VERY_BAD" required></td>
                   <td><input type="radio" name="rimsAndSpokes" value="BAD"></td>
                   <td><input type="radio" name="rimsAndSpokes" value="NEUTRAL"></td>
                   <td><input type="radio" name="rimsAndSpokes" value="GOOD"></td>
                   <td><input type="radio" name="rimsAndSpokes" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="rimsAndSpokes" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="rimsAndSpokes" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Rear Suspension</td>
                   <td><input type="radio" name="rearSuspension" value="VERY_BAD" required></td>
                   <td><input type="radio" name="rearSuspension" value="BAD"></td>
                   <td><input type="radio" name="rearSuspension" value="NEUTRAL"></td>
                   <td><input type="radio" name="rearSuspension" value="GOOD"></td>
                   <td><input type="radio" name="rearSuspension" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="rearSuspension" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="rearSuspension" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Front Suspension</td>
                   <td><input type="radio" name="frontSuspension" value="VERY_BAD" required></td>
                   <td><input type="radio" name="frontSuspension" value="BAD"></td>
                   <td><input type="radio" name="frontSuspension" value="NEUTRAL"></td>
                   <td><input type="radio" name="frontSuspension" value="GOOD"></td>
                   <td><input type="radio" name="frontSuspension" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="frontSuspension" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="frontSuspension" value="NOT_APPLICABLE" checked></td></tr>
                 <tr><td>Saddle</td>
                   <td><input type="radio" name="saddle" value="VERY_BAD" required></td>
                   <td><input type="radio" name="saddle" value="BAD"></td>
                   <td><input type="radio" name="saddle" value="NEUTRAL"></td>
                   <td><input type="radio" name="saddle" value="GOOD"></td>
                   <td><input type="radio" name="saddle" value="VERY_GOOD"></td>
-                  <td><input type="radio" name="saddle" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="saddle" value="NOT_APPLICABLE" checked></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
+          </div>
 
 
-          <div class="mb-4 p-3 bg-white rounded shadow-sm border">
+          <div class="mb-3">
+            <button
+                    type="button"
+                    class="btn btn-outline-secondary w-100"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#functionalCheck"
+                    aria-expanded="false"
+                    aria-controls="functionalCheck"
+            >
+              Toggle Functional Check
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+              </svg>
+            </button>
+          </div>
+          <div class="collapse" id="functionalCheck">
+            <div class="mb-4 p-3 bg-white rounded shadow-sm border">
             <h5 class="fw-bold mb-3">Functional Check</h5>
             <div class="table-responsive">
               <table class="table table-bordered align-middle">
@@ -222,50 +255,79 @@
                 <tr><td>Rear Lights</td>
                   <td><input type="radio" name="rearLights" value="WORKING" required></td>
                   <td><input type="radio" name="rearLights" value="BROKEN"></td>
-                  <td><input type="radio" name="rearLights" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="rearLights" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Rear Brake</td>
                   <td><input type="radio" name="rearBreak" value="WORKING" required></td>
                   <td><input type="radio" name="rearBreak" value="BROKEN"></td>
-                  <td><input type="radio" name="rearBreak" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="rearBreak" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Derailleur Gears</td>
                   <td><input type="radio" name="derailleurGears" value="WORKING" required></td>
                   <td><input type="radio" name="derailleurGears" value="BROKEN"></td>
-                  <td><input type="radio" name="derailleurGears" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="derailleurGears" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Display</td>
                   <td><input type="radio" name="display" value="WORKING" required></td>
                   <td><input type="radio" name="display" value="BROKEN"></td>
-                  <td><input type="radio" name="display" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="display" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>GSM Holder</td>
                   <td><input type="radio" name="gsmHolder" value="WORKING" required></td>
                   <td><input type="radio" name="gsmHolder" value="BROKEN"></td>
-                  <td><input type="radio" name="gsmHolder" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="gsmHolder" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Hub Gear</td>
                   <td><input type="radio" name="hubGear" value="WORKING" required></td>
                   <td><input type="radio" name="hubGear" value="BROKEN"></td>
-                  <td><input type="radio" name="hubGear" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="hubGear" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Head Lights</td>
                   <td><input type="radio" name="headLights" value="WORKING" required></td>
                   <td><input type="radio" name="headLights" value="BROKEN"></td>
-                  <td><input type="radio" name="headLights" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="headLights" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Front Brake</td>
                   <td><input type="radio" name="frontBreak" value="WORKING" required></td>
                   <td><input type="radio" name="frontBreak" value="BROKEN"></td>
-                  <td><input type="radio" name="frontBreak" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="frontBreak" value="NOT_APPLICABLE" checked></td></tr>
 
                 <tr><td>Saddle Suspension</td>
                   <td><input type="radio" name="saddleSuspension" value="WORKING" required></td>
                   <td><input type="radio" name="saddleSuspension" value="BROKEN"></td>
-                  <td><input type="radio" name="saddleSuspension" value="NOT_APPLICABLE"></td></tr>
+                  <td><input type="radio" name="saddleSuspension" value="NOT_APPLICABLE" checked></td></tr>
                 </tbody>
               </table>
             </div>
+          </div>
+          </div>
+          <div class="mb-4 p-3 bg-white rounded shadow-sm border">
+            <div class="mb-3">
+            <label class="form-label fw-bold">Horizontal Inclination Range (°)</label>
+              <div class="col">
+                <input
+                        type="number"
+                        class="form-control"
+                        placeholder="Horizontal Range"
+                        name="horizontalMin"
+                        step="0.01"
+                        required
+                >
+              </div>
+          </div>
+            <div class="mb-3">
+            <label class="form-label fw-bold">Vertical Inclination Range (°)</label>
+              <div class="col">
+                <input
+                        type="number"
+                        class="form-control"
+                        placeholder="Vertical Range"
+                        name="verticalMin"
+                        step="0.01"
+                        required
+                >
+              </div>
+          </div>
           </div>
 
           <div class="mb-3">
