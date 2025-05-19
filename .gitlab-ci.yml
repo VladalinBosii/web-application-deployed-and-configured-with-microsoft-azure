@@ -1,16 +1,4 @@
 image: gradle:8.12.1-jdk21
-variables:
-  INT4SERVER: $APP_SERVER
-  DOCKER_TLS_CERTDIR: ""
-  DOCKER_HOST: "tcp://docker:2376"
-  DOCKERHUB_USER: $DOCKERHUB_USER
-  DOCKERHUB_PASS: $DOCKERHUB_PASS
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: $CI_COMMIT_REF_SLUG
-
-services:
-  - name: docker:dind
-    alias: docker
 
 stages:
   - build
@@ -26,11 +14,18 @@ build:
     - java
   script:
     - chmod +x ./gradlew
-    - ./gradlew bootJar
+    - ./gradlew --build-cache assemble
   artifacts:
     paths:
       - build/libs/*.jar
     expire_in: 1 week
+
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - .gradle
 
 test:
   stage: test
@@ -38,30 +33,42 @@ test:
     - docker
     - gradle
     - java
-  image: gradle:8.12.1-jdk21        # still has JDK & Gradle
   services:
-    - name: docker:dind             # your DinD sidecar
-      alias: docker
+    - postgres:17.2-alpine
   variables:
-    DOCKER_HOST: "tcp://docker:2376"
-    DOCKER_TLS_CERTDIR: ""          # required for Docker-in-Docker
-  before_script:
-    - apt-get update
-    - apt-get install -y docker.io docker-compose-plugin
+    POSTGRES_DB: 'testDB'
+    POSTGRES_USER: 'spring'
+    POSTGRES_PASSWORD: 'spring'
+    CI_DB_HOST_PORT: 'postgres:5432'
+
   script:
     - chmod +x ./gradlew
-    - docker compose up -d          # now Docker CLI is available
-    - ./gradlew test \
-      -D spring.profiles.active=dev
-  after_script:
-    - docker compose down
-  needs:
-    - job: build
-      artifacts: true
+    - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
 deploy:
   stage: deploy
   image: docker:stable
+  services:
+    - name: docker:dind
+      alias: docker
+  variables:
+    INT4SERVER: $APP_SERVER
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKERHUB_USER: $DOCKER_HUB_USERNAME
+    DOCKERHUB_PASS: $DOCKER_HUB_PASSWORD
+    IMAGE_NAME: $CI_REGISTRY_IMAGE
+    IMAGE_TAG: $CI_COMMIT_REF_SLUG
   tags:
     - docker
   before_script:
@@ -69,7 +76,7 @@ deploy:
       echo "$DOCKERHUB_PASS" | docker login -u $DOCKERHUB_USER --password-stdin
 
     - |
-      mkdir -p ~/. ssh
+      mkdir -p ~/.ssh
       echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlab_runner
       chmod 600 ~/.ssh/gitlab_runner
       eval "$(ssh-agent -s)"
@@ -80,8 +87,8 @@ deploy:
     - |
       docker build -t $IMAGE_NAME:$IMAGE_TAG .
       docker push $IMAGE_NAME:$IMAGE_TAG
-      ssh azureuser@$INT4SERVER "docker pull $IMAGE_NAME:IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
-      ssh azureuser@$INT4SERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
+      ssh azureuser@$INT4SERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
+      ssh azureuser@$INT4SERVER "docker run -e SQL_USER=$SQL_USER -e SQL_PASS=$SQL_PASS -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
 

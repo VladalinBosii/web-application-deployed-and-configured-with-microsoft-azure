@@ -5,8 +5,8 @@ COPY . .
 RUN gradle bootJar --no-daemon
 
 # Runtime stage
-FROM eclipse-temurine:21-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=builder /app/build/libs/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java","-jar","app.jar","--spring.profiles.active=dev"]
+ENTRYPOINT ["java","-jar","app.jar","--spring.profiles.active=prod"]

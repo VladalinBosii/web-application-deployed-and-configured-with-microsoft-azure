@@ -178,3 +178,15 @@ resource "azurerm_linux_virtual_machine" "gitlab_runner_vm" {
   } 
 }
 
+data "azurerm_mssql_server" "sql_server" {
+  name                = "sqldb-integration4-fc"
+  resource_group_name = "rg-integration4-fc"
+}
+
+
+resource "azurerm_mssql_firewall_rule" "allow_appserver" {
+  name                = "AllowAppServer"
+  server_id           = data.azurerm_mssql_server.sql_server.id
+  start_ip_address    = azurerm_public_ip.pip.ip_address
+  end_ip_address      = azurerm_public_ip.pip.ip_address
+}
