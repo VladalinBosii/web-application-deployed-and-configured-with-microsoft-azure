@@ -76,7 +76,7 @@ deploy:
       echo "$DOCKERHUB_PASS" | docker login -u $DOCKERHUB_USER --password-stdin
 
     - |
-      mkdir -p ~/. ssh
+      mkdir -p ~/.ssh
       echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlab_runner
       chmod 600 ~/.ssh/gitlab_runner
       eval "$(ssh-agent -s)"
