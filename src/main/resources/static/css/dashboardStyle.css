@@ -173,7 +173,21 @@ footer {
     color: var(--primary);
     margin-right: 0.5rem;
 }
+.no-print{
 
+}
+
+.report-card{
+    max-width: 95%;
+    margin: 0 auto;
+    position: relative;
+}
+
+
+.force-page-break{
+    page-break-before: always;
+    break-before: page;
+}
 /*for reports-overview page*/
 
 
