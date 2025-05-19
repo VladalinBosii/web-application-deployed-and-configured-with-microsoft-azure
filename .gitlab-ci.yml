@@ -41,7 +41,7 @@ test:
     - java
   before_script:
     - |
-      apk add --no-cache docker-compose
+      apt-get update && apt-get install -y docker-compose
       docker-compose -f docker-compose.yml up -d
       until docker exec $(docker-compose -f docker-compose.yml ps -q postgresboardgames_db) pg_isready -U spring -d evalebikeDB -h localhost; do 
         sleep 2
