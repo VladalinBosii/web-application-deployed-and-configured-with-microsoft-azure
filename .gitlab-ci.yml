@@ -58,17 +58,17 @@ test:
 deploy:
   stage: deploy
   image: docker:stable
+  services:
+    - name: docker:dind
+      alias: docker
   variables:
     INT4SERVER: $APP_SERVER
     DOCKER_TLS_CERTDIR: ""
     DOCKER_HOST: "tcp://docker:2376"
-    DOCKERHUB_USER: $DOCKERHUB_USERNAME
-    DOCKERHUB_PASS: $DOCKERHUB_PASSWORD
+    DOCKERHUB_USER: $DOCKER_HUB_USERNAME
+    DOCKERHUB_PASS: $DOCKER_HUB_PASSWORD
     IMAGE_NAME: $CI_REGISTRY_IMAGE
     IMAGE_TAG: $CI_COMMIT_REF_SLUG
-  services:
-    - name: docker:dind
-      alias: docker
   tags:
     - docker
   before_script:
