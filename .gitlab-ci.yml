@@ -1,5 +1,4 @@
-image: gradle:8.12.1-jdk21
-
+image: openjdk:21-jdk
 variables:
   INT4SERVER: $APP_SERVER
   DOCKER_TLS_CERTDIR: ""
@@ -41,7 +40,7 @@ test:
     - java
   before_script:
     - |
-      apt-get update && apt-get install -y docker-compose python3-distutils
+      apt-get update && apt-get install -y docker-compose
       docker-compose -f docker-compose.yml up -d
       until docker exec $(docker-compose -f docker-compose.yml ps -q postgresboardgames_db) pg_isready -U spring -d evalebikeDB -h localhost; do 
         sleep 2
