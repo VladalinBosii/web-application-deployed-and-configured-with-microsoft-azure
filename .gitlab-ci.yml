@@ -34,15 +34,21 @@ build:
 
 test:
   stage: test
-  tags:
-    - docker
-    - gradle
-    - java
+  image: gradle:8.12.1-jdk21        # still has JDK & Gradle
+  services:
+    - name: docker:dind             # your DinD sidecar
+      alias: docker
+  variables:
+    DOCKER_HOST: "tcp://docker:2376"
+    DOCKER_TLS_CERTDIR: ""          # required for Docker-in-Docker
   before_script:
-    - docker compose up -d
+    - apt-get update
+    - apt-get install -y docker.io docker-compose-plugin
   script:
     - chmod +x ./gradlew
-    - ./gradlew test -D spring.profiles.active=test
+    - docker compose up -d          # now Docker CLI is available
+    - ./gradlew test \
+      -D spring.profiles.active=dev
   after_script:
     - docker compose down
   needs:
