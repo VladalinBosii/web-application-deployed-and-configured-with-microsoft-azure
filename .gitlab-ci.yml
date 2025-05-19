@@ -8,9 +8,7 @@ variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
   IMAGE_TAG: $CI_COMMIT_REF_SLUG
 
-services:
-  - name: docker:dind
-    alias: docker
+
 
 stages:
   - build
@@ -33,6 +31,10 @@ build:
     expire_in: 1 week
 
 test:
+  image: carlosedp/jdk21-docker:latest
+  services:
+  - name: docker:dind
+    alias: docker
   stage: test
   tags:
     - docker
@@ -42,7 +44,7 @@ test:
     - docker compose up -d
   script:
     - chmod +x ./gradlew
-    - ./gradlew test -D spring.profiles.active=test
+    - ./gradlew test -D spring.profiles.active=dev
   after_script:
     - docker compose down
   needs:
