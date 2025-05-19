@@ -216,8 +216,6 @@ function populateFunctionalInspection(data) {
     }).join('');
 }
 
-
-
 document
     .getElementById('generateQr')
     .addEventListener('click', () => {
