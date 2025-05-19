@@ -26,11 +26,18 @@ build:
     - java
   script:
     - chmod +x ./gradlew
-    - ./gradlew bootJar
+    - ./gradlew --build-cache assemble
   artifacts:
     paths:
       - build/libs/*.jar
     expire_in: 1 week
+
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: push
+    paths:
+      - build
+      - .gradle
 
 test:
   stage: test
@@ -38,26 +45,27 @@ test:
     - docker
     - gradle
     - java
-  image: gradle:8.12.1-jdk21        # still has JDK & Gradle
   services:
-    - name: docker:dind             # your DinD sidecar
-      alias: docker
+    - postgres:17.2-alpine
   variables:
-    DOCKER_HOST: "tcp://docker:2376"
-    DOCKER_TLS_CERTDIR: ""          # required for Docker-in-Docker
-  before_script:
-    - apt-get update
-    - apt-get install -y docker.io docker-compose-plugin
+    POSTGRES_DB: 'testDB'
+    POSTGRES_USER: 'spring'
+    POSTGRES_PASSWORD: 'spring'
+    CI_DB_HOST_PORT: 'postgres:5432'
+
   script:
     - chmod +x ./gradlew
-    - docker compose up -d          # now Docker CLI is available
-    - ./gradlew test \
-      -D spring.profiles.active=dev
-  after_script:
-    - docker compose down
-  needs:
-    - job: build
-      artifacts: true
+    - ./gradlew check
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
 deploy:
   stage: deploy
@@ -94,3 +102,4 @@ destroy:
   script:
     - scripts/destroy.sh
   when: manual
+
