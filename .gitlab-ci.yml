@@ -1,4 +1,4 @@
-image: openjdk:21-jdk
+image: gradle:8.12.1-jdk21
 variables:
   INT4SERVER: $APP_SERVER
   DOCKER_TLS_CERTDIR: ""
@@ -39,17 +39,12 @@ test:
     - gradle
     - java
   before_script:
-    - |
-      apt-get update && apt-get install -y docker-compose
-      docker-compose -f docker-compose.yml up -d
-      until docker exec $(docker-compose -f docker-compose.yml ps -q postgresboardgames_db) pg_isready -U spring -d evalebikeDB -h localhost; do 
-        sleep 2
-      done
+    - docker compose up -d
   script:
     - chmod +x ./gradlew
     - ./gradlew test -D spring.profiles.active=test
   after_script:
-    - docker-compose -f docker-compose.yml down
+    - docker compose down
   needs:
     - job: build
       artifacts: true
