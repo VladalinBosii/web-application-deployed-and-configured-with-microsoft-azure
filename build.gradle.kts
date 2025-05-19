@@ -67,7 +67,8 @@ dependencies {
     implementation ("com.google.zxing:core:3.5.1")
     implementation ("com.google.zxing:javase:3.5.1")
 
-
+    //Azure-sql-server 
+    implementation ("com.microsoft.sqlserver:mssql-jdbc:12.8.1.jre11")
 }
 
 tasks.withType<Test> {
