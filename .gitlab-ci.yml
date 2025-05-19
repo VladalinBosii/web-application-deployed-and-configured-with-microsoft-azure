@@ -26,6 +26,7 @@ build:
     - gradle
     - java
   script:
+    - chmod +x ./gradlew
     - ./gradlew bootJar
   artifacts:
     paths:
@@ -46,6 +47,7 @@ test:
         sleep 2
       done
   script:
+    - chmod +x ./gradlew
     - ./gradlew test -D spring.profiles.active=test
   after_script:
     - docker-compose -f docker-compose.yml down
