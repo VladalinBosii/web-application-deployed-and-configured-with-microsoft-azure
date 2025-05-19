@@ -1,16 +1,4 @@
 image: gradle:8.12.1-jdk21
-variables:
-  INT4SERVER: $APP_SERVER
-  DOCKER_TLS_CERTDIR: ""
-  DOCKER_HOST: "tcp://docker:2376"
-  DOCKERHUB_USER: $DOCKERHUB_USER
-  DOCKERHUB_PASS: $DOCKERHUB_PASS
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: $CI_COMMIT_REF_SLUG
-
-services:
-  - name: docker:dind
-    alias: docker
 
 stages:
   - build
@@ -70,6 +58,17 @@ test:
 deploy:
   stage: deploy
   image: docker:stable
+  variables:
+    INT4SERVER: $APP_SERVER
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_HOST: "tcp://docker:2376"
+    DOCKERHUB_USER: $DOCKERHUB_USER
+    DOCKERHUB_PASS: $DOCKERHUB_PASS
+    IMAGE_NAME: $CI_REGISTRY_IMAGE
+    IMAGE_TAG: $CI_COMMIT_REF_SLUG
+  services:
+    - name: docker:dind
+      alias: docker
   tags:
     - docker
   before_script:
@@ -102,4 +101,3 @@ destroy:
   script:
     - scripts/destroy.sh
   when: manual
-
