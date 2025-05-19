@@ -34,6 +34,10 @@ build:
 
 test:
   stage: test
+  tags:
+    - docker
+    - gradle
+    - java
   image: gradle:8.12.1-jdk21        # still has JDK & Gradle
   services:
     - name: docker:dind             # your DinD sidecar
