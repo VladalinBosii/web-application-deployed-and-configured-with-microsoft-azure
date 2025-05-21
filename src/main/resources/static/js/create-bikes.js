@@ -1,4 +1,11 @@
-import {token, header} from './util/csrf.js'
+let token = '';
+let header = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+    token = document.querySelector('meta[name="_csrf"]')?.content || '';
+    header = document.querySelector('meta[name="_csrf_header"]')?.content || '';
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("bikeForm");
     const messageDiv = document.getElementById("message");

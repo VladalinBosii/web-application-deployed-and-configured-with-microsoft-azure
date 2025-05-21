@@ -1,4 +1,11 @@
-import {token, header} from './util/csrf.js'
+let token = '';
+let header = '';
+
+document.addEventListener('DOMContentLoaded', () => {
+    token = document.querySelector('meta[name="_csrf"]')?.content || '';
+    header = document.querySelector('meta[name="_csrf_header"]')?.content || '';
+});
+
 
 const urlParams = new URLSearchParams(window.location.search);
 const bikeId = urlParams.get('bikeId');
