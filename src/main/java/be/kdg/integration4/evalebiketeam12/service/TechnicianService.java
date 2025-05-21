@@ -12,4 +12,5 @@ public interface TechnicianService {
     boolean changeTechnician(long id, String email, String firstName, String lastName, long bikeShopId);
     boolean isAuthorized(long id);
     Long getIdByEmail(String email);
+    List<Technician> searchTechniciansByBikeShopName(String bikeShopName);
 }

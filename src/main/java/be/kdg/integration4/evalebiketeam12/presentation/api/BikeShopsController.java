@@ -9,7 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.springframework.http.HttpStatus.CREATED;
 
@@ -71,4 +73,21 @@ public class BikeShopsController {
             return ResponseEntity.badRequest().build();
         }
     }
-}
+
+    @GetMapping("/names")
+    public ResponseEntity<List<String>> getAvailableShopNames(){
+        var availableShopNames = bikeShopService.getAllBikeShopsByName();
+        return ResponseEntity.ok(availableShopNames);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<BikeShopDto>> searchBikeShops(@RequestParam String value) {
+        var bikeShops = bikeShopService.searchBikeShopsByCountryOrCity(value);
+        if(bikeShops.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        else {
+            return ResponseEntity.ok(bikeShopMapper.toBikeShopDtoList(bikeShops));
+        }
+    }
+ }

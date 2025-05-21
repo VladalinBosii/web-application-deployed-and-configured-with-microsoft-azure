@@ -20,7 +20,39 @@
     <h2 class="text-center page-header">Bike List</h2>
     <p class="text-center text-muted mb-4">All available bikes</p>
 
+    <!-- Add this filter section -->
+    <div class="row mb-4">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <form id="bikeFilterForm" class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label for="brandFilter" class="form-label">Brand</label>
+                            <select id="brandFilter" class="form-select">
+                                <option value="">All Brands</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="typeFilter" class="form-label">Type</label>
+                            <select id="typeFilter" class="form-select">
+                                <option value="">All Types</option>
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" id="resetFilters" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="bikes" class="row g-4">
+        <!-- inserted here by JavaScript -->
     </div>
 </div>
 <div th:replace="~{fragments/footer :: footer}"></div>

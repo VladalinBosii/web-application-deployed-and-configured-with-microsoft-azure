@@ -5,6 +5,7 @@ import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -39,5 +40,15 @@ public class BikeShopServiceJpa implements BikeShopService {
         bikeShop.setCountry(country);
         bikeShopRepository.save(bikeShop);
         return true;
+    }
+
+    @Override
+    public List<String> getAllBikeShopsByName() {
+        return bikeShopRepository.findBikeShopByName();
+    }
+
+    @Override
+    public List<BikeShop> searchBikeShopsByCountryOrCity(String search) {
+        return bikeShopRepository.findBikesByCountryContainsIgnoreCaseOrCityContainsIgnoreCase(search,search);
     }
 }

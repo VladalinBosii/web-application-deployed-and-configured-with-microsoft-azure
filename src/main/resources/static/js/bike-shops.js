@@ -1,39 +1,100 @@
 import {token, header} from './util/csrf.js'
+
 const bikeShopBody = document.getElementById('bike-shop-body');
+const countryInput = document.getElementById('countryFilter');
+const cityInput = document.getElementById('cityFilter');
+let allBikeShops = [];
+
+// Debounce function to limit API calls during typing
+function debounce(func, timeout = 500) {
+    let timer;
+    return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => { func.apply(this, args); }, timeout);
+    };
+}
 
 async function fetchBikeShops() {
     try {
         const response = await fetch("/api/bike-shops", {
-            headers: {
-                "Accept": "application/json"
-            }
+            headers: { "Accept": "application/json" }
         });
 
-        if (response.status === 200) {
-            const bikeShops = await response.json();
-            bikeShopBody.innerHTML = '';
+        if(!response.ok) throw new Error('Failed to fetch bikeShop data');
 
-            bikeShops.forEach((bikeShop, index) => {
-                const row = document.createElement('tr');
-                row.id = `bike-shop-${bikeShop.id}`;
-                row.className = 'clickable-row';  // Add clickable class
-                row.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td>${bikeShop.name}</td>
-                    <td>${bikeShop.city}</td>
-                    <td>${bikeShop.country}</td>
-                    <td></td> <!-- Empty cell for alignment -->
-                `;
-                bikeShopBody.appendChild(row);
-            });
+        allBikeShops = await response.json();
+        renderBikeShops(allBikeShops);
 
-            attachEventListeners();
-        } else {
-            console.error("Failed to fetch bike shops", response.statusText);
-        }
     } catch (error) {
         console.error("Error fetching bike shops:", error);
+        showError("Error loading bike shops. Please try again later.");
     }
+}
+
+async function fetchFilteredBikeShops(searchValue) {
+    try {
+        const response = await fetch(`/api/bike-shops/search?value=${encodeURIComponent(searchValue)}`, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if(!response.ok) throw new Error('Failed to fetch filtered bikeShop data');
+
+        if (response.status === 204) {
+            renderBikeShops([]); // No content
+        } else {
+            const filteredShops = await response.json();
+            renderBikeShops(filteredShops);
+        }
+
+    } catch (error) {
+        console.error("Error fetching filtered bike shops:", error);
+        showError("Error applying filters. Please try again.");
+    }
+}
+function renderBikeShops(bikeShops) {
+    bikeShopBody.innerHTML = '';
+
+    if (bikeShops.length === 0) {
+        bikeShopBody.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center py-4 text-muted">
+                    No bike shops found matching your criteria
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    bikeShops.forEach((bikeShop, index) => {
+        const row = document.createElement('tr');
+        row.id = `bike-shop-${bikeShop.id}`;
+        row.className = 'clickable-row';
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${bikeShop.name}</td>
+            <td>${bikeShop.city}</td>
+            <td>${bikeShop.country}</td>
+            <td></td>
+        `;
+        bikeShopBody.appendChild(row);
+    });
+
+    attachEventListeners();
+}
+
+function applyFilters() {
+    const country = countryInput.value.trim();
+    const city = cityInput.value.trim();
+
+    // If both filters are empty, show all shops
+    if (!country && !city) {
+        renderBikeShops(allBikeShops);
+        return;
+    }
+
+    // Use city if provided, otherwise use country
+    const searchValue = city || country;
+    fetchFilteredBikeShops(searchValue);
 }
 
 function attachEventListeners() {
@@ -46,6 +107,27 @@ function attachEventListeners() {
     });
 
     document.getElementById('createBikeShopBtn').addEventListener('click', createBikeShop);
+}
+
+function attachFilterListeners() {
+    countryInput.addEventListener('input', debounce(applyFilters));
+    cityInput.addEventListener('input', debounce(applyFilters));
+
+    document.getElementById('resetFilter').addEventListener('click', () => {
+        countryInput.value = '';
+        cityInput.value = '';
+        renderBikeShops(allBikeShops);
+    });
+}
+
+function showError(message) {
+    bikeShopBody.innerHTML = `
+        <tr>
+            <td colspan="5" class="text-center py-4 text-danger">
+                ${message}
+            </td>
+        </tr>
+    `;
 }
 
 function showEditModal(row) {
@@ -141,5 +223,9 @@ async function createBikeShop() {
     }
 }
 
-// Initial fetch
-fetchBikeShops();
+// Initialize the page
+document.addEventListener('DOMContentLoaded', () => {
+    fetchBikeShops();
+    attachFilterListeners();
+    attachEventListeners(); // Make sure this is called
+});

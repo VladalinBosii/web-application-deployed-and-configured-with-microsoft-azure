@@ -86,6 +86,11 @@ public class BikeServiceJpa implements BikeService {
         bike.setOwner(bikeOwner.get());
         return Optional.of(bikeRepository.save(bike));
     }
+
+    @Override
+    public List<Bike> getBikesByBrandAndType(String brand, String type) {
+        return bikeRepository.findBikeByBikeModelBrandAndType(brand,type);
+    }
 //    @Override
 //    @Transactional
 //    public Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId) {
