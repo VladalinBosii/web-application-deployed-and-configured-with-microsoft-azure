@@ -21,3 +21,8 @@ variable "admin_username" {
 variable "public_key_path" {
     default = "~/.ssh/azure_key_4096.pub"
 }
+
+variable "subscription_id" {
+  description = "Azure Subscription ID"
+  type        = string
+}
