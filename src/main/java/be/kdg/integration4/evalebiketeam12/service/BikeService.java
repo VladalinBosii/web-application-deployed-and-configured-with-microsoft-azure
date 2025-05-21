@@ -15,4 +15,5 @@ public interface BikeService {
     List<Bike> getBikesByAuthenthicationWithModelAndOwner();
     Optional<Bike> addBike(String chassisNumber, LocalDate productionDate, double mileage, double accuCapacity, long bikeModelId, long ownerId);
 //    Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId);
+    List<Bike> getBikesByBrandAndType(String brand, String type);
 }

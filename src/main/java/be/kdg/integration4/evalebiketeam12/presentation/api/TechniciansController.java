@@ -44,4 +44,14 @@ public class TechniciansController {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<TechnicianDTO>> searchTechniciansByBikeShopName(@RequestParam String value) {
+        var filteredTechnicians = technicianService.searchTechniciansByBikeShopName(value);
+        if (filteredTechnicians.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.ok(technicianMapper.toTechnicianDTOList(filteredTechnicians));
+        }
+    }
 }

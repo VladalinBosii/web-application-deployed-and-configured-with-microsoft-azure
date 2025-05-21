@@ -7,6 +7,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeModelDtoM
 import be.kdg.integration4.evalebiketeam12.repository.BikeModelRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -37,6 +38,16 @@ public class BikeModelServiceImpl implements BikeModelService {
         newBikeModel.setEnginePowerNominal(enginePowerNominal);
         newBikeModel.setEngineTorque(engineTorque);
         return Optional.of(bikeModelRepository.save(newBikeModel));
+    }
+
+    @Override
+    public Map<String, List<String>> getAvailableBrandsAndTypes() {
+        List<String> brands = bikeModelRepository.findAllBrands();
+        List<String> types = bikeModelRepository.findAllTypes();
+        return Map.of(
+                "brands", brands,
+                "types", types
+        );
     }
 
 

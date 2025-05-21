@@ -1,5 +1,5 @@
 const bikesDiv = document.getElementById('bikes');
-
+let allBikes = [];
 // Fetch bikes data
 async function fetchBikes() {
     try {
@@ -58,6 +58,60 @@ function renderBikes(bikes) {
     `).join('');
 }
 
+function filterBikes() {
+    const brand = document.getElementById('brandFilter').value;
+    const type = document.getElementById('typeFilter').value;
+
+    let filteredBikes = [...allBikes];
+
+    if (brand) {
+        filteredBikes = filteredBikes.filter(bike => bike.brand === brand);
+    }
+    if (type) {
+        filteredBikes = filteredBikes.filter(bike => bike.type === type);
+    }
+
+    renderBikes(filteredBikes);
+}
+
+async function initializeFilters() {
+    try {
+        const response = await fetch('/api/bike-model/filters');
+        if (!response.ok) throw new Error('Failed to fetch filters');
+
+        const { brands, types } = await response.json();
+
+        populateDropdown('typeFilter', types);
+        populateDropdown('brandFilter', brands);
+
+        // Set up filter change listeners
+        document.getElementById('brandFilter').addEventListener('change', filterBikes);
+        document.getElementById('typeFilter').addEventListener('change', filterBikes);
+        document.getElementById('resetFilters').addEventListener('click', resetFilters);
+    } catch (err) {
+        console.error("Failed to load filters", err);
+    }
+}
+
+function populateDropdown(elementId, options) {
+    const dropdown = document.getElementById(elementId);
+    dropdown.innerHTML = '<option value="">All</option>';
+
+    options.forEach(option => {
+        const opt = document.createElement('option');
+        opt.value = option;
+        opt.textContent = option;
+        dropdown.appendChild(opt);
+    });
+}
+
+// Reset all filters
+function resetFilters() {
+    document.getElementById('brandFilter').value = '';
+    document.getElementById('typeFilter').value = '';
+    renderBikes(allBikes); // Show all bikes again
+}
+
 async function loadAndDisplayBikes() {
     try {
         bikesDiv.innerHTML = `
@@ -68,8 +122,9 @@ async function loadAndDisplayBikes() {
                 <p class="mt-3 text-muted">Loading bike collection...</p>
             </div>
         `;
-        const bikes = await fetchBikes();
-        renderBikes(bikes);
+        allBikes = await fetchBikes();
+        renderBikes(allBikes);
+        await initializeFilters()
     } catch (error) {
         console.error("Error:", error);
         bikesDiv.innerHTML = `
@@ -82,6 +137,8 @@ async function loadAndDisplayBikes() {
         `;
     }
 }
+
+
 
 // Initialize
 document.addEventListener('DOMContentLoaded', loadAndDisplayBikes);
