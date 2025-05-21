@@ -11,4 +11,6 @@ public interface ProfileRepository extends JpaRepository<Profile,Long> {
     @Query("SELECT t.id FROM Profile t WHERE t.email = :email")
     Long findIdByEmail (String email);
 
+    @Query("SELECT count(p) > 0 FROM Profile p where p.email = :email AND p.id = :id")
+    boolean existsByEmailAndId(String email,long id);
 }
