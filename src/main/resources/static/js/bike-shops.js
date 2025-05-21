@@ -9,24 +9,25 @@ async function fetchBikeShops() {
             }
         });
 
-        if (response.status === 200) {
+        if (response.ok) {
             const bikeShops = await response.json();
-            bikeShopBody.innerHTML = '';
+            if (response.status === 200){
+                bikeShopBody.innerHTML = '';
 
-            bikeShops.forEach((bikeShop, index) => {
-                const row = document.createElement('tr');
-                row.id = `bike-shop-${bikeShop.id}`;
-                row.className = 'clickable-row';  // Add clickable class
-                row.innerHTML = `
+                bikeShops.forEach((bikeShop, index) => {
+                    const row = document.createElement('tr');
+                    row.id = `bike-shop-${bikeShop.id}`;
+                    row.className = 'clickable-row';  // Add clickable class
+                    row.innerHTML = `
                     <td>${index + 1}</td>
                     <td>${bikeShop.name}</td>
                     <td>${bikeShop.city}</td>
                     <td>${bikeShop.country}</td>
                     <td></td> <!-- Empty cell for alignment -->
                 `;
-                bikeShopBody.appendChild(row);
-            });
-
+                    bikeShopBody.appendChild(row);
+                });
+            }
             attachEventListeners();
         } else {
             console.error("Failed to fetch bike shops", response.statusText);
