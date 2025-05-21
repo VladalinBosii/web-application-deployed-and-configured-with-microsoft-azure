@@ -10,8 +10,9 @@ async function fetchBikeShops() {
         });
 
         if (response.ok) {
-            const bikeShops = await response.json();
             if (response.status === 200){
+                const bikeShops = await response.json();
+
                 bikeShopBody.innerHTML = '';
 
                 bikeShops.forEach((bikeShop, index) => {
