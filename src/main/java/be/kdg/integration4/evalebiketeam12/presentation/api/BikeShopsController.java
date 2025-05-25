@@ -49,7 +49,7 @@ public class BikeShopsController {
     }
 
     @PatchMapping("{id}")
-    public ResponseEntity<Void> updateBikeShop(@PathVariable long id, @RequestBody UpdateBikeShopDto updateBikeShopDto){
+    public ResponseEntity<Void> updateBikeShop(@PathVariable long id, @RequestBody @Valid UpdateBikeShopDto updateBikeShopDto){
         if(bikeShopService.changeBikeShop(id,updateBikeShopDto.name() ,updateBikeShopDto.city(),updateBikeShopDto.country())){
             return ResponseEntity.noContent().build();
         } else {

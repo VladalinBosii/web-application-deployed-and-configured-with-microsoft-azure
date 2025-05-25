@@ -5,6 +5,7 @@ import be.kdg.integration4.evalebiketeam12.presentation.api.dto.TechnicianDTO;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateTechnicianDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.TechnicianMapper;
 import be.kdg.integration4.evalebiketeam12.service.TechnicianService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +38,7 @@ public class TechniciansController {
     @PatchMapping("{technicianId}")
     @PreAuthorize("hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<Void> updateTechnician(@PathVariable long technicianId,
-                                                          @RequestBody UpdateTechnicianDto updatedTechnician) {
+                                                          @RequestBody @Valid UpdateTechnicianDto updatedTechnician) {
         if(technicianService.changeTechnician(technicianId, updatedTechnician.email(), updatedTechnician.firstName(), updatedTechnician.lastName(), updatedTechnician.bikeShopId())){
             return ResponseEntity.noContent().build();
         } else {
