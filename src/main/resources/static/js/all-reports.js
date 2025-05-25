@@ -92,7 +92,7 @@ window.onload = async function() {
                 }
             } catch (err) {
                 console.error(err);
-                alert('❌ Error sending email.');
+                alert('Error sending email.');
                 btn.disabled = false;
                 btn.innerHTML = `<i class="bi bi-envelope-fill"></i> Notify`;
             }

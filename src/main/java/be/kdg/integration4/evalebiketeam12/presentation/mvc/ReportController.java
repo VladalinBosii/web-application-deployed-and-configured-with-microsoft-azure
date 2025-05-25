@@ -24,4 +24,7 @@ public class ReportController {
         return "reports";
     }
 
+    @GetMapping("/compare-reports")
+    public String compareReports() {return "compare-reports";}
+
 }
