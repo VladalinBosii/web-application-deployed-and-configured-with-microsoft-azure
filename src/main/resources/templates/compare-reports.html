@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../static/css/dashboardStyle.css">
     <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
     <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/compare-reports.css}">
 
 </head>
 <body>
@@ -21,6 +22,7 @@
     <h2 class="mb-4"><i class="bi bi-file-diff"></i> Compare Test Reports</h2>
 
     <!-- Comparison Selection Form -->
+    <div class="comparison-form-container">
     <form id="compareForm" th:action="@{/compare-reports}" method="GET">
         <div class="container">
             <div class="row">
@@ -54,6 +56,7 @@
 
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
     </form>
+    </div>
     <div id="comparisonResults" class="container mt-4" style="max-width: 1200px;"></div>
 </div>
 

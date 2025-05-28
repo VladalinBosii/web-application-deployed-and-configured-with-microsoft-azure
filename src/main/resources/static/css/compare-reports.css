@@ -1,0 +1,95 @@
+/* Comparison Table Styles */
+.comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1.5rem 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.comparison-table thead {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+.comparison-table th {
+    color: white;
+    padding: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table tbody tr:nth-child(odd) {
+    background-color: rgba(163, 209, 198, 0.1);
+}
+
+.comparison-table tbody tr:hover {
+    background-color: var(--secondary-color);
+    transition: background-color 0.2s ease;
+}
+
+/* Column-specific styling */
+.comparison-table td:first-child {
+    color: var(--primary-color);
+    font-weight: 600;
+    width: 40%;
+    padding-left: 1.5rem;
+}
+
+.comparison-table td:nth-child(2) {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Special value formatting */
+.comparison-table .value-highlight {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .comparison-table {
+        font-size: 0.9rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 0.8rem;
+    }
+
+    .comparison-table td:first-child {
+        padding-left: 1rem;
+    }
+}
+
+/* Section headers */
+.comparison-section-header {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+/* Table container styling */
+.table-container {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}

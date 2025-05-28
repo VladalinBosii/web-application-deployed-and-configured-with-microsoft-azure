@@ -88,8 +88,11 @@ function renderReport(report) {
 
 function renderBikeDetails(report) {
     return `
-        <table class="table table-bordered table-striped mb-4">
-            <thead class="table-dark">
+
+ <div class="table-container">
+            <h3 class="comparison-section-header">Bike & Model Details</h3>
+            <table class="comparison-table">
+            <thead>
                 <tr><th colspan="2">Bike & Model Details</th></tr>
             </thead>
             <tbody>
@@ -108,14 +111,18 @@ function renderBikeDetails(report) {
                 <tr><td>Engine Power Nominal</td><td>${report.enginePowerNominal}</td></tr>
                 <tr><td>Engine Torque</td><td>${report.engineTorque}</td></tr>
             </tbody>
-        </table>
+            </table>
+        </div>
     `;
 }
 
 function renderTestResults(report) {
     return `
-        <table class="table table-bordered table-striped">
-            <thead class="table-dark">
+
+    <div class="table-container">
+            <h3 class="comparison-section-header">Test Results</h3>
+            <table class="comparison-table">
+            <thead>
                 <tr><th colspan="2">Test Results</th></tr>
             </thead>
             <tbody>
@@ -138,6 +145,8 @@ function renderTestResults(report) {
                 <tr><td>Trapsas Condition</td><td>${report.trapsas}</td></tr>
                 <tr><td>Bearings Health Score</td><td>${report.bearingsHealthScore}</td></tr>
             </tbody>
-        </table>
+            </table>
+        </div>
+
     `;
 }
