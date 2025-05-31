@@ -4,6 +4,8 @@ import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -25,6 +27,7 @@ public class Bike {
     private BikeModel bikeModel;
 
     @OneToMany(mappedBy = "bike", fetch = FetchType.LAZY)
+    @OnDelete(action = OnDeleteAction.SET_NULL)
     private final List<Test> tests= new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
