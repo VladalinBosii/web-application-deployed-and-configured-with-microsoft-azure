@@ -10,7 +10,7 @@ public record NewBikeDto(
         @NotBlank(message = "Chassis number must not be blank")
         String chassisNumber,
 
-        @NotBlank(message = "Production date must be provided")
+        @NotNull(message = "Production date must be provided")
         LocalDate productionDate,
 
         @Positive(message = "Mileage must be a positive number")
