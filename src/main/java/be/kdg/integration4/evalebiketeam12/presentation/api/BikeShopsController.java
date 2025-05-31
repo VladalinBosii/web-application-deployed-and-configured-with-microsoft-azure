@@ -17,7 +17,6 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("/api/bike-shops")
-@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
 public class BikeShopsController {
     private final BikeShopService bikeShopService;
     private final BikeShopListMapper bikeShopListMapper;
@@ -39,6 +38,7 @@ public class BikeShopsController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN') ")
     public ResponseEntity<List<BikeShopDto>> findShops() {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
@@ -49,6 +49,7 @@ public class BikeShopsController {
     }
 
     @PatchMapping("{id}")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<Void> updateBikeShop(@PathVariable long id, @RequestBody @Valid UpdateBikeShopDto updateBikeShopDto){
         if(bikeShopService.changeBikeShop(id,updateBikeShopDto.name() ,updateBikeShopDto.city(),updateBikeShopDto.country())){
             return ResponseEntity.noContent().build();
@@ -59,6 +60,7 @@ public class BikeShopsController {
 
 
     @PostMapping
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<BikeShopDto> createBikeShop (@RequestBody @Valid UpdateBikeShopDto newBikeShopDto){
         var bikeShopOptional = bikeShopService.addBikeShop(
                 newBikeShopDto.name(), newBikeShopDto.city(), newBikeShopDto.country()
@@ -81,6 +83,7 @@ public class BikeShopsController {
     }
 
     @GetMapping("/search")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<BikeShopDto>> searchBikeShops(@RequestParam String value) {
         var bikeShops = bikeShopService.searchBikeShopsByCountryOrCity(value);
         if(bikeShops.isEmpty()) {
