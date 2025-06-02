@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class BikeShopEmployeeViewModel{
+public class ProfileViewModel {
     String email;
     String firstName;
     String lastName;

@@ -54,7 +54,7 @@
     <div class="data-dashboard-container">
         <div class="d-flex justify-content-between align-items-center data-dashboard-header">
             <h2><i class="bi bi-shop data-dashboard-icon"></i> Bike Shops</h2>
-            <button type="button" class="btn data-dashboard-btn-primary" data-bs-toggle="modal" data-bs-target="#createBikeShopModal">
+            <button sec:authorize="hasRole('SUPERADMIN')" type="button" class="btn data-dashboard-btn-primary" data-bs-toggle="modal" data-bs-target="#createBikeShopModal">
                 <i class="bi bi-plus-lg data-dashboard-icon"></i> Add Bike Shop
             </button>
         </div>
@@ -68,6 +68,7 @@
                         <th>Name</th>
                         <th>City</th>
                         <th>Country</th>
+                        <th sec:authorize="hasRole('BIKEOWNER')">Actions</th>
                     </tr>
                     </thead>
                     <tbody id="bike-shop-body">

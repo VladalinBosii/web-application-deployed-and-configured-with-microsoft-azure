@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
+@PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
 public class BikeShopController {
     @GetMapping("/bike-shops")
     public String showBikeShops() {

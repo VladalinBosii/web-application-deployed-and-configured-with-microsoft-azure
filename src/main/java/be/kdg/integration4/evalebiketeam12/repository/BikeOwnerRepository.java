@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface BikeOwnerRepository extends JpaRepository<BikeOwner,Long> {
@@ -21,4 +22,8 @@ public interface BikeOwnerRepository extends JpaRepository<BikeOwner,Long> {
             "JOIN bs.profiles e ON TYPE(e) = Admin or TYPE(e) = Technician " +
             "WHERE bo.id = :bikeOwnerId AND e.email = :email")
     boolean existsByIdAndEmployeeEmail(long bikeOwnerId, String email);
+
+    @Query("""
+        SELECT b FROM BikeOwner b WHERE b.email = :email""")
+    Optional<BikeOwner> findByEmail(@Param("email") String email);
 }
