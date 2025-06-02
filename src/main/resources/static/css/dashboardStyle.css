@@ -191,6 +191,9 @@ body {
 /*for reports-overview page*/
 
 
+
+/*}*/
+
 @media (max-width: 768px) {
     .dashboard-hero {
         clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
@@ -198,5 +201,59 @@ body {
 
     .feature-card {
         margin-bottom: 20px;
+    }
+
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    h2.page-header {
+        font-size: 1.5rem;
+    }
+
+    .card-body form {
+        flex-direction: column;
+    }
+
+    #bikeFilterForm .col-md-5,
+    #bikeFilterForm .col-md-2 {
+        width: 100%;
+    }
+
+    #bikeFilterForm .col-md-2 {
+        margin-top: 10px;
+    }
+
+    .bike-card .card-body {
+        padding: 1rem;
+    }
+
+    .bike-card .card-title {
+        font-size: 1.1rem;
+    }
+
+    .bike-card .card-text {
+        font-size: 0.95rem;
+    }
+
+    .bike-card .btn-primary {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .row.g-4 {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1.5rem;
+    }
+
+    #bikes > .col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
     }
 }

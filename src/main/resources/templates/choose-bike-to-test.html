@@ -2,15 +2,16 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <thymeleaf th:replace="~{fragments/csrf :: csrf}"></thymeleaf>
     <title>All Bikes</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <script th:src="@{/js/bikeChoice.js}" type="module"></script>
-    <script th:src="@{/js/bikeModel.js}" type="module"></script>
+    <script th:src="@{js/bikeChoice.js}" type="module"></script>
+    <script th:src="@{js/bikeModel.js}" type="module"></script>
     <link rel="stylesheet" href="../static/css/dashboardStyle.css">
-    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
-    <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
+    <link rel="stylesheet" th:href="@{css/dashboardStyle.css}">
+    <link rel="stylesheet" th:href="@{css/navbarStyle.css}">
 
 </head>
 <body>

@@ -129,19 +129,23 @@ function showError(message) {
         </tr>
     `;
 }
+const editModalElement = document.getElementById('editBikeShopModal');
+const editModal = new bootstrap.Modal(editModalElement);
 
 function showEditModal(row) {
     const bikeShopId = parseInt(row.id.replace('bike-shop-', ''));
 
-    // Populate modal with current values
+    // Populate modal fields
     document.getElementById('editName').value = row.querySelector('td:nth-child(2)').textContent;
     document.getElementById('editCity').value = row.querySelector('td:nth-child(3)').textContent;
     document.getElementById('editCountry').value = row.querySelector('td:nth-child(4)').textContent;
 
-    const editModal = new bootstrap.Modal(document.getElementById('editBikeShopModal'));
-    editModal.show();
+    // Remove any previous click listeners before adding a new one
+    const updateBtn = document.getElementById('updateBikeShopBtn');
+    const newBtn = updateBtn.cloneNode(true); // clone to remove previous handlers
+    updateBtn.parentNode.replaceChild(newBtn, updateBtn);
 
-    document.getElementById('updateBikeShopBtn').onclick = async function() {
+    newBtn.onclick = async function () {
         const updatedBikeShop = {
             name: document.getElementById('editName').value,
             city: document.getElementById('editCity').value,
@@ -159,11 +163,12 @@ function showEditModal(row) {
             });
 
             if (response.ok) {
-                // Update the row with new values
+                // Update the row
                 row.querySelector('td:nth-child(2)').textContent = updatedBikeShop.name;
                 row.querySelector('td:nth-child(3)').textContent = updatedBikeShop.city;
                 row.querySelector('td:nth-child(4)').textContent = updatedBikeShop.country;
                 alert('Bike shop updated successfully!');
+                editModal.hide();
             } else {
                 const error = await response.json();
                 alert(`Error: ${error.message}`);
@@ -172,8 +177,9 @@ function showEditModal(row) {
             console.error('Error updating bike shop:', error);
             alert('An error occurred while updating the bike shop');
         }
-        editModal.hide();
     };
+
+    editModal.show();
 }
 
 async function createBikeShop() {
