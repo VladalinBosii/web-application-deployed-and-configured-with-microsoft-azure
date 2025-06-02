@@ -12,4 +12,5 @@ public interface BikeShopService {
     boolean changeBikeShop(long id, String name, String city, String country);
     List<String> getAllBikeShopsByName();
     List<BikeShop> searchBikeShopsByCountryOrCity(String search);
+    boolean isBikeOwnerLinked(String email, long bikeShopId);
 }
