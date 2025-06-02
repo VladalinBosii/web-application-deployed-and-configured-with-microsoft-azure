@@ -78,12 +78,12 @@ h1, h2 {
     transform: scale(1.2) rotate(10deg);
 }
 
-footer {
-    background: var(--primary);
-    color: var(--accent);
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
-    padding-top: 80px;
-}
+/*footer {*/
+/*    background: var(--primary);*/
+/*    color: var(--accent);*/
+/*    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);*/
+/*    padding-top: 80px;*/
+/*}*/
 
 @media (max-width: 768px) {
     .hero {

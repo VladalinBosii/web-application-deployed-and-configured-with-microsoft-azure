@@ -222,6 +222,8 @@
     text-decoration: underline;
 }
 
+
+
 @media (max-width: 768px) {
     .data-dashboard-table {
         display: block;
