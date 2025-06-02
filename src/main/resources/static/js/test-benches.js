@@ -133,7 +133,10 @@ async function createTestBench() {
     const version = document.getElementById('createVersion').value;
     const productionDate = document.getElementById('createProductionDate').value;
     const bikeShopId = document.getElementById('createBikeShop').value;
-    const bikeShopName = document.getElementById('createBikeShop').options[bikeShopId].text;
+    const bikeShopSelect = document.getElementById('createBikeShop');
+    const bikeShopName = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
+    console.log(bikeShopName);
+    console.log(bikeShopId);
 
     const newTestBench = {
         bikeShopId: bikeShopId,

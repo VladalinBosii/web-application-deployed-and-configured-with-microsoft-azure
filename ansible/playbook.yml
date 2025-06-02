@@ -85,6 +85,9 @@
   collections:
     - ansible.posix
   become: true
+  vars:
+    duckdns_token: "{{ lookup('env', 'DUCKDNS_TOKEN') }}"
+    cert_email: "radu-matei.enciu@student.kdg.be"
   tasks:
     - name: Ensure .ssh directory exists for azureuser
       file:
@@ -100,7 +103,79 @@
         key: "{{ lookup('file', lookup('env','HOME') + '/.ssh/gitlab_runner.pub') }}"
         state: present
 
-    - name: certonly
+    - name: Create Docker network for reverse proxy and app
+      docker_network:
+        name: app-network-re
+        driver: bridge
 
-    - name: nginx
 
+    - name: Install system dependencies
+      become: true
+      dnf:
+        name:
+          - python3
+          - python3-pip
+        state: present
+
+    - name: Upgrade pip
+      pip:
+        name: pip
+        state: latest
+        executable: pip3
+
+    - name: Install certbot and DuckDNS plugin via pip
+      pip:
+        name:
+          - certbot
+          - certbot-dns-duckdns
+        executable: pip3
+
+    - name: Ensure directory for Certbot logs and config exists
+      file:
+        path: /etc/letsencrypt
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Run certbot to obtain certificate using DuckDNS plugin
+      become: true
+      command: >
+        /usr/local/bin/certbot certonly --non-interactive --agree-tos
+        --email {{ cert_email }}
+        --authenticator dns-duckdns
+        --dns-duckdns-token {{ duckdns_token }}
+        --preferred-challenges dns
+        -d {{ duckdns_domain }}.duckdns.org
+      args:
+        creates: "/etc/letsencrypt/live/{{ duckdns_domain }}.duckdns.org/fullchain.pem"
+
+    - name: Create nginx config directory
+      file:
+        path: /home/azureuser/nginx
+        state: directory
+        owner: azureuser
+        group: azureuser
+        mode: '0755'
+
+    - name: Copy nginx config template
+      template:
+        src: nginx/templates/nginx-default.conf
+        dest: /home/azureuser/nginx/default.conf
+        owner: azureuser
+        group: azureuser
+        mode: '0644'
+
+    - name: Run Nginx reverse proxy container
+      docker_container:
+        name: nginx-re
+        image: nginx:latest
+        restart_policy: always
+        ports:
+          - "80:80"
+          - "443:443"
+        volumes:
+          - /home/azureuser/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+          - /etc/letsencrypt:/etc/letsencrypt:ro
+        networks:
+          - name: app-network-re
