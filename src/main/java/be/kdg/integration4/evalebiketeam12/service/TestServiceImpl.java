@@ -83,7 +83,7 @@ public class TestServiceImpl implements TestService {
     }
 
     @Override
-    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId, BikeCondition condition) {
+    public void saveTest(String testId, Long bikeId, Long testBenchId, Long technicianId, BikeCondition condition, double horizontalRange, double verticalRange) {
         var test = new Test();
         test.setTestId(testId);
         test.setSavedAt(LocalDateTime.now());
@@ -92,6 +92,8 @@ public class TestServiceImpl implements TestService {
         test.setTestBench(testBenchRepository.findById(testBenchId).orElseThrow(() -> new RuntimeException("Bench not found"))) ;
         test.setTechnician(technicianRepository.findById(technicianId).orElseThrow(() -> new RuntimeException("Technician not found")));
         test.setBikeCondition(condition);
+        test.setHorizontalRange(horizontalRange);
+        test.setVerticalRange(verticalRange);
         System.out.println(test.getBikeCondition().getBell());
         testRepository.save(test);
     }

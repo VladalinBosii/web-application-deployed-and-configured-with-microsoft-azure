@@ -11,7 +11,7 @@ import java.util.Optional;
 public interface TestService {
     void saveTestResultsFromCsv(String testId, byte[] csvData);
     Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId);
-    void saveTest(String  testId, Long bikeId, Long technicianId, Long testbenchId, BikeCondition condition);
+    void saveTest(String  testId, Long bikeId, Long technicianId, Long testbenchId, BikeCondition condition,double horizontalRange,double verticalRange);
     List<Test> getAllTests();
     boolean isAuthorized(String testId);
     Optional<Test> getTest(String testId);

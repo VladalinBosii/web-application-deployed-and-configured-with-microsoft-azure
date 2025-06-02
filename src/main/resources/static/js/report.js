@@ -16,16 +16,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
         const reportDto = await response.json();
         populateBikeInfo(reportDto);
-        document
-            .getElementById('generateQr')
-            .addEventListener('click', () => {
-                const current = encodeURIComponent(window.location.href);
-                window.open(`/print-qrcode?url=${current}`, '_blank');
-            });
+
     } catch (err) {
         console.error(err);
         alert("Failed to load auto-generated report. Check console.");
     }
+    document
+        .getElementById('generateQr')
+        .addEventListener('click', () => {
+            const current = encodeURIComponent(window.location.href);
+            window.open(`/print-qrcode?url=${current}`, '_blank');
+        });
+
+    document
+        .getElementById('downloadPdf')
+        .addEventListener('click', () => downloadPDF(testId));
+
 });
 
 function populateBikeInfo(data) {
@@ -210,8 +216,6 @@ function populateFunctionalInspection(data) {
     }).join('');
 }
 
-
-
 document
     .getElementById('generateQr')
     .addEventListener('click', () => {
@@ -219,6 +223,24 @@ document
         window.open(`/print-qrcode?url=${current}`, '_blank');
     });
 
+function downloadPDF(id) {
+    const pdfContainer = document.getElementById("pdf-content");
+    const opt = {
+        margin:       0.3,
+        filename:     'test-report-' + id + '.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  {
+            scale:       2,
+            scrollY:     0,
+            useCORS:     true,
+            ignoreElements: el => el.classList.contains('no-print')
+        },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css' ], before: ['.force-page-break'] },
 
+
+    }
+    return     html2pdf().set(opt).from(pdfContainer).save();
+}
 
 

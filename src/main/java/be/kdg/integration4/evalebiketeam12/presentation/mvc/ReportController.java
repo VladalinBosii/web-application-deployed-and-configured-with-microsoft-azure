@@ -27,4 +27,7 @@ public class ReportController {
     @GetMapping("/visual-report")
     public String showVisualReport() {return "visual-report";}
 
+    @GetMapping("/compare-reports")
+    public String compareReports() {return "compare-reports";}
+
 }
