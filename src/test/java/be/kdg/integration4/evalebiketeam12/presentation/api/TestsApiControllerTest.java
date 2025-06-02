@@ -89,7 +89,9 @@ class TestsApiControllerTest {
                 1L,
                 "FULL_TEST",
                 "1",
-                createValidBikeConditionDto()
+                createValidBikeConditionDto(),
+                3,
+                3
         );
 
         BikeModel bikeModel = new BikeModel();
@@ -160,7 +162,7 @@ class TestsApiControllerTest {
         ResponseEntity<TestResponseDTO> response = controller.startTest(testRequest);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        verify(testService, never()).saveTest(any(), any(), any(), any(), any());
+        verify(testService, never()).saveTest(any(), any(), any(), any(), any(), anyDouble(), anyDouble());
     }
 
     @Test
@@ -200,7 +202,7 @@ class TestsApiControllerTest {
         ResponseEntity<TestResponseDTO> response = controller.startTest(testRequest);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        verify(testService, never()).saveTest(any(), any(), any(), any(), any());
+        verify(testService, never()).saveTest(any(), any(), any(), any(), any(),anyDouble(),anyDouble());
     }
 
     @Test
@@ -238,7 +240,9 @@ class TestsApiControllerTest {
                 eq(bike.getId()),
                 eq(Long.parseLong(testRequest.testBench())),
                 eq(1L),
-                any(BikeCondition.class)
+                any(BikeCondition.class),
+                eq(testRequest.horizontalRange()),
+                eq(testRequest.verticalRange())
         );
     }
 
