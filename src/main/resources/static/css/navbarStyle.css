@@ -69,6 +69,13 @@
     text-align: left;
 }
 
+footer {
+    background: var(--primary);
+    color: var(--accent);
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+    padding-top: 80px;
+}
+
 /* Active link styling */
 .eval-nav-link.active {
     background-color: var(--eval-nav-accent) !important;

@@ -1,0 +1,101 @@
+---
+- hosts: all
+  become: true
+  vars:
+    duckdns_token: "{{ lookup('env', 'DUCKDNS_TOKEN') }}"
+  tasks:
+    - name: Create ~/duckdns directory
+      file:
+        path: "/home/{{ ansible_user }}/duckdns"
+        state: directory
+        mode: '0755'
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+
+    - name: Create duck.sh with correct domain/token
+      copy:
+        dest: "/home/{{ ansible_user }}/duckdns/duck.sh"
+        mode: '0700'
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        content: |
+          #!/bin/bash
+          echo url="https://www.duckdns.org/update?domains={{ duckdns_domain }}&token={{ duckdns_token }}&ip=" | curl -k -o ~/duckdns/duck.log -K -
+
+    - name: Add cron job to run duck.sh every 5 minutes
+      cron:
+        name: "DuckDNS update"
+        minute: "*/5"
+        job: "/home/{{ ansible_user }}/duckdns/duck.sh >/dev/null 2>&1"
+        user: "{{ ansible_user }}"
+        state: present
+
+    - name: Run duck.sh once now
+      become_user: "{{ ansible_user }}"
+      command: bash /home/{{ ansible_user }}/duckdns/duck.sh
+
+    - name: Install Docker (and dependencies)
+      shell: |
+        sudo dnf install -y dnf-plugins-core
+        sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+        sudo dnf install -y docker-ce docker-ce-cli containerd.io
+        sudo systemctl enable --now docker
+        sudo usermod -aG docker {{ ansible_user }}
+      args:
+        executable: /bin/bash
+
+- hosts: gitlabrunner
+  collections:
+    - community.crypto
+  become: true
+  vars:
+    gitlab_runner_token: "{{ lookup('env', 'GITLAB_RUNNER_TOKEN') }}"
+  tasks:
+    - name: Install GitLab Runner
+      shell: |
+        curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.rpm.sh" | sudo bash
+        sudo dnf install gitlab-runner -y
+        sudo systemctl enable --now gitlab-runner
+        sudo usermod -aG docker gitlab-runner
+      args:
+        executable: /bin/bash
+
+    - name: Register GitLab runner
+      shell: |
+        sudo gitlab-runner register --non-interactive \
+          --url https://gitlab.com \
+          --name gitlab-runner \
+          --token {{ gitlab_runner_token }} \
+          --executor "docker" \
+          --docker-image "docker:stable"
+
+    - name: Enable privileged mode in config.toml
+      lineinfile:
+        path: /etc/gitlab-runner/config.toml
+        regexp: 'privileged = false'
+        line: 'privileged = true'
+        backrefs: yes
+
+    - name: Restart gitlab-runner
+      systemd:
+        name: gitlab-runner
+        state: restarted
+
+- hosts: appserver
+  collections:
+    - ansible.posix
+  become: true
+  tasks:
+    - name: Ensure .ssh directory exists for azureuser
+      file:
+        path: /home/azureuser/.ssh
+        state: directory
+        mode: '0700'
+        owner: azureuser
+        group: azureuser
+
+    - name: Add local gitlab_runner.pub to authorized_keys
+      authorized_key:
+        user: azureuser
+        key: "{{ lookup('file', lookup('env','HOME') + '/.ssh/gitlab_runner.pub') }}"
+        state: present

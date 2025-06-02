@@ -12,6 +12,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 import static org.springframework.http.HttpStatus.CREATED;
 
@@ -37,6 +38,7 @@ public class BikeModelsController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public ResponseEntity<BikeModelDto> createBikeModel (@RequestBody @Valid NewBikeModelDto newBikeModelDto) {
         var bikeModelOptional = bikeModelService.addBikeModel(
                 newBikeModelDto.brand(), newBikeModelDto.type(), newBikeModelDto.bikeSize()
@@ -53,5 +55,11 @@ public class BikeModelsController {
         } else {
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    @GetMapping("/filters")
+    public ResponseEntity<Map<String, List<String>>> getAvailableFilters() {
+        Map<String, List<String>> filters = bikeModelService.getAvailableBrandsAndTypes();
+        return ResponseEntity.ok(filters);
     }
 }

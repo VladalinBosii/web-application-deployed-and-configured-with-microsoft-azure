@@ -37,3 +37,11 @@ out/
 
 ### Environment Variables ###
 .env
+
+### Terraform ###
+terraform/.terraform/*
+terraform/*.tfstate
+terraform/*.tfstate.backup
+*.log
+*.swp
+terraform/*.tfvars
