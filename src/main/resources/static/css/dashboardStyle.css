@@ -55,12 +55,12 @@ body {
     font-weight: 700;
 }
 
-footer {
-    background: var(--primary);
-    color: var(--accent);
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
-    padding-top: 80px;
-}
+/*footer {*/
+/*    background: var(--primary);*/
+/*    color: var(--accent);*/
+/*    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);*/
+/*    padding-top: 80px;*/
+/*}*/
 
 .form-container {
     background: rgba(255, 255, 255, 0.9);
