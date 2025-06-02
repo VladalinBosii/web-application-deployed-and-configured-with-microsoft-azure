@@ -49,6 +49,8 @@ public class TestsApiController {
         var bike = optionalBike.get();
         var model = bike.getBikeModel();
         var bikeCondition = bikeConditionMapper.toBikeCondition(request.bikeCondition());
+        var horizontalRange = request.horizontalRange();
+        var verticalRange = request.verticalRange();
         Long testbench_id = Long.parseLong(request.testBench());
         Long technician_id = technicianService.getIdByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
         var externalRequest = new TestRequestDTO(
@@ -74,7 +76,7 @@ public class TestsApiController {
         if (responseBody == null || responseBody.id() == null) {
             return ResponseEntity.badRequest().build();
         }
-        testService.saveTest(response.getBody().id(), bike.getId(), testbench_id, technician_id, bikeCondition);
+        testService.saveTest(response.getBody().id(), bike.getId(), testbench_id, technician_id, bikeCondition, horizontalRange, verticalRange);
         return ResponseEntity.ok(responseBody);
 
     }
