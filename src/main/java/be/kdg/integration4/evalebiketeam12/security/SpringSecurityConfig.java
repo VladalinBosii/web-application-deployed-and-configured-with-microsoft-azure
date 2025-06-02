@@ -27,8 +27,8 @@ public class SpringSecurityConfig {
                         .requestMatchers(
                                 "/", "/register", "/index",
                                 "/css/**", "/js/**", "/images/**",
-                                "/webjars/**",                 // ✅ Required for Bootstrap via WebJars
-                                "/bootstrap-icons.css",        // ✅ Or just allow all: "/**/*.css", "/**/*.js"
+                                "/webjars/**",
+                                "/bootstrap-icons.css",
                                 "/favicon.ico"
                         ).permitAll()
                         .anyRequest().authenticated()

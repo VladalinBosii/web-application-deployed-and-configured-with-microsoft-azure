@@ -94,8 +94,6 @@ function renderBikeShops(bikeShops) {
         `;
         bikeShopBody.appendChild(row);
     });
-
-    attachEventListeners();
 }
 
 function applyFilters() {
@@ -114,29 +112,36 @@ function applyFilters() {
 }
 
 function attachEventListeners() {
-    // Handle row clicks for modifiable shops
-    bikeShopBody.addEventListener('click', (event) => {
-        const row = event.target.closest('tr.clickable-row');
-        if (row) {
-            showEditModal(row);
-        }
+    if (bikeShopBody.dataset.listenerAttached) return;
 
-        // Handle link/unlink button clicks
+    bikeShopBody.addEventListener('click', (event) => {
         const linkBtn = event.target.closest('.link-btn');
+        const unlinkBtn = event.target.closest('.unlink-btn');
+        const row = event.target.closest('tr.clickable-row');
+
         if (linkBtn) {
+            event.stopPropagation(); // Prevent triggering row click
             const bikeShopId = linkBtn.getAttribute('data-bikeshop-id');
             updateBikeOwnerLink(bikeShopId, true);
+            return;
         }
 
-        const unlinkBtn = event.target.closest('.unlink-btn');
         if (unlinkBtn) {
+            event.stopPropagation(); // Prevent triggering row click
             const bikeShopId = unlinkBtn.getAttribute('data-bikeshop-id');
             updateBikeOwnerLink(bikeShopId, false);
+            return;
+        }
+
+        if (row) {
+            showEditModal(row);
         }
     });
 
     document.getElementById('createBikeShopBtn').addEventListener('click', createBikeShop);
+    bikeShopBody.dataset.listenerAttached = 'true'; // Mark as initialized
 }
+
 
 async function updateBikeOwnerLink(bikeShopId, addBikeShop) {
     try {

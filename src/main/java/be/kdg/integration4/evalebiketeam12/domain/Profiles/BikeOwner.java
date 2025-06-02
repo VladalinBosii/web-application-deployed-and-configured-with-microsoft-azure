@@ -28,11 +28,11 @@ public class BikeOwner extends Profile {
     @Override
     public void addBikeShop(BikeShop bikeShop) {
         bikeShop.getProfiles().add(this);
-        getBikeShops().add(bikeShop);
+        this.getBikeShops().add(bikeShop);
     }
 
     public void removeBikeShop(BikeShop bikeShop) {
-        getBikeShops().remove(bikeShop);
+        this.getBikeShops().remove(bikeShop);
         bikeShop.getProfiles().remove(this);
     }
 }
