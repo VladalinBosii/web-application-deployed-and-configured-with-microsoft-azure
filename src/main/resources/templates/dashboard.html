@@ -35,7 +35,6 @@
                 <p class="lead">Manage your eBike diagnostics and reports</p>
             </div>
             <!-- Hero Section for ADMIN -->
-
             <div class="col-md-12 text-center" sec:authorize="hasRole('ADMIN')">
                 <h1 class="display-4 mb-3 gradient-text">Admin Dashboard</h1>
                 <p class="lead">Manage your eBike diagnostics system efficiently</p>
@@ -121,7 +120,7 @@
             </a>
         </div>
 
-        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('SUPERADMIN')">
+        <div class="col-md-4 col-6" sec:authorize="hasAnyRole('SUPERADMIN','BIKEOWNER')">
             <a href="/bike-shops" class="text-decoration-none">
                 <div class="feature-card step-card">
                     <div class="text-center">

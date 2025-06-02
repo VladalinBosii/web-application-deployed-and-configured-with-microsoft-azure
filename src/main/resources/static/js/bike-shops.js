@@ -98,7 +98,6 @@ function applyFilters() {
 }
 
 function attachEventListeners() {
-    // Handle row clicks for showing edit modal
     bikeShopBody.addEventListener('click', (event) => {
         const row = event.target.closest('tr.clickable-row');
         if (row) {

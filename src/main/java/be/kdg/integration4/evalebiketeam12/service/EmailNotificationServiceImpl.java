@@ -11,9 +11,6 @@ public class EmailNotificationServiceImpl implements EmailNotificationService {
 
     private final JavaMailSender mailSender;
 
-    @Value("${base-url}")
-    private String baseUrl;
-
     public EmailNotificationServiceImpl(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }

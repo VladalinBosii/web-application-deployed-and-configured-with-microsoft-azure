@@ -29,6 +29,7 @@ public class BikeShopsController {
     }
 
     @GetMapping("/list")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<BikeShopListDto>> findAll() {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
@@ -39,6 +40,7 @@ public class BikeShopsController {
     }
 
     @GetMapping
+    @PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
     public ResponseEntity<List<BikeShopDto>> findShops() {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
@@ -49,6 +51,7 @@ public class BikeShopsController {
     }
 
     @PatchMapping("{id}")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<Void> updateBikeShop(@PathVariable long id, @RequestBody @Valid UpdateBikeShopDto updateBikeShopDto){
         if(bikeShopService.changeBikeShop(id,updateBikeShopDto.name() ,updateBikeShopDto.city(),updateBikeShopDto.country())){
             return ResponseEntity.noContent().build();
@@ -59,6 +62,7 @@ public class BikeShopsController {
 
 
     @PostMapping
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<BikeShopDto> createBikeShop (@RequestBody @Valid UpdateBikeShopDto newBikeShopDto){
         var bikeShopOptional = bikeShopService.addBikeShop(
                 newBikeShopDto.name(), newBikeShopDto.city(), newBikeShopDto.country()
@@ -75,12 +79,14 @@ public class BikeShopsController {
     }
 
     @GetMapping("/names")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<String>> getAvailableShopNames(){
         var availableShopNames = bikeShopService.getAllBikeShopsByName();
         return ResponseEntity.ok(availableShopNames);
     }
 
     @GetMapping("/search")
+    @PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
     public ResponseEntity<List<BikeShopDto>> searchBikeShops(@RequestParam String value) {
         var bikeShops = bikeShopService.searchBikeShopsByCountryOrCity(value);
         if(bikeShops.isEmpty()) {

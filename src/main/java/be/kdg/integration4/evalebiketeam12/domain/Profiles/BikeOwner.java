@@ -1,6 +1,7 @@
 package be.kdg.integration4.evalebiketeam12.domain.Profiles;
 
 import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.Bike;
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.BikeShop;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -20,4 +21,15 @@ import java.util.List;
 public class BikeOwner extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
     private final List<Bike> bikes = new ArrayList<>();
+
+    @Override
+    public void addBikeShop(BikeShop bikeShop) {
+        bikeShop.getProfiles().add(this);
+        getBikeShops().add(bikeShop);
+    }
+
+    public void removeBikeShop(BikeShop bikeShop) {
+        getBikeShops().remove(bikeShop);
+        bikeShop.getProfiles().remove(this);
+    }
 }

@@ -24,14 +24,21 @@ public class SpringSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/register","/index", "/index.html", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers(
+                                "/", "/register", "/index",
+                                "/css/**", "/js/**", "/images/**",
+                                "/webjars/**",                 // ✅ Required for Bootstrap via WebJars
+                                "/bootstrap-icons.css",        // ✅ Or just allow all: "/**/*.css", "/**/*.js"
+                                "/favicon.ico"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
                         .usernameParameter("email")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/dashboard", true)
+                        .defaultSuccessUrl("/dashboard", false)
                         .failureUrl("/login?error=true")
                         .permitAll()
 
@@ -41,8 +48,7 @@ public class SpringSecurityConfig {
                                     if (request.getRequestURI().startsWith("/api")) {
                                         response.setStatus(HttpStatus.FORBIDDEN.value());
                                     } else {
-                                        response.sendRedirect(
-                                                request.getContextPath() + "/login");
+                                        response.sendRedirect(request.getContextPath() + "/login");
                                     }
                                 })
                 )

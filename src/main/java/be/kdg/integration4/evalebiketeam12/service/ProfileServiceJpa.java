@@ -6,6 +6,7 @@ import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import be.kdg.integration4.evalebiketeam12.repository.ProfileRequestRepository;
 import org.apache.poi.sl.draw.geom.GuideIf;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
