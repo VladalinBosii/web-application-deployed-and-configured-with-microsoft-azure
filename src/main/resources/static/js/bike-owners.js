@@ -79,14 +79,29 @@ async function createBikeOwner() {
             const createModal = bootstrap.Modal.getInstance(document.getElementById('createBikeOwnerModal'));
             createModal.hide();
             document.getElementById('createBikeOwnerForm').reset();
-            alert('Bike owner created successfully!');
-        } else {
+            Swal.fire({
+                icon: 'success',
+                title: 'Successful',
+                text: 'Bike owner successfully created.'
+            });
+        }
+
+        else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Could not perform this action.'
+            });
             const error = await response.json();
-            alert(`Error: ${error.message}`);
+            console.log(`Error: ${error.message}`);
         }
     } catch (error) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Sorry! An error occurred while performing this action.'
+        });
         console.error('Error creating bike owner:', error);
-        alert('An error occurred while creating the bike owner');
     }
 }
 // Initial fetch

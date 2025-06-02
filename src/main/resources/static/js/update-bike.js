@@ -79,10 +79,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     body: JSON.stringify(updatedBike)
                 });
 
-                if (!response.ok) throw new Error("Failed to update bike.");
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Successful',
+                        text: 'Bike successfully updated.'
+                    }).then(() => {
+                        setTimeout(() => {
+                            location.reload();
+                        }, 100); // Add a short delay to let modal fully close
+                    });
+                   // location.reload();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Could not perform this action.'
+                    });
+                }
 
-                location.reload(); // Reload to reflect changes
             } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Network Error',
+                    text: 'Sorry! An error occurred while performing this action.'
+                });
                 console.error("Error updating bike:", error);
             }
         });

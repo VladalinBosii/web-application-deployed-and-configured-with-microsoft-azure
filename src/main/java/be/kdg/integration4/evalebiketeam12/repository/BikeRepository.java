@@ -63,4 +63,5 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
             "WHERE bm.brand = :brand AND bm.type = :type")
     List<Bike> findBikeByBikeModelBrandAndType(@Param("brand") String brand, @Param("type") String type);
 
+    boolean existsByChassisNumber(String chassisNumber);
 }

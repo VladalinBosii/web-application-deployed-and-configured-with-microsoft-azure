@@ -7,11 +7,11 @@ import jakarta.validation.constraints.Positive;
 import java.time.LocalDate;
 
 public record NewTestBenchDto(
-        @NotNull
+        @NotNull(message = "This field is mandatory")
         long bikeShopId,
-        @NotBlank
+        @NotBlank(message = "This field is mandatory")
         LocalDate productionDate,
-        @Positive
+        @Positive(message = "The value should be positive")
         long version
 ) {
 }

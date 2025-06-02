@@ -18,9 +18,13 @@ public class Bike {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(nullable = false,unique = true)
     private String chassisNumber;
+    @Column(nullable = false)
     private LocalDate productionDate;
+    @Column(nullable = false)
     private double mileage;
+    @Column(nullable = false)
     private double accuCapacity;
 
     @ManyToOne(fetch = FetchType.LAZY)
