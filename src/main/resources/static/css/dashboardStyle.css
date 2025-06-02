@@ -55,12 +55,12 @@ body {
     font-weight: 700;
 }
 
-footer {
-    background: var(--primary);
-    color: var(--accent);
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
-    padding-top: 80px;
-}
+/*footer {*/
+/*    background: var(--primary);*/
+/*    color: var(--accent);*/
+/*    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);*/
+/*    padding-top: 80px;*/
+/*}*/
 
 .form-container {
     background: rgba(255, 255, 255, 0.9);
@@ -173,7 +173,21 @@ footer {
     color: var(--primary);
     margin-right: 0.5rem;
 }
+.no-print{
 
+}
+
+.report-card{
+    max-width: 95%;
+    margin: 0 auto;
+    position: relative;
+}
+
+
+.force-page-break{
+    page-break-before: always;
+    break-before: page;
+}
 /*for reports-overview page*/
 
 

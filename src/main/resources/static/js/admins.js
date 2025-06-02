@@ -30,7 +30,6 @@ async function fetchAdmins() {
             });
 
             // Attach event listeners after rows are added to the DOM
-            attachEventListeners();
         } else {
             console.error("Failed to fetch admins", response.statusText);
         }
@@ -139,3 +138,4 @@ function showEditModal(row) {
 
 // Fetch admins when the page loads
 fetchAdmins();
+attachEventListeners();

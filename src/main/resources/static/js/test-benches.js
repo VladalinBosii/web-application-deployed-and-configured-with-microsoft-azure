@@ -29,7 +29,6 @@ async function fetchTestBenches() {
                 testBenchBody.appendChild(row);
             });
 
-            attachEventListeners();
         } else {
             console.error("Failed to fetch test benches", response.statusText);
         }
@@ -203,3 +202,4 @@ async function createTestBench() {
 
 // Initial fetch
 fetchTestBenches();
+attachEventListeners();

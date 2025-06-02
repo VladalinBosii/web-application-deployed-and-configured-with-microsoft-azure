@@ -27,7 +27,6 @@ async function fetchBikeOwners() {
                 bikeOwnerDiv.appendChild(row);
             });
 
-            attachEventListeners();
         } else {
             console.error("Failed to fetch bike owners", response.statusText);
         }
@@ -106,3 +105,4 @@ async function createBikeOwner() {
 }
 // Initial fetch
 fetchBikeOwners();
+attachEventListeners();

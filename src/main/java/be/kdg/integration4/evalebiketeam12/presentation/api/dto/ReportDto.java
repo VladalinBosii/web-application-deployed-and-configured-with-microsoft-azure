@@ -92,10 +92,13 @@ public record ReportDto(
         //bearings health
         String axles,
         String trapsas,
-        int bearingsHealthScore
+        int bearingsHealthScore,
 
         //TestResultSummaryDto generalInfo,
         //List<TestMeasurementDto> measurements
+
+        double horizontalRange,
+        double verticalRange
 
 ) { }
 

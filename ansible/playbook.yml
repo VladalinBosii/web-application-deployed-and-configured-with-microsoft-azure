@@ -99,3 +99,8 @@
         user: azureuser
         key: "{{ lookup('file', lookup('env','HOME') + '/.ssh/gitlab_runner.pub') }}"
         state: present
+
+    - name: certonly
+
+    - name: nginx
+
