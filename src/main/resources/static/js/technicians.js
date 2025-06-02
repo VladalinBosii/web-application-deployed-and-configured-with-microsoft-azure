@@ -75,7 +75,6 @@ function renderTechnicians(technicians) {
         technicianDiv.appendChild(row);
     });
 
-    attachEventListeners();
 }
 
 function attachEventListeners() {
@@ -167,4 +166,5 @@ async function loadBikeShopFilterOptions() {
 document.addEventListener('DOMContentLoaded', () => {
     loadBikeShopFilterOptions();
     fetchTechnicians();
+    attachEventListeners()
 });
