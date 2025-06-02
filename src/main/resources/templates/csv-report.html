@@ -9,24 +9,73 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/js/csv-report.js" defer type="module"></script>
-    <link rel="stylesheet" th:href="@{css/navbarStyle.css}">
-    <link rel="stylesheet" th:href="@{css/dashboardStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboardStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/bike-details.css}">
 
 
 </head>
-<body class="asdf">
+<body>
 <nav th:replace="~{fragments/navbar :: navbar}"></nav>
-
-<div class="container mt-4">
-    <h2>Visualize Test Report</h2>
-    <form id="reportForm" action="#" method="post" enctype="multipart/form-data">
-        <div class="mb-3">
-            <label for="file" class="form-label">Upload CSV Report</label>
-            <input type="file" id="file" name="file" class="form-control" accept=".csv" required>
+<div id="pdf-content">
+    <div class="container py-4">
+        <div class="bike-header text-center">
+            <h1 class="display-4 fw-bold mb-3">Test Report Visualization</h1>
+            <div class="d-flex justify-content-center gap-3">
+                <span class="spec-badge">Upload a CSV file to generate a report</span>
+            </div>
         </div>
-        <button type="submit" class="green-button-btn-primary">Visualize Report</button>
-    </form>
-    <div id="reportVisualization" class="mt-4"></div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="bike-card mb-4">
+                    <div class="card-header">
+                        <span>Upload Test Data</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="reportForm" action="#" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="file" class="form-label">Upload CSV Report</label>
+                                <input type="file" id="file" name="file" class="form-control" accept=".csv" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bikeModel" class="form-label">Select Bike</label>
+                                <select id="bikeModel" name="bikeModel" class="form-select" required>
+                                    <option value="">-- Select a bike --</option>
+                                </select>
+                            </div>
+                            <div id="bikeDetails" class="card mb-3 d-none">
+                                <div class="card-header">Bike Details</div>
+                                <div class="card-body">
+                                    <div id="bikeInfo" class="mb-3 p-3 bg-light rounded">
+                                        <!-- Bike-specific information will be populated here -->
+                                    </div>
+                                    <h5 class="mb-3">Model Details</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>Brand:</strong> <span id="bikeBrand"></span></p>
+                                            <p><strong>Type:</strong> <span id="bikeType"></span></p>
+                                            <p><strong>Size:</strong> <span id="bikeSize"></span></p>
+                                            <p><strong>Gear Type:</strong> <span id="gearType"></span></p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><strong>Engine Type:</strong> <span id="engineType"></span></p>
+                                            <p><strong>Max Support:</strong> <span id="maxSupport"></span> %</p>
+                                            <p><strong>Engine Power Max:</strong> <span id="enginePowerMax"></span> W</p>
+                                            <p><strong>Engine Power Nominal:</strong> <span id="enginePowerNominal"></span> W</p>
+                                            <p><strong>Engine Torque:</strong> <span id="engineTorque"></span> Nm</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="green-button-btn-primary">Visualize Report</button>
+                        </form>
+                        <div id="reportVisualization" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <div th:replace="~{fragments/footer :: footer}"></div>
 
