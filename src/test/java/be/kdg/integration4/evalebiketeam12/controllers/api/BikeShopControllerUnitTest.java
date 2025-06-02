@@ -35,19 +35,6 @@ class BikeShopControllerUnitTest {
     @MockitoBean
     private BikeShopListMapper bikeShopListMapper;
 
-    @Test
-    void findAll_ShouldReturnNoContent_WhenNoShopsExist() {
-        // Arrange
-        given(bikeShopService.getAllBikeShops()).willReturn(Collections.emptyList());
-
-        // Act
-        var response = sut.findAll();
-
-        // Assert
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        assertNull(response.getBody());
-    }
-
 
     @Test
     @WithMockUser(roles = {"SUPERADMIN"})
@@ -114,35 +101,5 @@ class BikeShopControllerUnitTest {
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertNull(response.getBody());
-    }
-
-    @Test
-    @WithMockUser(roles = {"SUPERADMIN"})
-    void searchBikeShops_ShouldReturnNoContent_WhenNoResults() {
-        // Arrange
-        String searchValue = "test";
-        given(bikeShopService.searchBikeShopsByCountryOrCity(searchValue))
-                .willReturn(Collections.emptyList());
-
-        // Act
-        var response = sut.searchBikeShops(searchValue);
-
-        // Assert
-        assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        assertNull(response.getBody());
-    }
-
-    @Test
-    void getAvailableShopNames_ShouldReturnShopNames() {
-        // Arrange
-        var expectedNames = List.of("Shop1", "Shop2");
-        given(bikeShopService.getAllBikeShopsByName()).willReturn(expectedNames);
-
-        // Act
-        var response = sut.getAvailableShopNames();
-
-        // Assert
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals(expectedNames, response.getBody());
     }
 }

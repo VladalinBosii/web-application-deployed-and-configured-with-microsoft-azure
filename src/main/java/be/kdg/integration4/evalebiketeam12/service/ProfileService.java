@@ -7,7 +7,7 @@ import java.util.Optional;
 public interface ProfileService {
     Optional<Profile> getProfile(long id);
     Optional<Profile> getProfileByEmail(String email);
-    void addProfile(String email, String firstName, String lastName, String password, String role);
+    Optional<Profile> addProfile(String email, String firstName, String lastName, String password, String role);
     void deleteProfile(Long id);
     boolean isAuthorized(long id);
     boolean changeProfile(long id, String email, String firstName, String lastName);

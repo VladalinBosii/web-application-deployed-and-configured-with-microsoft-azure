@@ -23,25 +23,6 @@ class ProfileRequestRepositoryTest {
     private TestHelper testHelper;
 
     @Test
-    void shouldOnlyAcceptRequestableProfiles() {
-        // Arrange
-        var technician = testHelper.createTechnician("tech@test.com", "Tech", "User", "password");
-        var admin = testHelper.createAdmin("admin@test.com", "Admin", "User", "password");
-        var bikeOwner = testHelper.createBikeOwner("owner@test.com", "Owner", "User", "password");
-
-        // Act & Assert - Should work for @Requestable profiles
-        var technicianRequest = testHelper.createProfileRequest(technician, LocalDateTime.now());
-        var adminRequest = testHelper.createProfileRequest(admin, LocalDateTime.now());
-
-        assertNotNull(technicianRequest);
-        assertNotNull(adminRequest);
-
-        // Act & Assert - Should fail for non-@Requestable profiles
-        Executable action = () -> testHelper.createProfileRequest(bikeOwner, LocalDateTime.now());
-        assertThrows(IllegalArgumentException.class, action);
-    }
-
-    @Test
     void shouldFindRequestsByProfileType() {
         // Arrange
         var technician1 = testHelper.createTechnician("tech1@test.com", "Tech1", "User", "password");

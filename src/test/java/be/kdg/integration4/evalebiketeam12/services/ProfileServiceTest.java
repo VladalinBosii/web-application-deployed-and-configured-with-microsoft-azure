@@ -25,11 +25,11 @@ class ProfileServiceTest {
         String email = "newadmin@test.com";
         String firstName = "New";
         String lastName = "Admin";
-        String password = "password123";
+        String password = "Password123@";
         String role = "ADMIN";
 
         // Act
-        var profileOptional = sut.addBikeShopEmployee(email, firstName, lastName, password, role);
+        var profileOptional = sut.addProfile(email, firstName, lastName, password, role);
 
         // Assert
         assertTrue(profileOptional.isPresent());
@@ -47,11 +47,11 @@ class ProfileServiceTest {
         String email = "newtechnician@test.com";
         String firstName = "New";
         String lastName = "Technician";
-        String password = "password123";
+        String password = "Password123@";
         String role = "TECHNICIAN";
 
         // Act
-        var profileOptional = sut.addBikeShopEmployee(email, firstName, lastName, password, role);
+        var profileOptional = sut.addProfile(email, firstName, lastName, password, role);
 
         // Assert
         assertTrue(profileOptional.isPresent());
@@ -68,12 +68,12 @@ class ProfileServiceTest {
         String email = "invalid@test.com";
         String firstName = "Invalid";
         String lastName = "Role";
-        String password = "password123";
+        String password = "Password123@";
         String invalidRole = "INVALID_ROLE";
 
         // Act & Assert
         var exception = assertThrows(IllegalArgumentException.class,
-                () -> sut.addBikeShopEmployee(email, firstName, lastName, password, invalidRole));
+                () -> sut.addProfile(email, firstName, lastName, password, invalidRole));
         assertEquals("Invalid role: INVALID_ROLE", exception.getMessage());
     }
 
