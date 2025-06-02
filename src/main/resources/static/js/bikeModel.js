@@ -18,6 +18,23 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    function showValidationErrors(errors) {
+        // Clear previous errors
+        form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+        form.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+        Object.entries(errors).forEach(([field, message]) => {
+            const input = document.getElementById(field);
+            if (input) {
+                input.classList.add('is-invalid');
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'invalid-feedback';
+                errorDiv.textContent = message;
+                input.parentNode.appendChild(errorDiv);
+            }
+        });
+    }
+
     populateSelect(bikeSizeSelect, bikeSizes);
     populateSelect(powerTrainSelect, powerTrains);
 
@@ -47,19 +64,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify(data)
             });
             if (response.ok) {
-                const result = await response.json();
-                alert("Bike model created successfully!");
                 form.reset();
                 const modal = bootstrap.Modal.getInstance(document.getElementById("createBikeModelModal"));
                 modal.hide();
+                Swal.fire({ icon: 'success', title: 'Created', text: 'Bike model created successfully' });
             } else if (response.status === 400) {
-                alert("Invalid input. Please check your form.");
+                const errors = await response.json();
+                showValidationErrors(errors);
             } else {
-                alert("Failed to create bike model.");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not perform this action.'
+                });
+
             }
         } catch (error) {
             console.error("Error creating bike model:", error);
-            alert("Something went wrong. Try again later.");
+            Swal.fire({
+                icon: 'error',
+                title: 'Network Error',
+                text: 'Sorry! An error occurred while performing this action.'
+            });
         }
     })
 })

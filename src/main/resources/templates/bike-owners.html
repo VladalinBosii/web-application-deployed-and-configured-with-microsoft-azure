@@ -11,6 +11,7 @@
     <script th:src="@{js/bike-owners.js}" type="module"></script>
     <link rel="stylesheet" th:href="@{css/table-styles.css}">
     <link rel="stylesheet" th:href="@{css/navbarStyle.css}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 </head>
 <body class="data-dashboard-body">
@@ -59,14 +60,17 @@
                         <label for="createFirstName" class="form-label">First Name</label>
                         <input type="text" class="form-control" id="createFirstName" required>
                     </div>
+                    <div class="invalid-feedback" id="firstNameError"></div>
                     <div class="mb-4">
                         <label for="createLastName" class="form-label">Last Name</label>
                         <input type="text" class="form-control" id="createLastName" required>
                     </div>
+                    <div class="invalid-feedback" id="lastNameError"></div>
                     <div class="mb-4">
                         <label for="createEmail" class="form-label">Email</label>
                         <input type="email" class="form-control" id="createEmail" required>
                     </div>
+                    <div class="invalid-feedback" id="emailError"></div>
                 </form>
             </div>
             <div class="modal-footer">

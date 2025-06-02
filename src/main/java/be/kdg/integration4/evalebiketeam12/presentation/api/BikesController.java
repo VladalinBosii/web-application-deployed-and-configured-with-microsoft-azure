@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.presentation.api;
 
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateBikeDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeService;
 import jakarta.validation.Valid;
@@ -40,6 +41,7 @@ public class BikesController {
             return ResponseEntity.ok(bikeMapper.toBikeDtoList(bikes));
         }
     }
+
     @GetMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_SUPERADMIN') or (@bikeServiceJpa.isAuthorized(#id))")
     public ResponseEntity<BikeDto> getBikeById(@PathVariable long id) {
@@ -52,9 +54,9 @@ public class BikesController {
     @PostMapping
     @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
     public ResponseEntity<BikeDto> createBike(@RequestBody @Valid NewBikeDto newBikeDto) {
-        var newBikeOptional = bikeService.addBike(newBikeDto.chassisNumber(),newBikeDto.productionDate(),
+        var newBikeOptional = bikeService.addBike(newBikeDto.chassisNumber(), newBikeDto.productionDate(),
                 newBikeDto.mileage(), newBikeDto.accuCapacity(), newBikeDto.modelId(), newBikeDto.ownerId());
-        if(newBikeOptional.isPresent()) {
+        if (newBikeOptional.isPresent()) {
             var newBike = newBikeOptional.get();
             return new ResponseEntity<>(
                     bikeMapper.toBikeDto(newBike),
@@ -67,14 +69,23 @@ public class BikesController {
 
     @GetMapping("/search")
     public ResponseEntity<List<BikeDto>> searchBikesByBrandAndType(
-            @RequestParam(required = false)String brand,
-            @RequestParam(required = false)String type) {
+            @RequestParam(required = false) String brand,
+            @RequestParam(required = false) String type) {
         var filteredBikes = bikeService.getBikesByBrandAndType(brand, type);
         if (filteredBikes.isEmpty()) {
             return ResponseEntity.noContent().build();
-        }
-        else {
+        } else {
             return ResponseEntity.ok(bikeMapper.toBikeDtoList(filteredBikes));
+        }
+    }
+
+    @PatchMapping("{bikeId}")
+    @PreAuthorize("hasRole('ROLE_TECHNICIAN')")
+    public ResponseEntity<Void> updateBike(@PathVariable long bikeId, @RequestBody @Valid UpdateBikeDto updateBikeDto) {
+        if (bikeService.updateBike(bikeId, updateBikeDto.chassisNumber(), updateBikeDto.productionDate(), updateBikeDto.mileage(), updateBikeDto.accuCapacity(), updateBikeDto.modelId(), updateBikeDto.ownerId())) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.notFound().build();
         }
     }
 }

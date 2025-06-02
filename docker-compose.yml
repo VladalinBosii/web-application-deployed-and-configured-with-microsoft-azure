@@ -12,5 +12,17 @@ services:
       - '5052:5432'
     volumes:
       - db-data:/var/lib/postgresql/data
+  test_db:
+    image: postgres:17.2-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: 'testDB'
+      POSTGRES_USER: 'spring'
+      POSTGRES_PASSWORD: 'spring'
+    ports:
+      - '5070:5432'
+    volumes:
+      - db-data-test:/var/lib/postgresql/data
 volumes:
   db-data:
+  db-data-test:

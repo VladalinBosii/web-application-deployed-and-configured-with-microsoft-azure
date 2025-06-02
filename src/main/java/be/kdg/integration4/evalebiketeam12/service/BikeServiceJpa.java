@@ -91,10 +91,23 @@ public class BikeServiceJpa implements BikeService {
     public List<Bike> getBikesByBrandAndType(String brand, String type) {
         return bikeRepository.findBikeByBikeModelBrandAndType(brand,type);
     }
-//    @Override
-//    @Transactional
-//    public Optional<Bike> getBikeWithModelAndOwnerByTestId(String testId) {
-//       return bikeRepository.findByTestIdWithBikeModelAndOwner(testId);
-//
-//    }
+
+    @Override
+    @Transactional
+    public boolean updateBike(long id, String chassisNumber, LocalDate productionDate, double mileage, double accuCapacity,long bikeModelId, long ownerId) {
+        var bikeOptional = bikeRepository.findById(id);
+        if(bikeOptional.isEmpty()) {
+            return false;
+        }
+        var bike = bikeOptional.get();
+        bike.setChassisNumber(chassisNumber);
+        bike.setProductionDate(productionDate);
+        bike.setMileage(mileage);
+        bike.setAccuCapacity(accuCapacity);
+        bike.setBikeModel(bikeModelRepository.findById(bikeModelId).isEmpty() ? null : bikeModelRepository.findById(bikeModelId).get());
+        bike.setOwner(bikeOwnerRepository.findById(ownerId).orElse(null));
+
+        return true;
+    }
+
 }
