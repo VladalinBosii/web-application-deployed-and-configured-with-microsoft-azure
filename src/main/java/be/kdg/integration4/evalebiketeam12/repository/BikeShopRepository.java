@@ -20,4 +20,6 @@ public interface BikeShopRepository extends JpaRepository<BikeShop,Long> {
 
     List<BikeShop> findBikesByCountryContainsIgnoreCaseOrCityContainsIgnoreCase(String country,String city);
 
+    @Query("SELECT 0<count(*) FROM BikeShop b JOIN b.profiles p where p.email = :email and b.id = :bikeShopId")
+    boolean existsByProfileEmailAndBikeShopId(String email, long bikeShopId);
 }

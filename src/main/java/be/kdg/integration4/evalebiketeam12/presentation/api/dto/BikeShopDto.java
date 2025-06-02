@@ -4,6 +4,8 @@ public record BikeShopDto(
         long id,
         String name,
         String city,
-        String country
+        String country,
+        boolean modifiable,
+        boolean linked
 ) {
 }

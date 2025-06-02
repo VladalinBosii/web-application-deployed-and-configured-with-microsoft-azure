@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script th:src="@{/js/bike-shops.js}" type="module"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <link rel="stylesheet" th:href="@{/css/table-styles.css}">
-    <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
+    <script th:src="@{js/bike-shops.js}" type="module"></script>
+    <link rel="stylesheet" th:href="@{css/table-styles.css}">
+    <link rel="stylesheet" th:href="@{css/navbarStyle.css}">
 
 </head>
 <body class="data-dashboard-body">
@@ -54,7 +54,7 @@
     <div class="data-dashboard-container">
         <div class="d-flex justify-content-between align-items-center data-dashboard-header">
             <h2><i class="bi bi-shop data-dashboard-icon"></i> Bike Shops</h2>
-            <button type="button" class="btn data-dashboard-btn-primary" data-bs-toggle="modal" data-bs-target="#createBikeShopModal">
+            <button sec:authorize="hasRole('SUPERADMIN')" type="button" class="btn data-dashboard-btn-primary" data-bs-toggle="modal" data-bs-target="#createBikeShopModal">
                 <i class="bi bi-plus-lg data-dashboard-icon"></i> Add Bike Shop
             </button>
         </div>
@@ -68,6 +68,7 @@
                         <th>Name</th>
                         <th>City</th>
                         <th>Country</th>
+                        <th sec:authorize="hasRole('BIKEOWNER')">Actions</th>
                     </tr>
                     </thead>
                     <tbody id="bike-shop-body">

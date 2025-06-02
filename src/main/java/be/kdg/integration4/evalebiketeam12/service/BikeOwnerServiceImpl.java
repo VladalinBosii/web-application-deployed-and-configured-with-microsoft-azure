@@ -3,6 +3,7 @@ package be.kdg.integration4.evalebiketeam12.service;
 import be.kdg.integration4.evalebiketeam12.domain.Profiles.BikeOwner;
 import be.kdg.integration4.evalebiketeam12.repository.BikeOwnerRepository;
 import be.kdg.integration4.evalebiketeam12.repository.BikeShopRepository;
+import be.kdg.integration4.evalebiketeam12.repository.ProfileRepository;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -17,11 +18,13 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
     private final BikeOwnerRepository bikeOwnerRepository;
     private final BikeShopRepository bikeShopRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ProfileRepository profileRepository;
 
-    public BikeOwnerServiceImpl(BikeOwnerRepository bikeOwnerRepository, PasswordEncoder passwordEncoder, BikeShopRepository bikeShopRepository) {
+    public BikeOwnerServiceImpl(BikeOwnerRepository bikeOwnerRepository, PasswordEncoder passwordEncoder, BikeShopRepository bikeShopRepository,ProfileRepository profileRepository) {
         this.bikeOwnerRepository = bikeOwnerRepository;
         this.passwordEncoder = passwordEncoder;
         this.bikeShopRepository = bikeShopRepository;
+        this.profileRepository = profileRepository;
     }
 
     @Override
@@ -45,18 +48,26 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
         };
     }
 
-    @Override
     @Transactional
-    public boolean changeBikeOwner(long id, String email, String firstName, String lastName) {
-        var bikeOwnerOptional=bikeOwnerRepository.findById(id);
-        if (bikeOwnerOptional.isEmpty()) {
-            return false;
-        }
+    @Override
+    public boolean changeBikeOwner(long bikeShopId, boolean addBikeShopToBikeOwner) {
+        var email = SecurityContextHolder.getContext().getAuthentication().getName();
+        var bikeOwnerOptional = bikeOwnerRepository.findByEmail(email);
+        if (bikeOwnerOptional.isEmpty()) return false;
+
+        var bikeShopOptional = bikeShopRepository.findById(bikeShopId);
+        if (bikeShopOptional.isEmpty()) return false;
+
         var bikeOwner = bikeOwnerOptional.get();
-        bikeOwner.setEmail(email);
-        bikeOwner.setFirstName(firstName);
-        bikeOwner.setLastName(lastName);
-        bikeOwnerRepository.save(bikeOwner);
+        var bikeShop = bikeShopOptional.get();
+
+        if (addBikeShopToBikeOwner) {
+            bikeOwner.addBikeShop(bikeShop);
+        } else {
+            bikeOwner.removeBikeShop(bikeShop);
+        }
+        profileRepository.save(bikeOwner);
+        bikeShopRepository.save(bikeShop);
         return true;
     }
 

@@ -249,10 +249,6 @@ function showVisualizeButton(testId) {
     }
 
     container.innerHTML = `
-        <!-- Manual CSV approach -->
-        <button class="btn btn-secondary me-2" onclick="window.location.href='/report'">
-            Visualize Test Report (Manual CSV Upload)
-        </button>
         <!--  auto approach -->
         <button class="btn btn-primary-custom btn-lg text-white" onclick="window.location.href='/report?testId=${testId}'">
             Automatically Generate Report

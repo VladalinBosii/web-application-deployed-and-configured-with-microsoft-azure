@@ -51,4 +51,9 @@ public class BikeShopServiceJpa implements BikeShopService {
     public List<BikeShop> searchBikeShopsByCountryOrCity(String search) {
         return bikeShopRepository.findBikesByCountryContainsIgnoreCaseOrCityContainsIgnoreCase(search,search);
     }
+
+    @Override
+    public boolean isBikeOwnerLinked(String email, long bikeShopId) {
+        return bikeShopRepository.existsByProfileEmailAndBikeShopId(email, bikeShopId);
+    }
 }

@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public record NewTestBenchDto(
         @NotNull(message = "This field is mandatory")
         long bikeShopId,
-        @NotBlank(message = "This field is mandatory")
+        @NotNull(message = "This field is mandatory")
         LocalDate productionDate,
         @Positive(message = "The value should be positive")
         long version

@@ -2,6 +2,7 @@ package be.kdg.integration4.evalebiketeam12.presentation.api;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.BikeOwnerDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.NewBikeOwnerDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateBikeOwnerDto;
+import be.kdg.integration4.evalebiketeam12.presentation.api.dto.UpdateProfileBikeShopDto;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeOwnerMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeOwnerService;
 import jakarta.validation.Valid;
@@ -34,10 +35,10 @@ public class BikeOwnersController {
         }
     }
 
-    @PatchMapping("{id}")
-    @PreAuthorize("(@bikeOwnerServiceImpl.isAuthorized(#id))")
-    public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateBikeOwnerDto updateBikeOwnerDto){
-        if(bikeOwnerService.changeBikeOwner(id,updateBikeOwnerDto.email(),updateBikeOwnerDto.firstName(),updateBikeOwnerDto.lastName())){
+    @PatchMapping
+    @PreAuthorize("hasRole('ROLE_BIKEOWNER')")
+    public ResponseEntity<Void> updateBikeOwner( @RequestBody UpdateProfileBikeShopDto updateProfileBikeShopDto){
+        if(bikeOwnerService.changeBikeOwner(updateProfileBikeShopDto.bikeShopId(),updateProfileBikeShopDto.addBikeShop())){
             return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.ok().build();

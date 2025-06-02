@@ -1,12 +1,19 @@
 package be.kdg.integration4.evalebiketeam12.presentation.api;
 
+import be.kdg.integration4.evalebiketeam12.domain.Bikemanagement.BikeShop;
 import be.kdg.integration4.evalebiketeam12.presentation.api.dto.*;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeShopListMapper;
 import be.kdg.integration4.evalebiketeam12.presentation.api.mapper.BikeShopMapper;
 import be.kdg.integration4.evalebiketeam12.service.BikeShopService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -17,6 +24,7 @@ import static org.springframework.http.HttpStatus.CREATED;
 
 @RestController
 @RequestMapping("/api/bike-shops")
+@PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
 public class BikeShopsController {
     private final BikeShopService bikeShopService;
     private final BikeShopListMapper bikeShopListMapper;
@@ -28,6 +36,7 @@ public class BikeShopsController {
     }
 
     @GetMapping("/list")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<BikeShopListDto>> findAll() {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
@@ -38,13 +47,15 @@ public class BikeShopsController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN') ")
-    public ResponseEntity<List<BikeShopDto>> findShops() {
+    @PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
+    public ResponseEntity<List<BikeShopDto>> findShops(@AuthenticationPrincipal User user, HttpServletRequest request) {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
             return ResponseEntity.noContent().build();
         }else{
-            return ResponseEntity.ok(bikeShopMapper.toBikeShopDtoList(bikeShops));
+            List<BikeShopDto> result = toBikeShopDtoList(bikeShops,request.isUserInRole("ROLE_SUPERADMIN"),user.getUsername());
+
+            return ResponseEntity.ok(result);
         }
     }
 
@@ -77,20 +88,31 @@ public class BikeShopsController {
     }
 
     @GetMapping("/names")
+    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<String>> getAvailableShopNames(){
         var availableShopNames = bikeShopService.getAllBikeShopsByName();
         return ResponseEntity.ok(availableShopNames);
     }
 
     @GetMapping("/search")
-    @PreAuthorize(" hasRole('ROLE_SUPERADMIN')")
-    public ResponseEntity<List<BikeShopDto>> searchBikeShops(@RequestParam String value) {
-        var bikeShops = bikeShopService.searchBikeShopsByCountryOrCity(value);
-        if(bikeShops.isEmpty()) {
+    @PreAuthorize("hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
+    public ResponseEntity<List<BikeShopDto>> searchBikeShops(@RequestParam String value, @AuthenticationPrincipal User user, HttpServletRequest request) {
+        List<BikeShop> bikeShops = bikeShopService.searchBikeShopsByCountryOrCity(value);
+        if (bikeShops.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
-        else {
-            return ResponseEntity.ok(bikeShopMapper.toBikeShopDtoList(bikeShops));
-        }
+        List<BikeShopDto> result = toBikeShopDtoList(bikeShops,request.isUserInRole("ROLE_SUPERADMIN"),user.getUsername());
+        return ResponseEntity.ok(result);
+    }
+
+    private List<BikeShopDto> toBikeShopDtoList(List<BikeShop> bikeShops,boolean isAdmin, String email) {
+        return bikeShops.stream().map(shop -> new BikeShopDto(
+                shop.getId(),
+                shop.getName(),
+                shop.getCity(),
+                shop.getCountry(),
+                isAdmin,
+                bikeShopService.isBikeOwnerLinked(email,shop.getId())
+        )).toList();
     }
  }

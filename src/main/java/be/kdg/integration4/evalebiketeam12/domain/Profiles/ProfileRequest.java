@@ -31,7 +31,7 @@ public class ProfileRequest {
 
     private boolean isValidProfile(Profile profile) {
         Class<? extends Profile> profileClass = profile.getClass();
-        Annotation annotation = profileClass.getAnnotation(Requestable.class);
+        Annotation annotation = profileClass.getAnnotation(Registerable.class);
         return annotation != null;
     }
 }
