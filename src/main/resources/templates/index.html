@@ -4,61 +4,130 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <thymeleaf th:replace="~{fragments/csrf :: csrf}"></thymeleaf>
-  <title>eVALeBike - Smart Bicycle Diagnostics</title>
+  <title>eVALeBike - Smart eBike Diagnostics</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <link rel="stylesheet" href="../static/css/generalStyle.css">
   <link rel="stylesheet" th:href="@{/css/generalStyle.css}">
   <link rel="stylesheet" th:href="@{/css/navbarStyle.css}">
-
-
 </head>
 <body>
 <section class="hero text-white">
   <div class="container">
     <div class="row align-items-center">
-      <div class="col-md-6">
-        <h1 class="display-3 mb-4 gradient-text">Know Your Ride.<br>Stay Ahead.</h1>
-        <p class="lead mb-4">eVALeBike lets you see the status of your eBike after a technician has run tests on it.</p>
-        <a href="login" class="cta-btn d-inline-block">Log In to Get Started</a>
+      <div class="col-lg-6 order-lg-1 order-2">
+        <h1 class="display-3 mb-4 gradient-text">eBike Health.<br>Simplified.</h1>
+        <p class="lead mb-4">eVALeBike provides comprehensive diagnostics for your electric bicycle. Monitor battery health, motor performance, and all critical systems in one place.</p>
+        <div class="d-flex flex-column flex-md-row gap-3">
+          <a href="login" class="cta-btn d-inline-block">Log In to Get Started</a>
+          <a href="#features" class="cta-btn d-inline-block" style="background: transparent; color: white; border: 2px solid white;">How It Works</a>
+        </div>
+
       </div>
-      <div class="col-md-6">
-        <div class="bike-wireframe"></div>
+      <div class="col-lg-6 order-lg-2 order-1 mb-4 mb-lg-0">
+        <div class="bike-wireframe position-relative">
+          <img src="https://media.wired.co.uk/photos/63126a44ac4ebbb3f4acacbf/16:9/w_2560%2Cc_limit/Skarper-E-Bike-Lifestyle-Gear.jpg"
+               alt="Premium eBike"
+               class="img-fluid rounded-4 h-100 w-100 object-fit-cover"
+               style="clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)">
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="py-5">
+<section class="py-5" id="features">
   <div class="container">
-    <h2 class="text-center mb-5">How It Works</h2>
+    <h2 class="text-center mb-5">eBike-Specific Diagnostics</h2>
     <div class="row g-4">
       <div class="col-md-4">
-        <div class="step-card">
-          <h3>1. Find a Partner</h3>
-          <p>Locate certified bike shops in your area</p>
+        <div class="step-card h-100">
+          <img src="https://media.istockphoto.com/id/1688638847/photo/senior-man-changing-battery-on-electric-bicycle.jpg?s=612x612&w=0&k=20&c=K3J4-nJi0_bVI_FsDE5X1mqQquRUqCWNxOU3JR96zQw="
+               alt="eBike battery"
+               class="img-fluid rounded-3 mb-3">
+          <h3>We will take care of your bike</h3>
+          <p>Leave your eBike at a partner bike shop.</p>
+          <ul class="list-unstyled">
+            <li class="mb-1">✓ Fast service</li>
+            <li class="mb-1">✓ Inspect a bike before you buy it</li>
+            <li class="mb-1">✓ Share results</li>
+          </ul>
         </div>
       </div>
-      <!-- Repeat for other steps -->
+      <div class="col-md-4">
+        <div class="step-card h-100">
+          <img src="https://www.ebikehive.com/wp-content/uploads/2025/02/ebike-dual-motor.jpg"
+               alt="eBike motor"
+               class="img-fluid rounded-3 mb-3">
+          <h3>Bike Diagnostics</h3>
+          <p>We test the bike with special software and hardware.</p>
+          <ul class="list-unstyled">
+            <li class="mb-1">✓ Comprehensive results</li>
+            <li class="mb-1">✓ Get insights</li>
+            <li class="mb-1">✓ Efficiency metrics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step-card h-100">
+          <img src="https://static.vecteezy.com/system/resources/previews/011/115/341/original/financial-business-statistics-with-bar-graph-and-candlestick-chart-show-stock-market-price-and-effective-earning-on-blue-background-vector.jpg"
+               alt="eBike display"
+               class="img-fluid rounded-3 mb-3">
+          <h3>Report Statistics</h3>
+          <p>You can view your bike's results any time.</p>
+          <ul class="list-unstyled">
+            <li class="mb-1">✓ Compare results</li>
+            <li class="mb-1">✓ See the bike's report history</li>
+            <li class="mb-1">✓ Get notified when a new report is done</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="py-5 bg-light">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6">
-        <i class="feature-icon">🚴</i>
-        <h3>Bike Status Reports</h3>
-        <p>Access customized reports through QR</p>
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80"
+             alt="eBike diagnostics"
+             class="img-fluid rounded-4 shadow">
+      </div>
+      <div class="col-md-6 ps-md-5">
+        <div class="d-flex align-items-center mb-3">
+          <i class="feature-icon me-3">🔋</i>
+          <h3 class="mb-0">Features we provide</h3>
+        </div>
+        <p class="lead">We specialize in electric bicycle diagnostics with features designed specifically for users.</p>
+        <div class="row mt-4">
+          <div class="col-6 mb-3">
+            <h5 class="text-primary">Saving of results</h5>
+            <p>Your bike's report results are stored securely and at your disposal to download and share.</p>
+          </div>
+          <div class="col-6 mb-3">
+            <h5 class="text-primary">Statistics</h5>
+            <p>Verify all pedal assist levels are functioning correctly.</p>
+          </div>
+          <div class="col-6 mb-3">
+            <h5 class="text-primary">Battery health estimation</h5>
+            <p>Ever wondered how your bike's battery is doing? We will answer that for you.</p>
+          </div>
+          <div class="col-6 mb-3">
+            <h5 class="text-primary">Management</h5>
+            <p>Bike shop owner? Contact us to collaborate.</p>
+          </div>
+        </div>
       </div>
     </div>
+
+
   </div>
 </section>
 
-<div th:replace="~{fragments/footer :: footer}"></div>
 
+<div th:replace="~{fragments/footer :: footer}"></div>
 
 </body>
 </html>

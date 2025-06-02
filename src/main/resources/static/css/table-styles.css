@@ -229,35 +229,35 @@
         display: block;
         width: 100%;
     }
-
-    .data-dashboard-table thead {
-        display: none;
+    .filter-row {
+        display:block;
     }
 
+
     .data-dashboard-table tr {
-        display: block;
-        margin-bottom: 1rem;
+        display: table-row;
+        margin-bottom: 2rem;
+        height: 3rem;
         border-radius: 8px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
 
     .data-dashboard-table td {
-        display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 0.75rem;
-        white-space: normal;
+        white-space: nowrap;
         text-align: right;
         border-bottom: 1px solid rgba(0,0,0,0.05);
     }
 
     .data-dashboard-table td::before {
-        content: attr(data-label);
+        /*content: attr(data-label);*/
         font-weight: 600;
         margin-right: auto;
         padding-right: 1rem;
         text-align: left;
-        color: var(--dark-accent);
+        /*color: var(--dark-accent);*/
     }
 
     .data-dashboard-table .action-cell {
@@ -272,4 +272,64 @@
         width: auto;
         padding: 0.5rem 1rem;
     }
+}
+@media (max-width: 768px) {
+
+    .data-dashboard-container {
+        padding: 1.5rem;
+    }
+
+    .data-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .data-dashboard-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .data-dashboard-btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .data-dashboard-table-container {
+        overflow-x: auto;
+        width: 100%;
+        margin: 0 auto; /* centers it */
+
+    }
+
+
+    .data-dashboard-table thead {
+        font-size: 0.75rem;
+    }
+
+    .data-dashboard-table th,
+    .data-dashboard-table td {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .modal-dialog {
+        margin: 1rem;
+    }
+    .data-dashboard-responsive-table {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .data-dashboard-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .data-dashboard-table td,
+    .data-dashboard-table th {
+        word-wrap: break-word;
+        white-space: nowrap;
+    }
+
+    /* Optional: Make modal buttons stack on small screens */
 }
