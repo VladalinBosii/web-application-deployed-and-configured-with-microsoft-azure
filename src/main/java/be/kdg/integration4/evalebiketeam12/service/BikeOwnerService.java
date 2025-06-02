@@ -8,6 +8,6 @@ import java.util.Optional;
 public interface BikeOwnerService {
     Optional<BikeOwner> createBikeOwner(String firstName, String lastName, String email);
     List<BikeOwner> getAllBikeOwnersByAuthenthication();
-    boolean changeBikeOwner(long profileId, long bikeShopId, boolean addBikeShopToBikeOwner);
+    boolean changeBikeOwner(long bikeShopId, boolean addBikeShopToBikeOwner);
     boolean isAuthorized(long id);
 }

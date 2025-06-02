@@ -52,6 +52,7 @@ async function fetchFilteredBikeShops(searchValue) {
         showError("Error applying filters. Please try again.");
     }
 }
+
 function renderBikeShops(bikeShops) {
     bikeShopBody.innerHTML = '';
 
@@ -69,13 +70,27 @@ function renderBikeShops(bikeShops) {
     bikeShops.forEach((bikeShop, index) => {
         const row = document.createElement('tr');
         row.id = `bike-shop-${bikeShop.id}`;
-        row.className = 'clickable-row';
+
+        // Only make row clickable if modifiable is true
+        if (bikeShop.modifiable) {
+            row.className = 'clickable-row';
+        }
+
         row.innerHTML = `
             <td>${index + 1}</td>
             <td>${bikeShop.name}</td>
             <td>${bikeShop.city}</td>
             <td>${bikeShop.country}</td>
-            <td></td>
+            <td>
+                ${!bikeShop.modifiable && bikeShop.linked ?
+            `<button class="btn btn-sm btn-outline-danger unlink-btn" data-bikeshop-id="${bikeShop.id}">
+                        <i class="bi bi-link-45deg"></i> Unlink
+                    </button>` : ''}
+                ${!bikeShop.modifiable && !bikeShop.linked ?
+            `<button class="btn btn-sm btn-outline-success link-btn" data-bikeshop-id="${bikeShop.id}">
+                        <i class="bi bi-link-45deg"></i> Link
+                    </button>` : ''}
+            </td>
         `;
         bikeShopBody.appendChild(row);
     });
@@ -99,14 +114,68 @@ function applyFilters() {
 }
 
 function attachEventListeners() {
+    // Handle row clicks for modifiable shops
     bikeShopBody.addEventListener('click', (event) => {
         const row = event.target.closest('tr.clickable-row');
         if (row) {
             showEditModal(row);
         }
+
+        // Handle link/unlink button clicks
+        const linkBtn = event.target.closest('.link-btn');
+        if (linkBtn) {
+            const bikeShopId = linkBtn.getAttribute('data-bikeshop-id');
+            updateBikeOwnerLink(bikeShopId, true);
+        }
+
+        const unlinkBtn = event.target.closest('.unlink-btn');
+        if (unlinkBtn) {
+            const bikeShopId = unlinkBtn.getAttribute('data-bikeshop-id');
+            updateBikeOwnerLink(bikeShopId, false);
+        }
     });
 
     document.getElementById('createBikeShopBtn').addEventListener('click', createBikeShop);
+}
+
+async function updateBikeOwnerLink(bikeShopId, addBikeShop) {
+    try {
+        const response = await fetch('/api/bikeOwners', {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                [header]: token
+            },
+            body: JSON.stringify({
+                bikeShopId: parseInt(bikeShopId),
+                addBikeShop: addBikeShop
+            })
+        });
+
+        if (response.ok) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: `Bike shop ${addBikeShop ? 'linked' : 'unlinked'} successfully!`
+            });
+            // Refresh the list
+            fetchBikeShops();
+        } else {
+            const error = await response.json();
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error.message || 'Could not perform this action.'
+            });
+        }
+    } catch (error) {
+        console.error('Error updating bike owner link:', error);
+        Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Sorry! An error occurred while performing this action.'
+        });
+    }
 }
 
 function attachFilterListeners() {
@@ -147,7 +216,6 @@ function showValidationErrors(errors) {
     });
 }
 
-
 function showEditModal(row) {
     const bikeShopId = parseInt(row.id.replace('bike-shop-', ''));
 
@@ -184,15 +252,14 @@ function showEditModal(row) {
                 Swal.fire({
                     icon: 'success',
                     title: 'Successful',
-                    text: 'BikeShop successfully update.'
+                    text: 'BikeShop successfully updated.'
                 });
 
                 editModal.hide();
-            }else if (response.status === 400) {
+            } else if (response.status === 400) {
                 const errors = await response.json();
                 showValidationErrors(errors);
-            }
-            else {
+            } else {
                 const error = await response.json();
                 Swal.fire({
                     icon: 'error',
@@ -254,23 +321,25 @@ async function createBikeShop() {
                 text: 'BikeShop successfully created.'
             });
 
-        }  else if (response.status === 400) {
+        } else if (response.status === 400) {
             const errors = await response.json();
             showValidationErrors(errors);
-        }
-        else {
+        } else {
             const error = await response.json();
             Swal.fire({
                 icon: 'error',
                 title: 'Error',
                 text: 'Could not perform this action.'
             });
-
             console.log(`Error: ${error.message}`);
         }
     } catch (error) {
         console.error('Error creating bike shop:', error);
-        alert('An error occurred while creating the bike shop');
+        Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Sorry! An error occurred while performing this action.'
+        });
     }
 }
 
@@ -278,5 +347,5 @@ async function createBikeShop() {
 document.addEventListener('DOMContentLoaded', () => {
     fetchBikeShops();
     attachFilterListeners();
-    attachEventListeners(); // Make sure this is called
+    attachEventListeners();
 });

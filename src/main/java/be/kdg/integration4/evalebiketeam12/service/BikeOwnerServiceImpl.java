@@ -47,8 +47,8 @@ public class BikeOwnerServiceImpl implements BikeOwnerService {
 
     @Override
     @Transactional
-    public boolean changeBikeOwner(long id, long bikeShopid, boolean addBikeShopToBikeOwner) {
-        var bikeOwnerOptional=bikeOwnerRepository.findById(id);
+    public boolean changeBikeOwner(long bikeShopid, boolean addBikeShopToBikeOwner) {
+        var bikeOwnerOptional=bikeOwnerRepository.findByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
         if (bikeOwnerOptional.isEmpty()) {
             return false;
         }

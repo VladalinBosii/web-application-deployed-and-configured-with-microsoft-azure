@@ -48,12 +48,14 @@ public class BikeShopsController {
 
     @GetMapping
     @PreAuthorize(" hasAnyRole('ROLE_SUPERADMIN','ROLE_BIKEOWNER')")
-    public ResponseEntity<List<BikeShopDto>> findShops() {
+    public ResponseEntity<List<BikeShopDto>> findShops(@AuthenticationPrincipal User user, HttpServletRequest request) {
         var bikeShops = bikeShopService.getAllBikeShops();
         if(bikeShops.isEmpty()) {
             return ResponseEntity.noContent().build();
         }else{
-            return ResponseEntity.ok(bikeShopMapper.toBikeShopDtoList(bikeShops));
+            List<BikeShopDto> result = toBikeShopDtoList(bikeShops,request.isUserInRole("ROLE_SUPERADMIN"),user.getUsername());
+
+            return ResponseEntity.ok(result);
         }
     }
 
@@ -99,15 +101,18 @@ public class BikeShopsController {
         if (bikeShops.isEmpty()) {
             return ResponseEntity.noContent().build();
         }
-        List<BikeShopDto> result = bikeShops.stream().map(shop -> new BikeShopDto(
+        List<BikeShopDto> result = toBikeShopDtoList(bikeShops,request.isUserInRole("ROLE_SUPERADMIN"),user.getUsername());
+        return ResponseEntity.ok(result);
+    }
+
+    private List<BikeShopDto> toBikeShopDtoList(List<BikeShop> bikeShops,boolean isAdmin, String email) {
+        return bikeShops.stream().map(shop -> new BikeShopDto(
                 shop.getId(),
                 shop.getName(),
                 shop.getCity(),
                 shop.getCountry(),
-                request.isUserInRole("ROLE_SUPERADMIN"),
-                bikeShopService.isBikeOwnerLinked(user.getUsername(),shop.getId())
+                isAdmin,
+                bikeShopService.isBikeOwnerLinked(email,shop.getId())
         )).toList();
-
-        return ResponseEntity.ok(result);
     }
  }

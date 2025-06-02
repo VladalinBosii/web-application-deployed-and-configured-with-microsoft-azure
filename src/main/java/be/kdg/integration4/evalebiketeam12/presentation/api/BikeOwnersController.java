@@ -35,10 +35,10 @@ public class BikeOwnersController {
         }
     }
 
-    @PatchMapping("{id}")
-    @PreAuthorize("(@profileServiceJpa.isAuthorized(#id))")
-    public ResponseEntity<Void> updateBikeOwner(@PathVariable long id, @RequestBody UpdateProfileBikeShopDto updateProfileBikeShopDto){
-        if(bikeOwnerService.changeBikeOwner(id,updateProfileBikeShopDto.bikeShopId(),updateProfileBikeShopDto.addBikeShop())){
+    @PatchMapping
+    @PreAuthorize("hasRole('ROLE_BIKEOWNER')")
+    public ResponseEntity<Void> updateBikeOwner( @RequestBody UpdateProfileBikeShopDto updateProfileBikeShopDto){
+        if(bikeOwnerService.changeBikeOwner(updateProfileBikeShopDto.bikeShopId(),updateProfileBikeShopDto.addBikeShop())){
             return ResponseEntity.noContent().build();
         } else {
             return ResponseEntity.ok().build();
