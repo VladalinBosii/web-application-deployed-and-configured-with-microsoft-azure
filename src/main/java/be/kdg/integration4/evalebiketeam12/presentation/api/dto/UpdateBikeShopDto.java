@@ -3,11 +3,11 @@ package be.kdg.integration4.evalebiketeam12.presentation.api.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public record UpdateBikeShopDto(
-        @NotBlank
+        @NotBlank(message = "This field is mandatory")
         String name,
-        @NotBlank
+        @NotBlank(message = "This field is mandatory")
         String city,
-        @NotBlank
+        @NotBlank(message = "This field is mandatory")
         String country
 ) {
 }

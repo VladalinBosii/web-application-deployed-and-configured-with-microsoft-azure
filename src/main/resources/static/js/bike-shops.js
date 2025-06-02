@@ -3,6 +3,7 @@ import {token, header} from './util/csrf.js'
 const bikeShopBody = document.getElementById('bike-shop-body');
 const countryInput = document.getElementById('countryFilter');
 const cityInput = document.getElementById('cityFilter');
+const form = document.getElementById('createBikeShopForm');
 let allBikeShops = [];
 
 // Debounce function to limit API calls during typing
@@ -130,6 +131,24 @@ function showError(message) {
     `;
 }
 
+function showValidationErrors(errors) {
+    // Clear previous errors
+    form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    form.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+    Object.entries(errors).forEach(([field, message]) => {
+        const input = document.getElementById(field);
+        if (input) {
+            input.classList.add('is-invalid');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'invalid-feedback';
+            errorDiv.textContent = message;
+            input.parentNode.appendChild(errorDiv);
+        }
+    });
+}
+
+
 function showEditModal(row) {
     const bikeShopId = parseInt(row.id.replace('bike-shop-', ''));
 
@@ -163,16 +182,34 @@ function showEditModal(row) {
                 row.querySelector('td:nth-child(2)').textContent = updatedBikeShop.name;
                 row.querySelector('td:nth-child(3)').textContent = updatedBikeShop.city;
                 row.querySelector('td:nth-child(4)').textContent = updatedBikeShop.country;
-                alert('Bike shop updated successfully!');
-            } else {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Successful',
+                    text: 'BikeShop successfully update.'
+                });
+
+                editModal.hide();
+            }else if (response.status === 400) {
+                const errors = await response.json();
+                showValidationErrors(errors);
+            }
+            else {
                 const error = await response.json();
-                alert(`Error: ${error.message}`);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not perform this action.'
+                });
+                console.log(`Error: ${error.message}`);
             }
         } catch (error) {
             console.error('Error updating bike shop:', error);
-            alert('An error occurred while updating the bike shop');
+            Swal.fire({
+                icon: 'error',
+                title: 'Network Error',
+                text: 'Sorry! An error occurred while performing this action.'
+            });
         }
-        editModal.hide();
     };
 }
 
@@ -212,10 +249,25 @@ async function createBikeShop() {
             const createModal = bootstrap.Modal.getInstance(document.getElementById('createBikeShopModal'));
             createModal.hide();
             document.getElementById('createBikeShopForm').reset();
-            alert('Bike shop created successfully!');
-        } else {
+            Swal.fire({
+                icon: 'success',
+                title: 'Successful',
+                text: 'BikeShop successfully created.'
+            });
+
+        }  else if (response.status === 400) {
+            const errors = await response.json();
+            showValidationErrors(errors);
+        }
+        else {
             const error = await response.json();
-            alert(`Error: ${error.message}`);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Could not perform this action.'
+            });
+
+            console.log(`Error: ${error.message}`);
         }
     } catch (error) {
         console.error('Error creating bike shop:', error);

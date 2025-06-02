@@ -42,19 +42,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
 
                     if (patchResp.ok) {
-                        alert('Profile updated successfully!');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Successful',
+                            text: 'Profile updated successfully.'
+                        });
+
                         editModal.hide();
                         // Optional: reload page or update UI here
                     } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Could not perform this action.'
+                        });
                         const error = await patchResp.json();
-                        alert(`Error: ${error.message}`);
+                        console.error(`Error: ${error.message}`);
                     }
                 };
             } else {
-                alert("Failed to fetch profile info.");
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Failed to fetch profile info.'
+                });
             }
         } catch (error) {
-            alert("Error fetching profile info: " + error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Network Error',
+                text: 'Sorry! An error occurred while performing this action.'
+            });
             console.error(error);
         }
     });

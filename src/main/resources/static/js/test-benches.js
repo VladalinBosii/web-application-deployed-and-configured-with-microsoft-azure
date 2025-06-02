@@ -1,5 +1,7 @@
-import {token, header} from './util/csrf.js'
+import {header, token} from './util/csrf.js'
+
 const testBenchBody = document.getElementById('test-bench-body');
+const testBenchForm = document.getElementById('createTestBenchModal');
 
 async function fetchTestBenches() {
     try {
@@ -47,6 +49,23 @@ function attachEventListeners() {
     document.getElementById('createTestBenchBtn').addEventListener('click', createTestBench);
 }
 
+function showValidationErrors(errors) {
+    // Clear previous errors
+    testBenchForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    testBenchForm.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+    Object.entries(errors).forEach(([field, message]) => {
+        const input = document.getElementById(field);
+        if (input) {
+            input.classList.add('is-invalid');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'invalid-feedback';
+            errorDiv.textContent = message;
+            input.parentNode.appendChild(errorDiv);
+        }
+    });
+}
+
 function showEditModal(row) {
     const testBenchId = parseInt(row.id.replace('test-bench-', ''));
     const bikeShopName = row.querySelector('td:nth-child(4)').textContent;
@@ -80,18 +99,33 @@ function showEditModal(row) {
             });
 
             if (response.ok) {
-                const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
-                row.querySelector('td:nth-child(4)').textContent = selectedBikeShop;
-                alert('Test bench updated successfully!');
+                row.querySelector('td:nth-child(4)').textContent = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Successful',
+                    text: 'Test bench successfully updated.'
+                });
+                editModal.hide();
+            } else if (response.status === 400) {
+                const errors = await response.json();
+                showValidationErrors(errors);
             } else {
                 const error = await response.json();
-                alert(`Error: ${error.message}`);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not perform this action.'
+                });
+                console.log(`Error: ${error.message}`);
             }
         } catch (error) {
             console.error('Error updating test bench:', error);
-            alert('An error occurred while updating the test bench');
+            Swal.fire({
+                icon: 'error',
+                title: 'Network Error',
+                text: 'Sorry! An error occurred while performing this action.'
+            });
         }
-        editModal.hide();
     };
 }
 
@@ -136,14 +170,33 @@ async function createTestBench() {
             const createModal = bootstrap.Modal.getInstance(document.getElementById('createTestBenchModal'));
             createModal.hide();
             document.getElementById('createTestBenchForm').reset();
-            alert('Test bench created successfully!');
-        } else {
+            Swal.fire({
+                icon: 'success',
+                title: 'Successful',
+                text: 'Test bench successfully created.'
+            });
+
+        } else if (response.status === 400) {
+            const errors = await response.json();
+            showValidationErrors(errors);
+        }
+        else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Could not perform this action.'
+            });
+
             const error = await response.json();
-            alert(`Error: ${error.message}`);
+            console.error(`Error: ${error.message}`);
         }
     } catch (error) {
         console.error('Error creating test bench:', error);
-        alert('An error occurred while creating the test bench');
+        Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Sorry! An error occurred while performing this action.'
+        });
     }
 }
 
