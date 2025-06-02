@@ -19,31 +19,6 @@ const api = {
     })
 };
 
-bikeShopFilter.addEventListener('change', async () => {
-    const selectedValue = bikeShopFilter.value;
-    if (selectedValue === '') {
-        fetchTechnicians();
-    } else {
-        try {
-            const response = await api.searchTechnicians(selectedValue);
-            if (response.status === 200) {
-                const technicians = await response.json();
-                renderTechnicians(technicians);
-            } else if (response.status === 204) {
-                technicianDiv.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No technicians found.</td></tr>';
-            } else {
-                console.error("Error searching technicians", response.statusText);
-            }
-        } catch (error) {
-            console.error("Error fetching filtered technicians:", error);
-        }
-    }
-});
-
-resetButton.addEventListener('click', () => {
-    bikeShopFilter.value = '';
-    fetchTechnicians();
-});
 
 function fetchTechnicians() {
     api.getAllTechnicians()
@@ -106,42 +81,6 @@ function showEditModal(row) {
     editModal.show();
 }
 
-updateButton.addEventListener('click', async () => {
-    if (!currentEditRow) return;
-
-    const technicianId = parseInt(currentEditRow.id.replace('technician-', ''));
-    const updatedEmail = document.getElementById('email').value;
-    const updatedFirstName = document.getElementById('firstName').value;
-    const updatedLastName = document.getElementById('lastName').value;
-    const updatedBikeShopId = bikeShopSelect.value;
-
-    const updatedTechnician = {
-        email: updatedEmail,
-        firstName: updatedFirstName,
-        lastName: updatedLastName,
-        bikeShopId: updatedBikeShopId
-    };
-
-    try {
-        const response = await api.updateTechnician(technicianId, updatedTechnician);
-        if (response.ok) {
-            const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
-            currentEditRow.querySelector('td:nth-child(2)').textContent = updatedFirstName;
-            currentEditRow.querySelector('td:nth-child(3)').textContent = updatedLastName;
-            currentEditRow.querySelector('td:nth-child(4)').textContent = updatedEmail;
-            currentEditRow.querySelector('td:nth-child(5)').textContent = selectedBikeShop;
-
-            alert('Technician updated successfully!');
-            bootstrap.Modal.getInstance(document.getElementById('editTechnicianModal')).hide();
-        } else {
-            const error = await response.json();
-            alert(`Error: ${error.message}`);
-        }
-    } catch (error) {
-        console.error('Error updating technician:', error);
-        alert('An error occurred while updating the technician');
-    }
-});
 
 async function loadBikeShopFilterOptions() {
     try {
@@ -164,6 +103,77 @@ async function loadBikeShopFilterOptions() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const roleInput = document.getElementById('user-role');
+    const userRoles = roleInput?.value || '';
+    const isSuperAdmin = userRoles.includes('ROLE_SUPERADMIN');
+    console.log("isSuperAdmin (from hidden input):", isSuperAdmin)
+
+    if (isSuperAdmin) {
+        bikeShopFilter.addEventListener('change', async () => {
+            const selectedValue = bikeShopFilter.value;
+            if (selectedValue === '') {
+                fetchTechnicians();
+            } else {
+                console.log("Filtering by bike shop:", selectedValue);
+                try {
+                    const response = await api.searchTechnicians(selectedValue);
+                    console.log("Status:", response.status);
+                    if (response.status === 200) {
+                        const technicians = await response.json();
+                        renderTechnicians(technicians);
+                    } else if (response.status === 204) {
+                        technicianDiv.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No technicians found.</td></tr>';
+                    } else {
+                        console.error("Error searching technicians", response.statusText);
+                    }
+                } catch (error) {
+                    console.error("Error fetching filtered technicians:", error);
+                }
+            }
+        });
+
+        resetButton.addEventListener('click', () => {
+            bikeShopFilter.value = '';
+            fetchTechnicians();
+        });
+
+        updateButton.addEventListener('click', async () => {
+            if (!currentEditRow) return;
+
+            const technicianId = parseInt(currentEditRow.id.replace('technician-', ''));
+            const updatedEmail = document.getElementById('email').value;
+            const updatedFirstName = document.getElementById('firstName').value;
+            const updatedLastName = document.getElementById('lastName').value;
+            const updatedBikeShopId = bikeShopSelect.value;
+
+            const updatedTechnician = {
+                email: updatedEmail,
+                firstName: updatedFirstName,
+                lastName: updatedLastName,
+                bikeShopId: updatedBikeShopId
+            };
+
+            try {
+                const response = await api.updateTechnician(technicianId, updatedTechnician);
+                if (response.ok) {
+                    const selectedBikeShop = bikeShopSelect.options[bikeShopSelect.selectedIndex].text;
+                    currentEditRow.querySelector('td:nth-child(2)').textContent = updatedFirstName;
+                    currentEditRow.querySelector('td:nth-child(3)').textContent = updatedLastName;
+                    currentEditRow.querySelector('td:nth-child(4)').textContent = updatedEmail;
+                    currentEditRow.querySelector('td:nth-child(5)').textContent = selectedBikeShop;
+
+                    alert('Technician updated successfully!');
+                    bootstrap.Modal.getInstance(document.getElementById('editTechnicianModal')).hide();
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.message}`);
+                }
+            } catch (error) {
+                console.error('Error updating technician:', error);
+                alert('An error occurred while updating the technician');
+            }
+        });
+    }
     loadBikeShopFilterOptions();
     fetchTechnicians();
     attachEventListeners()

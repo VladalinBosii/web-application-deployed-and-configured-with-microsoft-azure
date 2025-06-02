@@ -81,13 +81,16 @@ async function postBike(bikeData) {
             headers: { 'Content-Type': 'application/json' , [header]: token},
             body: JSON.stringify(bikeData)
         });
-
         if (!response.ok) {
             const errorData = await response.json();
+            // If it's a validation error response, return it for handling
+            if (response.status === 400 && typeof errorData === 'object') {
+                return { success: false, validationErrors: errorData };
+            }
             throw new Error(errorData.message || 'Failed to create bike');
         }
 
-        return await response.json();
+        return { success: true, data: await response.json() };
     } catch (error) {
         console.error('Error creating bike:', error);
         throw error;
@@ -181,31 +184,53 @@ async function handleCreateBike(event) {
     createBikeBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Creating...';
 
     try {
-        await postBike(newBike);
+        const result = await postBike(newBike);
 
-        // Refresh the data
+        if (!result.success) {
+            showValidationErrors(result.validationErrors);
+            return;
+        }
+
+        // Success path
         const data = await fetchAllData();
         appState = { ...appState, ...data };
         renderBikes(appState.bikes);
-
-        // Reset and close modal
         createBikeForm.reset();
         createBikeForm.classList.remove('was-validated');
         bootstrap.Modal.getInstance(createBikeModal).hide();
-
-        // Show success feedback
-        showToast('Bike created successfully!', 'success');
-    } catch (error) {
-        showToast(error.message || 'An error occurred while creating the bike', 'danger');
+        showMessage('success', 'Successful', 'Bike created successfully');
+    }  catch (error) {
+        showMessage('error','Danger','Invalid data. Make sure all data is valid');
     } finally {
         createBikeBtn.disabled = false;
         createBikeBtn.innerHTML = 'Create';
     }
 }
 
-function showToast(message, type = 'info') {
-    // Implement a toast notification system or use Bootstrap's built-in toasts
-    alert(`${type.toUpperCase()}: ${message}`);
+function showMessage(icon='error',title,message) {
+    Swal.fire({
+        icon: icon,
+        title: title,
+        text: message
+    });
+
+}
+
+function showValidationErrors(errors) {
+    // Clear previous errors
+    createBikeForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    createBikeForm.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+    Object.entries(errors).forEach(([field, message]) => {
+        const input = document.getElementById(field);
+        if (input) {
+            input.classList.add('is-invalid');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'invalid-feedback';
+            errorDiv.textContent = message;
+            input.parentNode.appendChild(errorDiv);
+        }
+    });
 }
 
 // Event Listeners

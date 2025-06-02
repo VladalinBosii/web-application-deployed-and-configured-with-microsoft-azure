@@ -110,14 +110,26 @@ function showEditModal(row) {
                 const selectedOption = bikeShopSelect.options[bikeShopSelect.selectedIndex];
                 row.querySelector("td:nth-child(5)").textContent = selectedOption.text;
 
-                alert("Admin updated successfully!");
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Successful',
+                    text: 'Information successfuly updated!.'
+                });
             } else {
                 const error = await response.json();
-                alert(`Error: ${error.message}`);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Could not perform this action.'
+                });
             }
         } catch (error) {
             console.error("Error updating admin:", error);
-            alert("An error occurred while updating the admin");
+            Swal.fire({
+                icon: 'error',
+                title: 'Network Error',
+                text: 'Sorry! An error occurred while performing this action.'
+            });
         }
 
         editModal.hide();

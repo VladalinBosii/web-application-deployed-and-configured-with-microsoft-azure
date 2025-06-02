@@ -14,7 +14,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/technicians")
-@PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN') ")
 public class TechniciansController {
 
     private final TechnicianService technicianService;
@@ -26,6 +25,7 @@ public class TechniciansController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_SUPERADMIN', 'ROLE_ADMIN') ")
     public ResponseEntity<List<TechnicianDTO>> getTechnicians() {
         var technicians = technicianService.getTechniciansbyAuthenticationWithBikeShop();
         if (technicians.isEmpty()) {
@@ -47,6 +47,7 @@ public class TechniciansController {
     }
 
     @GetMapping("/search")
+    @PreAuthorize("hasRole('ROLE_SUPERADMIN')")
     public ResponseEntity<List<TechnicianDTO>> searchTechniciansByBikeShopName(@RequestParam String value) {
         var filteredTechnicians = technicianService.searchTechniciansByBikeShopName(value);
         if (filteredTechnicians.isEmpty()) {

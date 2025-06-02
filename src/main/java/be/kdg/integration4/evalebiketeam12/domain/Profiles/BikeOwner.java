@@ -8,6 +8,8 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +22,7 @@ import java.util.List;
 @Registerable
 public class BikeOwner extends Profile {
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "owner")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private final List<Bike> bikes = new ArrayList<>();
 
     @Override

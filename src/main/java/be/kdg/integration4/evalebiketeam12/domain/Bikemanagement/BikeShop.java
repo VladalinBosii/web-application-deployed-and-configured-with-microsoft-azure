@@ -6,6 +6,8 @@ import be.kdg.integration4.evalebiketeam12.domain.Profiles.Technician;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +30,7 @@ public class BikeShop {
         private String country;
 
         @OneToMany(mappedBy = "bikeShop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+        @OnDelete(action = OnDeleteAction.SET_NULL)
         private final List<TestBench> testBenches= new ArrayList<>();
 
         @ManyToMany(fetch = FetchType.LAZY)

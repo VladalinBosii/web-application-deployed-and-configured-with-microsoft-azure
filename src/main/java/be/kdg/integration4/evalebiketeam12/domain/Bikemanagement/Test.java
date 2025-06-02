@@ -17,15 +17,21 @@ import java.util.List;
 public class Test {
     @Id
     private String testId;
+    @Column(nullable = false)
     private LocalDateTime savedAt;
+
     @OneToMany(mappedBy = "test", cascade = CascadeType.REMOVE, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<TestResult> results = new ArrayList<>();
+
     @ManyToOne(fetch = FetchType.LAZY)
     private Bike bike;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private TestBench testBench;
+
     @ManyToOne(fetch = FetchType.LAZY)
     private Technician technician;
+
     @Embedded
     private BikeCondition bikeCondition;
 

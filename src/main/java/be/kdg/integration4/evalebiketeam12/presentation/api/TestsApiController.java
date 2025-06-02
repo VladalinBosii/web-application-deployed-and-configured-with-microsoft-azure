@@ -28,14 +28,15 @@ public class TestsApiController {
     private final TestService testService;
     private final BikeConditionMapper bikeConditionMapper;
 
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
-    public TestsApiController(BikeService bikeService, TechnicianService technicianService, TestService testService, BikeConditionMapper bikeConditionMapper) {
+    public TestsApiController(BikeService bikeService, TechnicianService technicianService, TestService testService, BikeConditionMapper bikeConditionMapper, RestTemplate restTemplate) {
         this.bikeService = bikeService;
         this.technicianService = technicianService;
 
         this.testService = testService;
         this.bikeConditionMapper = bikeConditionMapper;
+        this.restTemplate = restTemplate;
     }
 
     @PostMapping
