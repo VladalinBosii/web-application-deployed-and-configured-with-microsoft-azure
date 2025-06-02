@@ -68,4 +68,9 @@ public class TechnicianServiceImpl implements TechnicianService {
     public Long getIdByEmail(String email) {
         return profileRepository.findIdByEmail(email);
     }
+
+    @Override
+    public List<Technician> searchTechniciansByBikeShopName(String bikeShopName) {
+        return technicianRepository.findTechnicianByBikeShops(bikeShopName);
+    }
 }

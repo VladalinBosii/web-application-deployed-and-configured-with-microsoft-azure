@@ -19,4 +19,8 @@ public interface TechnicianRepository extends JpaRepository<Technician, Long> {
             "JOIN bs.profiles a ON TYPE(a) = Admin " +
             "WHERE t.id = :technicianId AND a.email = :email")
     boolean existsByIdAndEmployeeEmail(long technicianId, String email);
+
+    @Query("SELECT t FROM Technician t JOIN FETCH t.bikeShops bs WHERE bs.name = :name")
+    List<Technician> findTechnicianByBikeShops(@Param("name") String name);
+
 }

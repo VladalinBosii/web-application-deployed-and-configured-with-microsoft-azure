@@ -3,6 +3,7 @@ set -ex
 source .env
 cd terraform
 tofu init
+export TF_VAR_subscription_id=$(az account show --query id -o tsv)
 tofu apply --auto-approve
 APP_IP=$(tofu output -raw app_server_public_ip_address)
 RUNNER_IP=$(tofu output -raw gitlab_runner_public_ip_address)

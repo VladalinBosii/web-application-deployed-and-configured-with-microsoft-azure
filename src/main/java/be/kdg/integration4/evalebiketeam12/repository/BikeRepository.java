@@ -66,4 +66,10 @@ public interface BikeRepository extends JpaRepository<Bike,Long> {
 //         where t.testId = :testId
 //        """)
 //    Optional<Bike> findByTestIdWithBikeModelAndOwner(String testId);
+
+    @Query("SELECT b FROM Bike b " +
+            "JOIN FETCH b.bikeModel bm " +
+            "WHERE bm.brand = :brand AND bm.type = :type")
+    List<Bike> findBikeByBikeModelBrandAndType(@Param("brand") String brand, @Param("type") String type);
+
 }

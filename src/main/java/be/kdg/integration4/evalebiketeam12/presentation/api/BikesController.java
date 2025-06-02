@@ -64,4 +64,17 @@ public class BikesController {
             return ResponseEntity.badRequest().build();
         }
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<BikeDto>> searchBikesByBrandAndType(
+            @RequestParam(required = false)String brand,
+            @RequestParam(required = false)String type) {
+        var filteredBikes = bikeService.getBikesByBrandAndType(brand, type);
+        if (filteredBikes.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        else {
+            return ResponseEntity.ok(bikeMapper.toBikeDtoList(filteredBikes));
+        }
+    }
 }

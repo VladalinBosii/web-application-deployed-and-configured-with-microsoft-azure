@@ -1,6 +1,6 @@
 provider "azurerm" {
   features {}
-  subscription_id = "58db49b0-a759-4ea1-bf12-020fc9ede672"
+  subscription_id = var.subscription_id
 }
 resource "azurerm_resource_group" "rg" {
   name     = var.resource_group_name
