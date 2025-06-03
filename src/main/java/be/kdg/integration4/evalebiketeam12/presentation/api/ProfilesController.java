@@ -29,7 +29,7 @@ public class ProfilesController {
     }
 
     @PatchMapping("{id}")
-    @PreAuthorize("(@profileServiceJpa.isAuthorized(#id))")
+    @PreAuthorize("(@profileServiceJpa.isAuthorized(#id)) and !hasAuthority('ROLE_SUPERADMIN')")
     public ResponseEntity<ProfileDto> updateProfile(@PathVariable long id, @RequestBody UpdateProfileDto updateProfile) {
         if(profileService.changeProfile(id, updateProfile.email(), updateProfile.firstName(), updateProfile.lastName())){
             return ResponseEntity.noContent().build();

@@ -26,6 +26,7 @@ public class DashboardController {
         String email = principal.getName();
         Optional<Profile> profileOpt = profileService.getProfileByEmail(email);
         if (profileOpt.isPresent()) {
+            model.addAttribute("isDashboard", true);
             model.addAttribute("profileId", profileOpt.get().getId());
         } else {
             // Handle not found (optional)
