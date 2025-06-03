@@ -58,12 +58,6 @@ async function loadTestBenches() {
             });
         } else {
             console.error("Failed to fetch test benches", response.statusText);
-            // Fallback to default options if fetch fails
-            const testBenchSelect = document.getElementById("testBench");
-            testBenchSelect.innerHTML = `
-                <option value="1">Default bench 1</option>
-                <option value="2">Default bench 2</option>
-            `;
         }
     } catch (error) {
         console.error("Error fetching test benches:", error);

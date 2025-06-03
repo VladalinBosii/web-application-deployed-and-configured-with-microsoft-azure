@@ -95,6 +95,19 @@ resource "azurerm_network_security_group" "vm_nsg" {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
+
+  security_rule {
+    name                       = "Allow-HTTPS"
+    priority                   = 1003
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "443"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+
 }
 
 resource "azurerm_network_interface_security_group_association" "vm_nic_nsg" {
@@ -157,7 +170,7 @@ resource "azurerm_linux_virtual_machine" "gitlab_runner_vm" {
   name                = "gitlab-runner"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
-  size                = "Standard_B1ms"
+  size                = "Standard_B2ms"
   admin_username      = var.admin_username
   network_interface_ids = [
     azurerm_network_interface.gitlab_runner_nic.id,
@@ -175,7 +188,7 @@ resource "azurerm_linux_virtual_machine" "gitlab_runner_vm" {
     offer     = "almalinux-x86_64"
     sku       = "9-gen2"
     version   = "latest"
-  } 
+  }
 }
 
 data "azurerm_mssql_server" "sql_server" {
